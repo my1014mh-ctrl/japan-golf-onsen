@@ -354,9 +354,13 @@ function itineraryPanel(it) {
     ${d.courses ? `<div class="dcourses">${d.courses.map((c) => `<div class="dcourse">
       <span class="dcday">${esc(c.day)}</span>
       <div><strong>${esc(c.name)}</strong><span class="bja">${esc(c.ja)}</span>
-      <span class="muted">${esc(c.place)} · 공항 ${esc(c.fromAirport)}</span></div>
+      <span class="muted">${esc(c.place)} · 공항 ${esc(c.fromAirport)}</span>
+      ${c.greenFee ? `<span class="dcfee">${esc(c.greenFee)}</span>` : ''}
+      ${c.twosome ? `<span class="dctwo">${esc(c.twosome)}</span>` : ''}
+      ${c.playStyle ? `<span class="muted">${esc(c.playStyle)}</span>` : ''}
+      ${c.cancelPolicy ? `<span class="muted">${esc(c.cancelPolicy)}</span>` : ''}</div>
       <span class="dctee">${esc(c.tee)}</span>
-    </div>`).join('')}</div>` : ''}
+    </div>`).join('')}</div>${d.courseCheckedAt ? `<p class="dbase"><span class="k">코스 확인</span>${esc(d.courseCheckedAt)} 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>` : ''}` : ''}
     ${d.base ? `<p class="dbase"><span class="k">숙소</span>${esc(d.base)}</p>` : ''}
     ${d.lodging ? `<div class="dlodge">${d.lodging.map((l) => `<div class="lodge">
       <span class="lnight">${esc(l.night)}</span>
@@ -586,6 +590,8 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dcourse > div{flex:1;min-width:0}
 .dcourse strong{display:block;font-size:13px}
 .dcourse .muted{display:block;font-size:11px}
+.dcfee{display:block;font-size:11px;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums}
+.dctwo{display:block;font-size:11px;color:var(--accent);font-weight:600;margin-top:1px}
 .dcday{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;white-space:nowrap}
 .dctee{font-family:var(--mono);font-size:16px;font-weight:650;color:var(--accent);white-space:nowrap}
 .dlodge{display:grid;gap:6px;margin-top:12px}

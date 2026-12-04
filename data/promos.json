@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checkedAt": "2026-11-05T06:56:29.800Z",
+    "checkedAt": "2026-12-04T04:11:34.910Z",
     "targetCountry": "일본",
     "staleAfterDays": 30,
     "description": "KB국민카드·유니온페이 × 아고다 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.",

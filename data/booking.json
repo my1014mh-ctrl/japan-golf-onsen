@@ -207,13 +207,15 @@
       "id": "430005",
       "name": "コスギリゾート阿蘇ハイランドゴルフコース",
       "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430005/",
-      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430005/"
+      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430005/",
+      "verified": true
     },
     "トライアルゴルフ＆リゾート ASO COURSE": {
       "id": "430004",
       "name": "トライアルゴルフ＆リゾート ASO COURSE",
       "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430004/",
-      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430004/"
+      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430004/",
+      "verified": true
     }
   },
   "jalan": {
@@ -346,12 +348,14 @@
     "コスギリゾート阿蘇ハイランドゴルフコース": {
       "id": "gc02432",
       "name": "コスギリゾート阿蘇ハイランドゴルフコース",
-      "url": "https://golf-jalan.net/gc02432/"
+      "url": "https://golf-jalan.net/gc02432/",
+      "verified": true
     },
     "トライアルゴルフ＆リゾート ASO COURSE": {
       "id": "gc02439",
       "name": "トライアルゴルフ＆リゾート ASO COURSE（阿蘇東急）",
-      "url": "https://golf-jalan.net/gc02439/"
+      "url": "https://golf-jalan.net/gc02439/",
+      "verified": true
     }
   },
   "missing": [],
