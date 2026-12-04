@@ -239,11 +239,12 @@ function promoPanel(promos) {
 
   const card = (p) => {
     const active = p.status === 'active';
-    const badge = active ? '진행 중' : p.status === 'ended' ? '현재 종료' : '확인 필요';
-    return `<div class="pcard${active ? ' on' : ' off'}">
+    const applies = p.applies !== false;
+    const badge = !applies ? '예약 채널 불일치' : active ? '진행 중' : p.status === 'ended' ? '현재 종료' : '확인 필요';
+    return `<div class="pcard${applies && active ? ' on' : ' off'}${applies ? '' : ' na'}">
       <div class="pctop">
-        <strong>${esc(p.card)}</strong>
-        <span class="pcbadge${active ? ' on' : ''}">${esc(badge)}</span>
+        <strong>${esc(p.card)}</strong><span class="pchan">${esc(p.ota ?? '')}</span>
+        <span class="pcbadge${applies && active ? ' on' : ''}">${esc(badge)}</span>
       </div>
       <div class="pcrate">
         <span class="pcnum">${esc(p.countryRate ?? '—')}</span>
@@ -258,6 +259,8 @@ function promoPanel(promos) {
       ${p.officialConfirmedAt ? `<div class="pcline"><span class="k">공식 안내</span>${esc(p.officialConfirmedAt)} 기준${p.bookFrom ? ` · 예약 ${esc(p.bookFrom)}~` : ''}</div>` : ''}
       <p class="pchow">${esc(p.howTo ?? '')}</p>
       ${p.summary ? `<p class="pcsum">${esc(p.summary)}</p>` : ''}
+      ${p.caveat ? `<p class="pcwarn">${esc(p.caveat)}</p>` : ''}
+      ${!applies ? `<p class="pcwarn">숙소를 ${esc(promos.meta.bookingChannelLabel ?? '')}로 예약하므로 이 할인은 적용되지 않습니다 — 참고용</p>` : ''}
       ${p.kbEvent?.expired ? `<p class="pcwarn">⚠ KB카드에 올라와 있는 이 이벤트 페이지는 <strong>만료 행사</strong>입니다 — 예약 ${esc(p.kbEvent.period ?? '')}. 페이지가 남아 있어도 적용되지 않습니다.</p>` : ''}
       <div class="pclinks">
         ${active ? `<a class="cta" href="${esc(p.applyUrl)}" target="_blank" rel="noopener">아고다에서 적용하기 →</a>` : ''}
@@ -274,20 +277,20 @@ function promoPanel(promos) {
   <div class="phead">
     <div>
       <span class="pkicker">숙소 결제 할인</span>
-      <h3>아고다 카드 프로모션 — ${esc(country)} 기준</h3>
+      <h3>숙소 결제 할인 — ${esc(promos.meta.bookingChannelLabel ?? '')} 예약 기준</h3>
     </div>
     <div class="pcheck">
       <span class="pdate">확인 ${esc(checked.slice(0, 10))}</span>
       <span class="pago${stale ? ' warn' : ''}">${days === 0 ? '오늘' : `${days}일 전`}</span>
     </div>
   </div>
-  <div class="pgrid">${promos.promos.map(card).join('')}</div>
+  <div class="pgrid">${[...promos.promos].sort((a, b) => (b.applies === true) - (a.applies === true)).map(card).join('')}</div>
   ${rank.length ? `<div class="prank">
-    <span class="k">현재 진행 중 최고 요율</span>
+    <span class="k">참고 · 아고다 기준 최고 요율</span>
     ${rank.map((c) => `<span class="rchip${c === best ? ' top' : ''}${mine.has(c.card) ? ' mine' : ''}">${esc(c.card)} ${c.maxRate}%</span>`).join('')}
     <a class="plink" href="${esc(promos.rankingUrl)}" target="_blank" rel="noopener">전체 비교 →</a>
   </div>
-  ${best && !mine.has(best.card) ? `<p class="pcwarn">보유 카드에 <strong>${esc(best.card)}</strong>가 있으면 최대 ${best.maxRate}%로 더 유리합니다 — 요율은 숙소 국가별로 갈리니 ${esc(country)} 적용률을 확인하세요.</p>` : ''}` : ''}
+  <p class="pnote">이 요율은 <strong>아고다 예약</strong> 기준입니다. 숙소를 에어비앤비로 잡았으므로 직접 적용되지 않고, 아고다로 다른 숙소를 잡을 때만 참고하세요.</p>` : ''}
   ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 예약 전 직접 확인하세요.</p>`
     : `<p class="pnote">${esc(promos.meta.note ?? '')} 주간 배치가 월요일마다 재확인합니다.</p>`}
 </section>`;
@@ -536,10 +539,12 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .pcard{border:1px solid var(--line);border-radius:12px;padding:12px 13px}
 .pcard.on{border-color:color-mix(in srgb,var(--b) 45%,transparent);background:color-mix(in srgb,var(--b) 5%,transparent)}
 .pcard.off{opacity:.72}
-.pctop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pctop{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .pctop strong{font-size:14px}
 .pcbadge{font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
 .pcbadge.on{color:var(--bg);background:var(--b);border-color:var(--b)}
+.pcard.na{opacity:.55;border-style:dashed}
+.pchan{font-size:10.5px;color:var(--ink2);margin-right:auto;margin-left:2px}
 .pcrate{display:flex;align-items:baseline;gap:7px;margin:9px 0 10px}
 .pcnum{font-family:var(--mono);font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink2)}
 .pcard.on .pcnum{color:var(--b)}

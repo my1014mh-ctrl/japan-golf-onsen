@@ -82,10 +82,51 @@ function parseCardList(lines) {
   return [...new Map(out.map((x) => [x.card, x])).values()].sort((a, b) => b.maxRate - a.maxRate);
 }
 
+// 실제 예약 채널 — 이 값에 따라 패널에서 적용/미적용을 가른다
+const BOOKING_CHANNEL = 'airbnb';
+
 const PROMOS = [
+  {
+    id: 'kb-airbnb',
+    card: 'KB국민카드',
+    channel: 'airbnb',
+    kind: 'manual',
+    manual: {
+      status: 'active',
+      countryRate: '최대 10%',
+      summary: '「감성숙소 예약 에어비앤비, 최대 10% 페이백」 — 행사 응모 후 KB국민 비자 신용·체크카드(기업·비씨 제외)로 에어비앤비에서 $100 이상 결제하면 KB페이 외화머니 $10 지급',
+      codes: [],
+      maxCapUsd: '10',
+      bookFrom: '2026-12-31까지',
+      caveat: '사전 응모 필수. $100 이상 1회 결제 기준이라 금액이 커도 페이백은 $10 고정 — 결제를 쪼개면 불리하다. 숙박일이 아니라 결제일이 행사 기간 안이어야 한다',
+    },
+    howTo: 'KB국민카드 이벤트 페이지에서 응모 → 에어비앤비에서 KB국민 비자 카드로 $100 이상 결제 → KB페이 외화머니로 지급',
+    applyUrl: 'https://www.airbnb.co.kr/',
+    sources: [
+      { id: 'kb-event-main', label: 'KB국민카드 이벤트 목록', url: 'https://card.kbcard.com/CRD/DVIEW/HCAMCXEVNA0001', kind: 'landing',
+        note: '이벤트 목록이 동적 로드라 본문 추출 불가 — 접근 가능 여부만 확인. 「에어비앤비」로 검색' },
+    ],
+  },
+  {
+    id: 'hyundai-airbnb',
+    card: '현대카드 X BOOST',
+    channel: 'airbnb',
+    kind: 'manual',
+    manual: {
+      status: 'active',
+      countryRate: '5%',
+      summary: '에어비앤비 결제 시 5% 할인, 월 1만원 한도',
+      codes: [],
+      caveat: '연회비 3만원, 전월실적 50만원 이상 조건. 숙박비가 커도 월 1만원까지만 — 카드 보유자만 해당',
+    },
+    howTo: '현대카드 X BOOST로 에어비앤비 결제',
+    applyUrl: 'https://www.airbnb.co.kr/',
+    sources: [],
+  },
   {
     id: 'kb',
     card: 'KB국민카드',
+    channel: 'agoda',
     applyUrl: 'https://www.agoda.com/ko-kr/kbcard',
     howTo: 'KB국민카드 전용 페이지에서 검색해 선결제. 결제 단계에서 카드번호 입력 시 자동 적용 — 별도 코드 없음',
     sources: [
@@ -97,6 +138,7 @@ const PROMOS = [
   {
     id: 'unionpay',
     card: '유니온페이',
+    channel: 'agoda',
     applyUrl: 'https://www.agoda.com/ko-kr/',
     howTo: '결제 통화를 USD로 바꾸고 결제수단을 UnionPay로 선택한 뒤 할인코드를 직접 입력. 무이자 할부 선택 시 할인 미적용, 카드당 사용 횟수 제한',
     historicalCodes: [
@@ -129,7 +171,7 @@ async function main() {
 
   for (const p of PROMOS) {
     const srcs = [];
-    let parsed = null;
+    let parsed = p.kind === 'manual' ? { ...p.manual, ended: p.manual.status !== 'active' } : null;
     let kbEvent = null;
     for (const s of p.sources) {
       const { status, body, error } = await fetchPage(s.url);
@@ -138,7 +180,7 @@ async function main() {
       if (status === 200) {
         const lines = toLines(body);
         try {
-          if (s.kind === 'parse') parsed ??= parsePromoPage(lines);
+          if (s.kind === 'parse' && p.kind !== 'manual') parsed ??= parsePromoPage(lines);
           if (s.kind === 'parse-kb-event') kbEvent = parseKbEvent(lines);
         } catch (e) { rec.parseError = e.message; }
       }
@@ -146,7 +188,12 @@ async function main() {
     }
     const active = parsed ? !parsed.ended : null;
     results.push({
-      id: p.id, card: p.card, ota: '아고다',
+      id: p.id, card: p.card,
+      channel: p.channel ?? 'agoda',
+      ota: p.channel === 'airbnb' ? '에어비앤비' : '아고다',
+      applies: (p.channel ?? 'agoda') === BOOKING_CHANNEL,
+      manual: p.kind === 'manual',
+      caveat: p.manual?.caveat ?? null,
       status: active == null ? 'unknown' : active ? 'active' : 'ended',
       countryRate: parsed?.countryRate ?? null,
       rates: parsed?.rates ?? [],
@@ -163,7 +210,7 @@ async function main() {
       sources: srcs,
     });
     const r = results.at(-1);
-    console.log(`[${r.status === 'active' ? '진행' : r.status === 'ended' ? '종료' : '미상'}] ${p.card} × 아고다 — ${TARGET_COUNTRY} ${r.countryRate ?? '—'}${r.codes.length ? ` / 코드 ${r.codes.join(',')}` : ''}`);
+    console.log(`[${r.status === 'active' ? '진행' : r.status === 'ended' ? '종료' : '미상'}]${r.applies ? ' ★' : '  '} ${p.card} × ${r.ota} — ${r.countryRate ?? '—'}${r.codes.length ? ` / 코드 ${r.codes.join(',')}` : ''}`);
     if (kbEvent?.expired) console.log(`   ⚠ KB 이벤트 페이지는 만료 행사 (예약 ${kbEvent.period})`);
   }
 
@@ -178,6 +225,8 @@ async function main() {
       checkedAt,
       targetCountry: TARGET_COUNTRY,
       staleAfterDays: 30,
+      bookingChannel: BOOKING_CHANNEL,
+      bookingChannelLabel: BOOKING_CHANNEL === 'airbnb' ? '에어비앤비' : '아고다',
       description: 'KB국민카드·유니온페이 × 아고다 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.',
       note: '아고다는 결제수단 프로모션을 주기적으로 여닫는다. status=ended 여도 재개될 수 있어 주간 배치가 계속 확인한다.',
     },

@@ -1,16 +1,78 @@
 {
   "meta": {
-    "checkedAt": "2026-12-04T04:11:34.910Z",
+    "checkedAt": "2026-12-04T04:19:44.557Z",
     "targetCountry": "일본",
     "staleAfterDays": 30,
+    "bookingChannel": "airbnb",
+    "bookingChannelLabel": "에어비앤비",
     "description": "KB국민카드·유니온페이 × 아고다 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.",
     "note": "아고다는 결제수단 프로모션을 주기적으로 여닫는다. status=ended 여도 재개될 수 있어 주간 배치가 계속 확인한다."
   },
   "promos": [
     {
+      "id": "kb-airbnb",
+      "card": "KB국민카드",
+      "channel": "airbnb",
+      "ota": "에어비앤비",
+      "applies": true,
+      "manual": true,
+      "caveat": "사전 응모 필수. $100 이상 1회 결제 기준이라 금액이 커도 페이백은 $10 고정 — 결제를 쪼개면 불리하다. 숙박일이 아니라 결제일이 행사 기간 안이어야 한다",
+      "status": "active",
+      "countryRate": "최대 10%",
+      "rates": [],
+      "codes": [],
+      "maxCapUsd": "10",
+      "summary": "「감성숙소 예약 에어비앤비, 최대 10% 페이백」 — 행사 응모 후 KB국민 비자 신용·체크카드(기업·비씨 제외)로 에어비앤비에서 $100 이상 결제하면 KB페이 외화머니 $10 지급",
+      "officialConfirmedAt": null,
+      "bookFrom": "2026-12-31까지",
+      "applyUrl": "https://www.airbnb.co.kr/",
+      "howTo": "KB국민카드 이벤트 페이지에서 응모 → 에어비앤비에서 KB국민 비자 카드로 $100 이상 결제 → KB페이 외화머니로 지급",
+      "historicalCodes": null,
+      "historicalNote": null,
+      "kbEvent": null,
+      "sources": [
+        {
+          "id": "kb-event-main",
+          "label": "KB국민카드 이벤트 목록",
+          "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXEVNA0001",
+          "kind": "landing",
+          "note": "이벤트 목록이 동적 로드라 본문 추출 불가 — 접근 가능 여부만 확인. 「에어비앤비」로 검색",
+          "status": 200,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "hyundai-airbnb",
+      "card": "현대카드 X BOOST",
+      "channel": "airbnb",
+      "ota": "에어비앤비",
+      "applies": true,
+      "manual": true,
+      "caveat": "연회비 3만원, 전월실적 50만원 이상 조건. 숙박비가 커도 월 1만원까지만 — 카드 보유자만 해당",
+      "status": "active",
+      "countryRate": "5%",
+      "rates": [],
+      "codes": [],
+      "maxCapUsd": null,
+      "summary": "에어비앤비 결제 시 5% 할인, 월 1만원 한도",
+      "officialConfirmedAt": null,
+      "bookFrom": null,
+      "applyUrl": "https://www.airbnb.co.kr/",
+      "howTo": "현대카드 X BOOST로 에어비앤비 결제",
+      "historicalCodes": null,
+      "historicalNote": null,
+      "kbEvent": null,
+      "sources": []
+    },
+    {
       "id": "kb",
       "card": "KB국민카드",
+      "channel": "agoda",
       "ota": "아고다",
+      "applies": false,
+      "manual": false,
+      "caveat": null,
       "status": "active",
       "countryRate": "7%",
       "rates": [
@@ -50,7 +112,11 @@
     {
       "id": "unionpay",
       "card": "유니온페이",
+      "channel": "agoda",
       "ota": "아고다",
+      "applies": false,
+      "manual": false,
+      "caveat": null,
       "status": "ended",
       "countryRate": "15%",
       "rates": [
