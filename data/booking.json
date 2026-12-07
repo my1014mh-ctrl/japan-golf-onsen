@@ -216,6 +216,20 @@
       "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430004/",
       "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430004/",
       "verified": true
+    },
+    "トライアルゴルフ＆リゾート 南阿蘇コース": {
+      "id": "430039",
+      "name": "【南阿蘇コース】トライアルゴルフ＆リゾート",
+      "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430039/",
+      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/",
+      "verified": true
+    },
+    "グランドチャンピオンゴルフクラブ": {
+      "id": "430024",
+      "name": "グランドチャンピオンゴルフクラブ",
+      "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430024/",
+      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/",
+      "verified": true
     }
   },
   "jalan": {
@@ -355,6 +369,18 @@
       "id": "gc02439",
       "name": "トライアルゴルフ＆リゾート ASO COURSE（阿蘇東急）",
       "url": "https://golf-jalan.net/gc02439/",
+      "verified": true
+    },
+    "トライアルゴルフ＆リゾート 南阿蘇コース": {
+      "id": "gc02437",
+      "name": "［南阿蘇コース］トライアルゴルフ＆リゾート",
+      "url": "https://golf-jalan.net/gc02437/",
+      "verified": true
+    },
+    "グランドチャンピオンゴルフクラブ": {
+      "id": "gc02442",
+      "name": "グランドチャンピオンゴルフクラブ",
+      "url": "https://golf-jalan.net/gc02442/",
       "verified": true
     }
   },

@@ -341,15 +341,15 @@ function itineraryPanel(it) {
       ${c.twosome ? `<span class="dctwo">${esc(c.twosome)}</span>` : ''}
       ${c.playStyle ? `<span class="muted">${esc(c.playStyle)}</span>` : ''}
       ${c.cancelPolicy ? `<span class="muted">${esc(c.cancelPolicy)}</span>` : ''}</div>
-      <span class="dctee">${esc(c.tee)}</span>
-    </div>`).join('')}</div>${d.courseCheckedAt ? `<p class="dbase"><span class="k">코스 확인</span>${esc(d.courseCheckedAt)} 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>` : ''}` : ''}
+      <span class="dcteewrap"><span class="dctee">${esc(c.tee)}</span>${c.status ? `<span class="dcstat${c.status === '확정' ? ' ok' : ' pending'}">${esc(c.status)}</span>` : ''}</span>
+    </div>`).join('')}</div>${d.courseNote ? `<p class="dbase"><span class="k">코스</span>${esc(d.courseNote)}</p>` : ''}${d.sunsetNote ? `<p class="dbase warn"><span class="k">일몰</span>${esc(d.sunsetNote)}</p>` : ''}${d.courseCheckedAt ? `<p class="dbase"><span class="k">확인</span>${esc(d.courseCheckedAt)} 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>` : ''}` : ''}
     ${d.base ? `<p class="dbase"><span class="k">숙소</span>${esc(d.base)}</p>` : ''}
     ${d.lodging ? `<div class="dlodge">${d.lodging.map((l) => `<div class="lodge">
       <span class="lnight">${esc(l.night)}</span>
       <div><strong>${esc(l.place)}</strong><span class="ltype">${esc(l.type)}</span>
       <span class="muted">${esc(l.why)}</span>${l.note ? `<span class="muted">${esc(l.note)}</span>` : ''}</div>
     </div>`).join('')}</div>` : ''}
-    ${d.courseNote ? `<p class="dbase"><span class="k">주의</span>${esc(d.courseNote)}</p>` : ''}
+
     ${d.cityStayType ? `<p class="dbase"><span class="k">시내</span>${esc(d.cityStayType)}</p>` : ''}
     ${d.meals ? `<div class="dmeals"><span class="k">저녁</span>${d.meals.map((m) => `<div class="meal">
       <span class="mday">${esc(m.day)}</span>
@@ -560,7 +560,13 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dcfee{display:block;font-size:11px;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums}
 .dctwo{display:block;font-size:11px;color:var(--accent);font-weight:600;margin-top:1px}
 .dcday{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.dcteewrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .dctee{font-family:var(--mono);font-size:16px;font-weight:650;color:var(--accent);white-space:nowrap}
+.dcstat{font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.dcstat.ok{color:var(--bg);background:var(--accent)}
+.dcstat.pending{color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 50%,transparent)}
+.dbase.warn{color:var(--accent2)}
+.dbase.warn .k{color:var(--accent2)}
 .dlodge{display:grid;gap:6px;margin-top:12px}
 .lodge{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px}
 .lodge > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}

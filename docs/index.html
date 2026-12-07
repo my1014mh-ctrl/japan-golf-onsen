@@ -166,7 +166,13 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dcfee{display:block;font-size:11px;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums}
 .dctwo{display:block;font-size:11px;color:var(--accent);font-weight:600;margin-top:1px}
 .dcday{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.dcteewrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .dctee{font-family:var(--mono);font-size:16px;font-weight:650;color:var(--accent);white-space:nowrap}
+.dcstat{font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.dcstat.ok{color:var(--bg);background:var(--accent)}
+.dcstat.pending{color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 50%,transparent)}
+.dbase.warn{color:var(--accent2)}
+.dbase.warn .k{color:var(--accent2)}
 .dlodge{display:grid;gap:6px;margin-top:12px}
 .lodge{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px}
 .lodge > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -410,7 +416,7 @@ footer ul{padding-left:18px}
   <h1>2027년 3월 일본 골프·온천 — 오전 도착 가능 공항</h1>
   <p class="lede"><strong>인천 출발 3박 4일 · 토요일은 온천·쇼핑</strong>으로 비우고 나머지 3일을 라운딩에 씁니다. 두 일정(<strong>목~일</strong> / <strong>금~월</strong>)을 탭으로 비교하세요. 범위는 <strong>규슈 전역 + 히로시마</strong>이며, 골프장은 <strong>공항 반경 50km 이내 + 공항↔도시 축선</strong>의 코스만 추렸습니다.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 7. 오전 10:59</span>
+    <span>갱신 2026. 12. 7. 오전 11:05</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>후보 9개 공항</span>
@@ -494,23 +500,32 @@ footer ul{padding-left:18px}
     </div>
     <div class="dcourses"><div class="dcourse">
       <span class="dcday">금</span>
-      <div><strong>코스기 리조트 아소 하이랜드</strong><span class="bja">コスギリゾート阿蘇ハイランドゴルフコース</span>
-      <span class="muted">아소시 오토히메 2052 · 공항 40분</span>
-      <span class="dcfee">평일 2사무 4,700엔(아침첫팀·할증없음) ~ 8,200엔(시간대한정, 2B +500엔)</span>
-      <span class="dctwo">2사무 보증 플랜 확인 — 할증 없는 플랜 존재</span>
-      <span class="muted">스루 플레이 플랜 다수 — 5시간보다 빨리 끝날 수 있음</span>
-      </div>
-      <span class="dctee">12:30</span>
-    </div><div class="dcourse">
-      <span class="dcday">일·월</span>
       <div><strong>트라이얼 골프 &amp; 리조트 ASO</strong><span class="bja">トライアルゴルフ＆リゾート ASO COURSE</span>
       <span class="muted">미나미아소무라 가와요 4369-1 · 공항 35분</span>
-      <span class="dcfee">평일 총액 8,720엔(점심+드링크바) / 토·일 총액 13,750엔</span>
-      <span class="dctwo">평일·주말 모두 2사무 보증 플랜 확인 — 일요일도 2인 플레이 가능</span>
+      <span class="dcfee">평일 2사무 총액 8,720엔(점심+드링크바 포함)</span>
+      <span class="dctwo">평일·주말 모두 2사무 보증 확인</span>
       
-      <span class="muted">7~3일전 1조 4,000엔 / 2일전~당일 1조 8,000엔</span></div>
-      <span class="dctee">일 10:00 / 월 09:00</span>
-    </div></div><p class="dbase"><span class="k">코스 확인</span>2026-12-04 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>
+      </div>
+      <span class="dcteewrap"><span class="dctee">13:00</span><span class="dcstat ok">확정</span></span>
+    </div><div class="dcourse">
+      <span class="dcday">일</span>
+      <div><strong>트라이얼 골프 &amp; 리조트 미나미아소</strong><span class="bja">トライアルゴルフ＆リゾート 南阿蘇コース</span>
+      <span class="muted">미나미아소무라 가와인 5254 · 공항 —</span>
+      <span class="dcfee">2사무 보증 예: [FW승입]무료 오후스루 총액 7,800엔</span>
+      <span class="dctwo">2사무 보증 플랜 확인 — 일요일(주말) 적용 여부 미확인</span>
+      
+      </div>
+      <span class="dcteewrap"><span class="dctee">09:46</span><span class="dcstat pending">미확정</span></span>
+    </div><div class="dcourse">
+      <span class="dcday">월</span>
+      <div><strong>그랜드 챔피언 GC</strong><span class="bja">グランドチャンピオンゴルフクラブ</span>
+      <span class="muted">니시하라무라 가와라 3838-4 · 공항 20분</span>
+      <span class="dcfee">미확인</span>
+      <span class="dctwo">2사무 가능 여부 미확인 — 예약사이트 확인 필요</span>
+      
+      </div>
+      <span class="dcteewrap"><span class="dctee">09:04</span><span class="dcstat ok">확정</span></span>
+    </div></div><p class="dbase"><span class="k">코스</span>코스 3곳이 모두 다르다. 금·일은 같은 운영사(트라이얼)지만 ASO COURSE(가와요)와 미나미아소 코스(가와인)는 별개 코스이고 시내에서 각각 50분·65분이다. 월요일 그랜드 챔피언은 공항에서 20분으로 귀국 동선이 가장 짧다.</p><p class="dbase warn"><span class="k">일몰</span>2027-03-12 구마모토 일몰 약 18:22 — 금요일 13:00 티업은 일몰까지 5시간 22분뿐이다</p><p class="dbase"><span class="k">확인</span>2026-12-07 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>
     <p class="dbase"><span class="k">숙소</span>구마모토성 근처 에어비앤비 3박 연박. 짐 이동 0회, 쇼핑·식사가 모두 도보권, 주방으로 토요일 고기 요리 가능</p>
     <div class="dlodge"><div class="lodge">
       <span class="lnight">금</span>
@@ -525,7 +540,7 @@ footer ul{padding-left:18px}
       <div><strong>에어비앤비 — 구마모토성 근처</strong><span class="ltype">시내 1박 (연박)</span>
       <span class="muted">트라이얼 ASO 라운딩 후 시내 복귀. 리조트 숙박이 없어지면서 일요일 석식도 시내로 바뀜</span><span class="muted">월요일 체크아웃 후 바로 코스로 — 짐은 차에</span></div>
     </div></div>
-    <p class="dbase"><span class="k">주의</span>트라이얼 골프&amp;리조트에는 ASO COURSE와 南阿蘇(미나미아소) COURSE가 별도로 있다. 예약한 곳은 ASO COURSE (구 아소도큐GC, 미나미아소무라 가와요 4369-1)</p>
+
     <p class="dbase"><span class="k">시내</span>에어비앤비(구마모토성 근처). 주방·세탁기 활용. 셀프 체크인이 많아 금요일 19시대 도착도 무관. 구마모토성·사쿠라노바바 조사이엔·시모토리·가미토리·사쿠라마치·쓰루야가 모두 도보권</p>
     <div class="dmeals"><span class="k">저녁</span><div class="meal">
       <span class="mday">금</span>
@@ -540,7 +555,7 @@ footer ul{padding-left:18px}
       <span class="mday">월</span>
       <div><strong>코스 식사 후 공항</strong><span class="muted">클럽하우스 식사 → 공항 직행 → 공항 식당</span></div>
     </div></div>
-    <p class="dbase"><span class="k">확인</span>driveMin은 4일간 총 운전시간 추정(분), 일 10:00 · 월 09:00 티업 기준. 에어비앤비 3박 연박은 운전이 가장 길지만 짐 이동이 없고 주방·세탁기·도보 쇼핑권을 얻는다.</p>
+    <p class="dbase"><span class="k">확인</span>driveMin은 4일간 총 운전시간 추정(분), 확정 티업(금 13:00 · 일 09:46 · 월 09:04) 기준. 월요일 그랜드 챔피언이 공항 20분이라 귀국일 이동이 크게 줄었다.</p>
     <p class="dbase"><span class="k">렌터카</span>공항 수령 → 월요일 공항 반납. 시내 3박 동안 주차 필요 (아래 주차 메모 참조)</p>
     <div class="dates">
       <div class="dateopt">
@@ -566,29 +581,23 @@ footer ul{padding-left:18px}
     <h4>숙소 배치 비교 — 4일 총 운전시간</h4>
     <div class="loptgrid">
       <div class="lopt on">
-        <div class="lohead"><strong>에어비앤비 3박 연박 (구마모토성 근처)</strong><span class="lodrive">9시간 25분</span></div>
+        <div class="lohead"><strong>에어비앤비 3박 연박 (구마모토성 근처)</strong><span class="lodrive">9시간 5분</span></div>
         <span class="lobadge">선택</span>
         <ul class="lopros"><li>짐 이동 0회 — 3박 연박</li><li>주방·세탁기로 토요일 고기 요리와 골프복 세탁 가능</li><li>구마모토성·아케이드·쓰루야·사쿠라마치가 모두 도보권</li><li>숙박비 절감 가능, 리조트 전화 예약 불필요</li></ul>
-        <ul class="locons"><li>일요일 라운딩 후 시내 복귀 50분이 추가 — 총 운전 최장</li><li>리조트 석식·온천이 일정에서 빠짐</li><li>시내 주차비 3박 약 4,500엔</li></ul>
+        <ul class="locons"><li>일요일 미나미아소 코스 왕복 2시간 10분 — 3곳 중 가장 먼 코스</li><li>시내 주차비 3박 약 4,500엔</li><li>금요일 라운딩 후 야간 산길 50분</li></ul>
       </div>
       <div class="lopt">
-        <div class="lohead"><strong>에어비앤비 2박 + 트라이얼 옆 리조트 1박(일)</strong><span class="lodrive">8시간 30분</span></div>
+        <div class="lohead"><strong>에어비앤비 2박 + 트라이얼 옆 리조트 1박(일)</strong><span class="lodrive">8시간 0분</span></div>
         
         <ul class="lopros"><li>일요일 복귀 50분과 월요일 아침 50분이 사라짐</li><li>리조트 석식·大浴場</li></ul>
         <ul class="locons"><li>짐 이동 1회</li><li>리조트 전화 예약 필요</li><li>에어비앤비 연박 할인이 줄 수 있음</li></ul>
-      </div>
-      <div class="lopt">
-        <div class="lohead"><strong>에어비앤비 1박 + 코스기 BBQ 1박 + 트라이얼 옆 1박</strong><span class="lodrive">7시간 45분</span></div>
-        
-        <ul class="lopros"><li>운전 최단</li><li>야외 BBQ 설비로 제대로 구울 수 있다</li></ul>
-        <ul class="locons"><li>숙소 3곳 이동</li><li>쇼핑이 금요일 1회로 축소</li></ul>
       </div>
     </div>
   </div>
   <div class="dgrid">
 <div class="dcard">
-      <div class="dhead"><span class="dname on">금</span><span class="dlabel">도착 + 아소 하이랜드 12:30 → 시내</span><span class="dtag done">상세</span></div>
-      <p class="dsum">09:25 도착 → 렌터카 → 코스기 리조트 아소 하이랜드 12:30 티업(5시간) → 샤워 → 시내로 1시간 10분 하행</p>
+      <div class="dhead"><span class="dname on">금</span><span class="dlabel">도착 + 트라이얼 ASO 13:00 → 시내</span><span class="dtag done">상세</span></div>
+      <p class="dsum">09:25 도착 → 렌터카 → 공항에서 35분 거리 트라이얼 ASO 13:00 티업(5시간) → 시내 50분 하행</p>
       <p class="dlodging"><span>숙박</span>에어비앤비 (구마모토성 근처) — 3박 연박 첫째</p>
       <ol class="timeline"><li class="tblock k-move">
         <div class="btime"><span>07:50</span><span class="bend">09:25</span></div>
@@ -609,34 +618,34 @@ footer ul{padding-left:18px}
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>10:10</span><span class="bend">10:50</span></div>
+        <div class="btime"><span>10:10</span><span class="bend">10:45</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>공항 → 코스기 리조트 아소 하이랜드</strong></div>
-          <p class="bdetail">국도 57호선 아소 방면. 클럽하우스가 국도에 면해 있어 찾기 쉽다</p>
-          <div class="bmetas"><span class="bmeta">소요 40분</span><span class="bmeta">요금 택시 기준 9,000엔 구간</span></div>
+          <div class="btitle"><span class="bkind">이동</span><strong>공항 → 트라이얼 골프 &amp; 리조트 ASO</strong></div>
+          <p class="bdetail">공항IC 35분. 미나미아소무라 가와요</p>
+          <div class="bmetas"><span class="bmeta">소요 35분</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>10:50</span><span class="bend">12:20</span></div>
+        <div class="btime"><span>10:45</span><span class="bend">12:50</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 점심 · 연습</strong></div>
-          <p class="bdetail">티업 1시간 40분 전 도착이라 여유. 클럽하우스 식사 후 퍼팅 연습</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 30분</span></div>
+          <p class="bdetail">티업 2시간 15분 전 도착이라 여유가 많다. 클럽하우스 식사 후 퍼팅·드라이빙 연습</p>
+          <div class="bmetas"><span class="bmeta">소요 2시간 5분</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>12:30</span><span class="bend">17:30</span></div>
+        <div class="btime"><span>13:00</span><span class="bend">18:00</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 아소 하이랜드 18홀</strong></div>
-          <p class="bdetail">아소 5악과 외륜산이 일망되는 고원 코스. 전체 5시간</p>
+          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 트라이얼 ASO 18홀</strong></div>
+          <p class="bdetail">평일이라 2사무 보증 플랜 사용 가능 (총액 8,720엔, 점심+드링크바 포함)</p>
           <div class="bmetas"><span class="bmeta">소요 5시간</span></div>
-          <p class="btip">3월 아소는 표고 500m대로 시내보다 3~5도 낮다. 방풍 레이어 필수. 코스기는 스루 플레이(중간 휴게 없이 18홀 연속) 플랜이 많아 5시간보다 빨리 끝날 수 있다 — 그 경우 시내 도착이 당겨져 쇼핑 시간이 생긴다</p>
+          <p class="btip">⚠ 2027-03-12 구마모토 일몰 약 18:22 — 5시간 꽉 채우면 마지막 홀이 해질녘이다. 2인 플레이면 보통 4~4시간 30분에 끝나지만 앞 팀이 막히면 빠듯하다. 지연되면 하프에서 끊는 판단이 필요</p>
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>17:30</span><span class="bend">18:00</span></div>
+        <div class="btime"><span>18:00</span><span class="bend">18:30</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">골프</span><strong>샤워 · 정리</strong></div>
           
@@ -645,25 +654,25 @@ footer ul{padding-left:18px}
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>18:00</span><span class="bend">19:10</span></div>
+        <div class="btime"><span>18:30</span><span class="bend">19:20</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>코스 → 구마모토 시내</strong></div>
-          <p class="bdetail">국도 57호선 하행. 이 시각이면 이미 어두워 산길 야간 운전 구간</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 10분</span></div>
+          <p class="bdetail">약 50분. 이 시각이면 이미 어두워 산길 야간 운전 구간</p>
+          <div class="bmetas"><span class="bmeta">소요 50분</span></div>
           
         </div>
       </li>
 <li class="tblock k-shop">
-        <div class="btime"><span>19:10</span><span class="bend">20:00</span></div>
+        <div class="btime"><span>19:20</span><span class="bend">20:10</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">쇼핑</span><strong>에어비앤비 체크인 · 주차 · 짐 정리</strong></div>
-          <p class="bdetail">셀프 체크인이면 늦은 도착도 무관. 도착이 19:10이라 쓰루야(금 19:30 마감)는 사실상 불가하고 시모토리·가미토리 아케이드는 늦게까지 영업한다. 주차 위치를 먼저 확정할 것</p>
+          <p class="bdetail">셀프 체크인이면 늦은 도착도 무관. 주차 위치를 먼저 확정할 것. 도착이 19:20이라 백화점은 닫혔고 아케이드만 가능</p>
           <div class="bmetas"><span class="bmeta">소요 50분</span></div>
           <p class="btip">라운딩 후 세탁기를 돌려두면 다음 날 아침에 마른다. 쇼핑 주력은 토요일 저녁</p>
         </div>
       </li>
 <li class="tblock k-meal">
-        <div class="btime"><span>20:00</span><span class="bend">21:30</span></div>
+        <div class="btime"><span>20:10</span><span class="bend">21:40</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>시내 저녁</strong></div>
           <p class="bdetail">바사시(말고기회)·구마모토 라멘. 아케이드 주변 이자카야</p>
@@ -672,7 +681,7 @@ footer ul{padding-left:18px}
         </div>
       </li></ol>
       
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>렌터카 차급 — 골프백 2개 적재 가능 여부</li><li>에어비앤비 주차 — 전용 주차가 없으면 근처 코인파킹(12~24시간 약 1,500엔) 위치를 미리 확인</li><li>코스기 플랜 — 12:30 티업이면 시간대한정 레귤러(8,200엔, 2B +500엔). 아침첫팀 4,700엔은 시간 불일치</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>렌터카 차급 — 골프백 2개 적재 가능 여부</li><li>에어비앤비 주차 — 전용 주차가 없으면 근처 코인파킹(12~24시간 약 1,500엔) 위치 확인</li><li>금요일 13:00 티업은 일몰(18:22)까지 5시간 22분 — 진행이 느려지면 하프 종료 판단 기준을 미리 정해둘 것</li></ul></div>
     </div>
 <div class="dcard">
       <div class="dhead"><span class="dname on">토</span><span class="dlabel">아소 일주 드라이브 → 시내에서 아카우시 구이</span><span class="dtag done">상세</span></div>
@@ -820,56 +829,56 @@ footer ul{padding-left:18px}
       <div class="decbox"><h4>정해야 할 것</h4><ul><li>나베가타키 웹 사전예약 — 09:00 또는 09:30 슬롯</li><li>에어비앤비 실내 구이 허용 여부 — 호스트에게 사전 확인 (불가 시 대안 필요)</li><li>아카우시를 아소에서 살지(산지·냉동) 쓰루야 지하에서 살지(운반 없음)</li></ul></div>
     </div>
 <div class="dcard">
-      <div class="dhead"><span class="dname on">일</span><span class="dlabel">트라이얼 ASO 10:00 (7시간) · 시내 왕복</span><span class="dtag done">상세</span></div>
-      <p class="dsum">에어비앤비 연박이라 체크아웃 없이 출발. 10:00 티업, 샤워까지 7시간 → 17:00 종료 → 시내 복귀 17:50</p>
+      <div class="dhead"><span class="dname on">일</span><span class="dlabel">트라이얼 미나미아소 09:46 (7시간) · 시내 왕복</span><span class="dtag done">상세</span></div>
+      <p class="dsum">시내에서 65분 거리 미나미아소 코스. 09:46 티업, 샤워까지 7시간 → 16:46 종료 → 시내 복귀 17:51</p>
       <p class="dlodging"><span>숙박</span>에어비앤비 (구마모토성 근처) — 연박 셋째</p>
       <ol class="timeline"><li class="tblock k-meal">
-        <div class="btime"><span>07:00</span><span class="bend">07:50</span></div>
+        <div class="btime"><span>06:40</span><span class="bend">07:30</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>기상 · 조식</strong></div>
-          <p class="bdetail">연박이라 체크아웃·짐 정리가 없다. 숙소 조식이 없으니 전날 장을 봐두거나 편의점</p>
+          <p class="bdetail">연박이라 체크아웃이 없다. 숙소 조식이 없으니 전날 장을 봐두거나 편의점</p>
           <div class="bmetas"><span class="bmeta">소요 50분</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>08:00</span><span class="bend">08:50</span></div>
+        <div class="btime"><span>07:40</span><span class="bend">08:45</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 트라이얼 골프 &amp; 리조트 ASO</strong></div>
-          <p class="bdetail">국도 57호 → 히고오즈 경유. 약 50분</p>
-          <div class="bmetas"><span class="bmeta">소요 50분</span></div>
-          <p class="btip">10:00 티업이라 아침 결빙·안개 시간대를 지나 출발</p>
+          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 트라이얼 미나미아소 코스</strong></div>
+          <p class="bdetail">동바이패스 → 국도 57호 → 다와라야마 경유. 약 65분 — ASO COURSE보다 15분 멀다</p>
+          <div class="bmetas"><span class="bmeta">소요 1시간 5분</span></div>
+          <p class="btip">3월 아소는 아침 안개 가능. 여유 10~15분 추가</p>
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>08:50</span><span class="bend">10:00</span></div>
+        <div class="btime"><span>08:45</span><span class="bend">09:46</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 준비 · 연습</strong></div>
-          <p class="bdetail">티업 1시간 10분 전 도착</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 10분</span></div>
+          <p class="bdetail">티업 1시간 전 도착</p>
+          <div class="bmetas"><span class="bmeta">소요 1시간</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>10:00</span><span class="bend">17:00</span></div>
+        <div class="btime"><span>09:46</span><span class="bend">16:46</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 트라이얼 ASO 18홀 (샤워까지)</strong></div>
-          <p class="bdetail">토·일·공휴일 2사무 보증 플랜이 확인되어 일요일에도 2인 플레이가 가능하다. 식사 휴게와 샤워까지 7시간</p>
+          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 미나미아소 코스 18홀 (샤워까지)</strong></div>
+          <p class="bdetail">구 미나미아소 컨트리클럽. 2026년 6월부터 트라이얼 그룹 신체제, 식사는 こはく本舗 감수. 식사 휴게와 샤워까지 7시간</p>
           <div class="bmetas"><span class="bmeta">소요 7시간</span></div>
-          <p class="btip">주말 2사무 총액 13,750엔(드링크바 포함) — 평일보다 약 5,000엔 높다</p>
+          <p class="btip">⚠ 일요일(주말) 2사무 적용 여부가 미확인이다 — 예약 확정 전에 반드시 확인. 2사무 보증 플랜 자체는 존재(오후스루 총액 7,800엔)</p>
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>17:00</span><span class="bend">17:50</span></div>
+        <div class="btime"><span>16:46</span><span class="bend">17:51</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>코스 → 구마모토 시내</strong></div>
-          <p class="bdetail">숙소가 시내라 복귀 이동이 생긴다. 리조트 숙박이었다면 없던 50분</p>
-          <div class="bmetas"><span class="bmeta">소요 50분</span></div>
+          <p class="bdetail">약 65분. 왕복 2시간 10분이 드는 날이다</p>
+          <div class="bmetas"><span class="bmeta">소요 1시간 5분</span></div>
           
         </div>
       </li>
 <li class="tblock k-onsen">
-        <div class="btime"><span>17:50</span><span class="bend">19:00</span></div>
+        <div class="btime"><span>17:51</span><span class="bend">19:00</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">온천</span><strong>숙소 휴식 · 세탁</strong></div>
           <p class="bdetail">에어비앤비 세탁기로 라운딩 의류 정리</p>
@@ -881,78 +890,78 @@ footer ul{padding-left:18px}
         <div class="btime"><span>19:00</span><span class="bend">21:00</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>시내 저녁</strong></div>
-          <p class="bdetail">리조트 석식이 불가해져 시내 외식 또는 숙소 조리로 전환. 구마모토성 근처라 아케이드·사쿠라마치 식당가가 도보권</p>
+          <p class="bdetail">구마모토성 근처라 아케이드·사쿠라마치 식당가가 도보권</p>
           <div class="bmetas"><span class="bmeta">소요 2시간</span></div>
           
         </div>
       </li></ol>
       
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>주말 2사무 플랜으로 예약 (총액 13,750엔) — 취소료 7~3일전 1조 4,000엔</li><li>일요일 저녁 — 시내 외식과 숙소 조식 중 선택 (리조트 석식 대체)</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 일요일 티업 미확정 — 09:46 예약 확정 필요</li><li>주말 2사무 가능 여부·할증 확인 (미나미아소 코스)</li><li>왕복 2시간 10분 — 3곳 중 가장 먼 코스라 아침 출발 시각 여유 확보</li></ul></div>
     </div>
 <div class="dcard">
-      <div class="dhead"><span class="dname on">월</span><span class="dlabel">트라이얼 ASO 09:00 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
-      <p class="dsum">에어비앤비 체크아웃 → 트라이얼 ASO 09:00, 샤워까지 7시간 → 16:00 종료 → 공항 직행</p>
+      <div class="dhead"><span class="dname on">월</span><span class="dlabel">그랜드 챔피언 GC 09:04 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
+      <p class="dsum">에어비앤비 체크아웃 → 시내 40분 거리 그랜드 챔피언 09:04 → 16:04 종료 → 공항 20분. 공항 최근접 코스라 귀국 동선이 가장 짧다</p>
       <p class="dlodging"><span>숙박</span>— (귀국)</p>
       <ol class="timeline"><li class="tblock k-meal">
         <div class="btime"><span>06:40</span><span class="bend">07:40</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>기상 · 조식 · 에어비앤비 체크아웃</strong></div>
-          <p class="bdetail">짐을 모두 차에 싣는다 — 시내로 돌아오지 않는다. 열쇠 반납 방식 확인</p>
+          <p class="bdetail">짐을 모두 차에 싣는다. 열쇠 반납 방식 확인</p>
           <div class="bmetas"><span class="bmeta">소요 1시간</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>07:50</span><span class="bend">08:40</span></div>
+        <div class="btime"><span>07:50</span><span class="bend">08:30</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 트라이얼 ASO</strong></div>
-          
-          <div class="bmetas"><span class="bmeta">소요 50분</span></div>
+          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 그랜드 챔피언 GC</strong></div>
+          <p class="bdetail">니시하라무라. 시내에서 약 40분, 공항IC 20분</p>
+          <div class="bmetas"><span class="bmeta">소요 40분</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>08:40</span><span class="bend">09:00</span></div>
+        <div class="btime"><span>08:30</span><span class="bend">09:04</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 준비</strong></div>
           
-          <div class="bmetas"><span class="bmeta">소요 20분</span></div>
+          <div class="bmetas"><span class="bmeta">소요 34분</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>09:00</span><span class="bend">16:00</span></div>
+        <div class="btime"><span>09:04</span><span class="bend">16:04</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 트라이얼 ASO 18홀 (샤워까지)</strong></div>
-          <p class="bdetail">월요일(평일)이라 평일 2사무 보증 플랜을 쓸 수 있다. 총액 8,720엔(점심+드링크바 포함) — 주말보다 5,000엔 저렴</p>
+          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 그랜드 챔피언 GC 18홀 (샤워까지)</strong></div>
+          <p class="bdetail">월요일(평일) 라운딩. 식사 휴게와 샤워까지 7시간</p>
           <div class="bmetas"><span class="bmeta">소요 7시간</span></div>
-          <p class="btip">금~월 일정의 실익이 이 날에 있다. 할증 없는 평일 2사무 플랜으로 예약</p>
+          <p class="btip">⚠ 2사무 가능 여부가 미확인이다 — GORA·자란넷 링크로 평일 2사무 플랜을 확인할 것</p>
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>16:00</span><span class="bend">16:35</span></div>
+        <div class="btime"><span>16:04</span><span class="bend">16:25</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>코스 → 아소쿠마모토공항</strong></div>
-          <p class="bdetail">미나미아소에서 공항까지 약 35분. 가는 길에 급유</p>
-          <div class="bmetas"><span class="bmeta">소요 35분</span></div>
+          <p class="bdetail">공항에서 차로 약 20분 — 3곳 중 공항 최근접. 가는 길에 급유</p>
+          <div class="bmetas"><span class="bmeta">소요 21분</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>16:35</span><span class="bend">17:00</span></div>
+        <div class="btime"><span>16:25</span><span class="bend">16:55</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>렌터카 반납 · 터미널 이동</strong></div>
           
-          <div class="bmetas"><span class="bmeta">소요 25분</span></div>
+          <div class="bmetas"><span class="bmeta">소요 30분</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>17:00</span><span class="bend">19:35</span></div>
+        <div class="btime"><span>16:55</span><span class="bend">19:35</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>체크인 · 출국 수속 · 공항 식사</strong></div>
-          <p class="bdetail">KE2156 체크인 마감은 통상 출발 60분 전(18:35). 1시간 35분 여유</p>
-          <div class="bmetas"><span class="bmeta">소요 2시간 35분</span></div>
+          <p class="bdetail">KE2156 체크인 마감은 통상 출발 60분 전(18:35). 1시간 40분 여유</p>
+          <div class="bmetas"><span class="bmeta">소요 2시간 40분</span></div>
           
         </div>
       </li>
@@ -966,18 +975,14 @@ footer ul{padding-left:18px}
         </div>
       </li></ol>
       <div class="altbox"><h4>대안 · 추가 선택지</h4><div class="alt">
-      <strong>가시마 유모토 수이슌 온천 — 라운딩이 7시간이면 불가</strong><span class="bja">天然温泉 嘉島湯元水春</span>
-      <span class="altwhen">라운딩이 예상보다 1시간 이상 빨리 끝날 때</span>
-      <p>16:00 종료 → 온천 45분 이동 → 1시간 입욕 → 공항 25분 + 반납 20분 = 터미널 18:30. 체크인 마감 18:35까지 5분. 라운딩이 6시간 이내로 끝나면 성립하지만 7시간 기준에서는 권하지 않는다</p>
-    </div><div class="alt">
-      <strong>시내 쇼핑 — 7시간 기준에서는 불가</strong><span class="bja">熊本市街</span>
-      <span class="altwhen">불가</span>
-      <p>16:00 종료 → 17:00 시내 → 쇼핑 1시간 → 18:00 출발 → 18:50 공항. 체크인 마감을 넘긴다. 쇼핑은 금·토 저녁에 끝내야 한다</p>
+      <strong>가시마 유모토 수이슌 온천 경유</strong><span class="bja">天然温泉 嘉島湯元水春</span>
+      <span class="altwhen">라운딩이 30분 이상 빨리 끝날 때</span>
+      <p>16:04 종료 → 니시하라무라에서 가시마초 약 30분 → 온천 1시간 → 공항 25분 + 반납 20분 = 터미널 18:25. 체크인 마감 18:35까지 10분. 공항 20분 코스라 직행이 2시간 40분 여유인 점을 감안하면 직행이 안전하다</p>
     </div></div>
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>평일 2사무 플랜 예약 (총액 8,720엔, 점심+드링크바 포함)</li><li>라운딩이 6시간 이내로 끝나면 온천 경유 판단</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 그랜드 챔피언 2사무 가능 여부·평일 플랜 확인</li><li>그린피 미확인 — 예약사이트에서 확인</li></ul></div>
     </div>
   </div>
-  <p class="note src">※ 운영시간·요금은 2026-12-04 기준 공개 정보입니다. 2027년 3월 방문 전 재확인하세요.</p>
+  <p class="note src">※ 운영시간·요금은 2026-12-07 기준 공개 정보입니다. 2027년 3월 방문 전 재확인하세요.</p>
 </section>
 
 <section class="vpanel" id="v-A" data-vid="A">
@@ -1159,7 +1164,7 @@ footer ul{padding-left:18px}
 <tr data-arr="560" class="early"><td>대한항공</td><td>KE787</td><td>08:00</td><td class="arr">09:20<span class="mark">10시 전</span></td><td>매일</td></tr>
 </tbody></table>
 </article>
-<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="3" data-wkend="1" data-shopping="2">
+<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="4" data-wkend="1" data-shopping="2">
   <header>
     <div class="titleline">
       <h3>구마모토 <span class="iata">KMJ</span></h3>
@@ -1183,7 +1188,7 @@ footer ul{padding-left:18px}
     <div class="day golfday">
       <span class="dn">금</span>
       <span class="dv">종일 골프</span>
-      <span class="dd on">평일 2인 3곳</span>
+      <span class="dd on">평일 2인 4곳</span>
     </div>
     <div class="day">
       <span class="dn">토<em>주말</em></span>
@@ -1221,7 +1226,7 @@ footer ul{padding-left:18px}
   <p class="note src">※ 구마모토공항 국제선 공식 시간표 (2026-10)</p>
   <div class="coursebox">
     <div class="chead">
-      <span class="k">공항 50km 내 4곳 · 평일 2인 <strong>3곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 3곳 · 명문 1곳</span>
+      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>4곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
       <a class="verify" href="https://reserve.golfdigest.co.jp/s/category/2some/r/?state=%E4%B9%9D%E5%B7%9E%E3%83%BB%E6%B2%96%E7%B8%84&amp;prefecture=%E7%86%8A%E6%9C%AC%E7%9C%8C" target="_blank" rel="noopener">GDO 2사무 검색 ↗</a>
     </div>
     <table class="courses"><tbody><tr class="usable">
@@ -1245,6 +1250,20 @@ footer ul{padding-left:18px}
       <td><span class="tsome maybe">2인 플랜 있음</span><span class="nosur">할증 없음</span><span class="fee">평일 5,500엔~ / 휴일 9,000엔~ · 2사무 플랜: 아침첫팀 4,700엔(할증없음), 시간대한정 레귤러 8,200엔(2B 할증 +500엔)</span></td>
       <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430005/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02432/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">자란넷</a><span class="tnote">2사무 보증 플랜 복수 확인 — 「아침 첫 팀」은 할증 없음, 「시간대 한정 레귤러」는 2B 할증 +500엔. 플랜 대부분 점심 별도·셀프·18홀 스루 플레이. 락커 200엔 별도</span></td>
     </tr>
+<tr class="usable">
+      <td><strong>트라이얼 골프 &amp; 리조트 미나미아소</strong><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span><span class="ped">구 미나미아소 컨트리클럽</span></td>
+      <td class="num">40km<span class="muted"> / 65분</span></td>
+      <td class="num">18H</td>
+      <td><span class="tsome maybe">2인 플랜 있음</span><span class="fee">2사무 보증 예: [FW승입]무료 오후스루·카트내비 6,637엔(총액 7,800엔)</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a><span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
+    </tr>
+<tr class="">
+      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+      <td class="num">28km<span class="muted"> / 40분</span></td>
+      <td class="num">18H</td>
+      <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
+    </tr>
 <tr class="">
       <td><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span><span class="ped">아소 고원 코스</span></td>
       <td class="num">30km<span class="muted"> / 40분</span></td>
@@ -1252,7 +1271,7 @@ footer ul{padding-left:18px}
       <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
       <td class="bkcell"><span class="bk none">미게재 <a href="https://gora.golf.rakuten.co.jp/doc/special/easylink/kumamoto.html" target="_blank" rel="noopener">GORA 목록</a></span></td>
     </tr></tbody></table>
-    <p class="note warn">1곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
+    <p class="note warn">2곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
     
   </div>
   <table class="flights"><thead><tr><th>항공사</th><th>편명</th><th>출발</th><th>도착</th><th>운항일</th></tr></thead><tbody>
@@ -1728,7 +1747,7 @@ footer ul{padding-left:18px}
 <tr data-arr="560" class="early"><td>대한항공</td><td>KE787</td><td>08:00</td><td class="arr">09:20<span class="mark">10시 전</span></td><td>매일</td></tr>
 </tbody></table>
 </article>
-<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="3" data-wkend="3" data-shopping="2">
+<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="4" data-wkend="4" data-shopping="2">
   <header>
     <div class="titleline">
       <h3>구마모토 <span class="iata">KMJ</span></h3>
@@ -1771,7 +1790,7 @@ footer ul{padding-left:18px}
     <span class="muted">주말 라운딩 2인 가능 1곳 (전일 2사무)</span>
     
   </div>
-  <p class="note ret"><strong>월요일 라운딩 성립</strong> — 07:00 티업 → 12:00 종료, 현지 활동 마감 16:35 (귀국편 19:35 − 수속 2시간 − 공항이동 1시간). 평일이라 <em>평일 2사무 보증</em> 플랜을 그대로 쓸 수 있습니다 — 해당 3곳.</p>
+  <p class="note ret"><strong>월요일 라운딩 성립</strong> — 07:00 티업 → 12:00 종료, 현지 활동 마감 16:35 (귀국편 19:35 − 수속 2시간 − 공항이동 1시간). 평일이라 <em>평일 2사무 보증</em> 플랜을 그대로 쓸 수 있습니다 — 해당 4곳.</p>
   
 
   <dl class="specs">
@@ -1790,7 +1809,7 @@ footer ul{padding-left:18px}
   <p class="note src">※ 구마모토공항 국제선 공식 시간표 (2026-10)</p>
   <div class="coursebox">
     <div class="chead">
-      <span class="k">공항 50km 내 4곳 · 평일 2인 <strong>3곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 3곳 · 명문 1곳</span>
+      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>4곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
       <a class="verify" href="https://reserve.golfdigest.co.jp/s/category/2some/r/?state=%E4%B9%9D%E5%B7%9E%E3%83%BB%E6%B2%96%E7%B8%84&amp;prefecture=%E7%86%8A%E6%9C%AC%E7%9C%8C" target="_blank" rel="noopener">GDO 2사무 검색 ↗</a>
     </div>
     <table class="courses"><tbody><tr class="usable">
@@ -1814,6 +1833,20 @@ footer ul{padding-left:18px}
       <td><span class="tsome maybe">2인 플랜 있음</span><span class="nosur">할증 없음</span><span class="fee">평일 5,500엔~ / 휴일 9,000엔~ · 2사무 플랜: 아침첫팀 4,700엔(할증없음), 시간대한정 레귤러 8,200엔(2B 할증 +500엔)</span></td>
       <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430005/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02432/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">자란넷</a><span class="tnote">2사무 보증 플랜 복수 확인 — 「아침 첫 팀」은 할증 없음, 「시간대 한정 레귤러」는 2B 할증 +500엔. 플랜 대부분 점심 별도·셀프·18홀 스루 플레이. 락커 200엔 별도</span></td>
     </tr>
+<tr class="usable">
+      <td><strong>트라이얼 골프 &amp; 리조트 미나미아소</strong><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span><span class="ped">구 미나미아소 컨트리클럽</span></td>
+      <td class="num">40km<span class="muted"> / 65분</span></td>
+      <td class="num">18H</td>
+      <td><span class="tsome maybe">2인 플랜 있음</span><span class="fee">2사무 보증 예: [FW승입]무료 오후스루·카트내비 6,637엔(총액 7,800엔)</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a><span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
+    </tr>
+<tr class="">
+      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+      <td class="num">28km<span class="muted"> / 40분</span></td>
+      <td class="num">18H</td>
+      <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
+    </tr>
 <tr class="">
       <td><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span><span class="ped">아소 고원 코스</span></td>
       <td class="num">30km<span class="muted"> / 40분</span></td>
@@ -1821,7 +1854,7 @@ footer ul{padding-left:18px}
       <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
       <td class="bkcell"><span class="bk none">미게재 <a href="https://gora.golf.rakuten.co.jp/doc/special/easylink/kumamoto.html" target="_blank" rel="noopener">GORA 목록</a></span></td>
     </tr></tbody></table>
-    <p class="note warn">1곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
+    <p class="note warn">2곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
     
   </div>
   <table class="flights"><thead><tr><th>항공사</th><th>편명</th><th>출발</th><th>도착</th><th>운항일</th></tr></thead><tbody>
@@ -2187,7 +2220,7 @@ footer ul{padding-left:18px}
   <div class="mhead">
     <div>
       <h2 id="cmtitle">2인 플레이 가능 골프장</h2>
-      <p>공항 반경 50km 이내 · 전체 25곳 중 <strong>12곳</strong> 2인 플레이 · <strong>22곳</strong> 楽天GORA/じゃらん 게재</p>
+      <p>공항 반경 50km 이내 · 전체 27곳 중 <strong>13곳</strong> 2인 플레이 · <strong>24곳</strong> 楽天GORA/じゃらん 게재</p>
     </div>
     <div class="mactions">
       <label class="toggle"><input type="checkbox" id="mfilter" checked>2인 가능만</label>
@@ -2257,7 +2290,7 @@ footer ul{padding-left:18px}
             <span class="apcode">KMJ</span>
             <span class="apcity">구마모토</span>
             <span class="apmeta">도착 09:25 · 목 티업 11:25 · 온천 아소 우치노마키 55분</span>
-            <span class="apcount on">2인 3/4곳</span>
+            <span class="apcount on">2인 4/6곳</span>
           </th>
         </tr>
         <tr class="usable" data-usable="1" data-bookable="1" data-prestige="0">
@@ -2280,6 +2313,20 @@ footer ul{padding-left:18px}
           <td class="cts"><span class="tsome maybe">2인 플랜 있음</span><span class="nosur">할증 없음</span></td>
           <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430005/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02432/" target="_blank" rel="noopener" title="コスギリゾート阿蘇ハイランドゴルフコース">자란넷</a></td>
           <td class="crem">아소 5악·외륜산 일망 고원 코스 · 평일 5,500엔~ / 휴일 9,000엔~ · 2사무 플랜: 아침첫팀 4,700엔(할증없음), 시간대한정 레귤러 8,200엔(2B 할증 +500엔) · 2사무 할증 없음<span class="tnote">2사무 보증 플랜 복수 확인 — 「아침 첫 팀」은 할증 없음, 「시간대 한정 레귤러」는 2B 할증 +500엔. 플랜 대부분 점심 별도·셀프·18홀 스루 플레이. 락커 200엔 별도</span></td>
+        </tr>
+<tr class="usable" data-usable="1" data-bookable="1" data-prestige="0">
+          <td class="cname"><strong>트라이얼 골프 &amp; 리조트 미나미아소</strong><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span></td>
+          <td class="cdist">40km<span class="muted"> / 65분</span></td>
+          <td class="cts"><span class="tsome maybe">2인 플랜 있음</span></td>
+          <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a></td>
+          <td class="crem">구 미나미아소 컨트리클럽 · 2사무 보증 예: [FW승입]무료 오후스루·카트내비 6,637엔(총액 7,800엔)<span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
+        </tr>
+<tr class="nope" data-usable="0" data-bookable="1" data-prestige="0">
+          <td class="cname"><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+          <td class="cdist">28km<span class="muted"> / 40분</span></td>
+          <td class="cts"><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
+          <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a></td>
+          <td class="crem">—<span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
         </tr>
 <tr class="nope" data-usable="0" data-bookable="0" data-prestige="0">
           <td class="cname"><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span></td>
