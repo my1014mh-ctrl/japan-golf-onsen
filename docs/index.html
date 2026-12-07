@@ -237,6 +237,31 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .bmeta{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums}
 .btip{margin:6px 0 0;font-size:11.5px;color:var(--accent2)}
 .tblock.needs{background:color-mix(in srgb,var(--accent2) 6%,transparent);border-radius:8px;padding-left:8px}
+.sopts{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.sopts h4{margin:0 0 7px;font-size:12.5px;color:var(--accent2);font-weight:650}
+.snote{margin:0 0 10px;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.snote.warn{color:var(--accent2);margin-top:8px}
+table.stable{width:100%;border-collapse:collapse;font-size:12px}
+table.stable td{padding:7px 8px 7px 0;vertical-align:top}
+table.stable tr:not(.srow2){border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+table.stable tr.cur:not(.srow2){background:color-mix(in srgb,var(--accent2) 7%,transparent)}
+table.stable tr.bad{opacity:.6}
+.sname strong{font-size:12.5px}
+.scur{display:inline-block;font-size:9.5px;font-weight:700;color:var(--bg);background:var(--accent2);border-radius:4px;padding:1px 5px;margin-left:5px}
+.sdist{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink2);font-size:11.5px}
+.sfee{font-size:11px;color:var(--ink2)}
+.slink{white-space:nowrap}
+.slink a{font-size:10.5px;color:var(--b);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-right:3px}
+.wtag{font-size:10px;font-weight:650;border-radius:4px;padding:2px 6px;white-space:nowrap;border:1px solid var(--line);color:var(--ink2)}
+.wtag.w-ok{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.wtag.w-mid{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.wtag.w-no{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,transparent)}
+.srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
+@media (max-width:680px){
+  table.stable td{display:block;padding:2px 0}
+  table.stable tr:not(.srow2){padding:8px 0}
+  .sdist,.wtag,.sfee{display:inline-block;margin:3px 8px 2px 0}
+}
 .altbox,.decbox{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
 .altbox h4,.decbox h4{margin:0 0 9px;font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.02em}
 .alt{margin-bottom:11px;font-size:12.5px}
@@ -416,7 +441,7 @@ footer ul{padding-left:18px}
   <h1>2027년 3월 일본 골프·온천 — 오전 도착 가능 공항</h1>
   <p class="lede"><strong>인천 출발 3박 4일 · 토요일은 온천·쇼핑</strong>으로 비우고 나머지 3일을 라운딩에 씁니다. 두 일정(<strong>목~일</strong> / <strong>금~월</strong>)을 탭으로 비교하세요. 범위는 <strong>규슈 전역 + 히로시마</strong>이며, 골프장은 <strong>공항 반경 50km 이내 + 공항↔도시 축선</strong>의 코스만 추렸습니다.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 7. 오전 11:05</span>
+    <span>갱신 2026. 12. 7. 오전 11:10</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>후보 9개 공항</span>
@@ -521,7 +546,7 @@ footer ul{padding-left:18px}
       <div><strong>그랜드 챔피언 GC</strong><span class="bja">グランドチャンピオンゴルフクラブ</span>
       <span class="muted">니시하라무라 가와라 3838-4 · 공항 20분</span>
       <span class="dcfee">미확인</span>
-      <span class="dctwo">2사무 가능 여부 미확인 — 예약사이트 확인 필요</span>
+      <span class="dctwo">2사무 가능 확인</span>
       
       </div>
       <span class="dcteewrap"><span class="dctee">09:04</span><span class="dcstat ok">확정</span></span>
@@ -681,6 +706,7 @@ footer ul{padding-left:18px}
         </div>
       </li></ol>
       
+      
       <div class="decbox"><h4>정해야 할 것</h4><ul><li>렌터카 차급 — 골프백 2개 적재 가능 여부</li><li>에어비앤비 주차 — 전용 주차가 없으면 근처 코인파킹(12~24시간 약 1,500엔) 위치 확인</li><li>금요일 13:00 티업은 일몰(18:22)까지 5시간 22분 — 진행이 느려지면 하프 종료 판단 기준을 미리 정해둘 것</li></ul></div>
     </div>
 <div class="dcard">
@@ -813,6 +839,7 @@ footer ul{padding-left:18px}
           <p class="btip">⚠ 에어비앤비는 연기·냄새 규정이 엄격한 곳이 많다 — 예약 전 호스트에게 실내 구이 가능 여부를 확인할 것. 불가하면 철판·전기그릴 조리나 야키니쿠 식당으로 전환</p>
         </div>
       </li></ol>
+      
       <div class="altbox"><h4>대안 · 추가 선택지</h4><div class="alt">
       <strong>구사센리 · 아소산상</strong><span class="bja">草千里・阿蘇山上</span>
       <span class="altwhen">다이칸보 대체</span>
@@ -895,8 +922,63 @@ footer ul{padding-left:18px}
           
         </div>
       </li></ol>
+      <div class="sopts">
+          <h4>일요일 코스 대안 — 변경 가능</h4>
+          <p class="snote">일요일 코스는 변경 가능. 핵심 조건은 ① 일요일(주말) 2사무 가능 ② 시내에서 가까움. 현재 예약(미나미아소 65분)은 3곳 중 가장 멀고 주말 2사무도 미확인이다.</p>
+          <table class="stable"><tbody>
+            <tr class="">
+              <td class="sname"><strong>아소오즈 GC (아코디아)</strong><span class="ja">阿蘇大津ゴルフクラブ【アコーディア】</span></td>
+              <td class="sdist">시내 40분</td>
+              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
+              <td class="sfee">평일 6,990엔~ / 토·일·공휴일 10,990엔~</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02430/" target="_blank" rel="noopener">자란넷</a><a href="https://reserve.golfdigest.co.jp/golf-course/940107/" target="_blank" rel="noopener">GDO</a></td>
+            </tr>
+            <tr class="srow2"><td colspan="5">2사무 보증·할증 없음 플랜 확인. 오즈초 세타 — 공항 북쪽, 히고오즈역 택시 20분. 신규 후보 중 최우선</td></tr>
+            <tr class="">
+              <td class="sname"><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+              <td class="sdist">시내 40분</td>
+              <td><span class="wtag w-mid">2사무 가능 확인</span></td>
+              <td class="sfee">미확인</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430024/" target="_blank" rel="noopener">GORA</a></td>
+            </tr>
+            <tr class="srow2"><td colspan="5">2사무 가능 확인. 시내 40분·공항 20분으로 가장 가깝다. 단 월요일과 같은 코스</td></tr>
+            <tr class="">
+              <td class="sname"><strong>다카유바루 CC</strong><span class="ja">高遊原カントリークラブ</span></td>
+              <td class="sdist">시내 40분</td>
+              <td><span class="wtag w-unk">주말 미확인</span></td>
+              <td class="sfee">평일 2사무 9,000엔~</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02444/" target="_blank" rel="noopener">자란넷</a></td>
+            </tr>
+            <tr class="srow2"><td colspan="5">마시키초 다하라 — 공항 인접, 구마모토 시가지에서 가장 가까운 코스. 확인된 2사무 플랜은 평일 한정이라 주말은 미확인</td></tr>
+            <tr class=" bad">
+              <td class="sname"><strong>구마모토공항 CC</strong><span class="ja">熊本空港カントリークラブ</span></td>
+              <td class="sdist">시내 45분</td>
+              <td><span class="wtag w-no">주말 2사무 불가</span></td>
+              <td class="sfee">평일 셀프 2사무 9,800엔~</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener">자란넷</a></td>
+            </tr>
+            <tr class="srow2"><td colspan="5">⚠ 2사무는 평일만, 토·일·공휴일은 3백(3명)부터 — 일요일에는 쓸 수 없다</td></tr>
+            <tr class="">
+              <td class="sname"><strong>트라이얼 ASO COURSE</strong><span class="ja">トライアルゴルフ＆リゾート ASO COURSE</span></td>
+              <td class="sdist">시내 50분</td>
+              <td><span class="wtag w-ok">주말 2사무 확인</span></td>
+              <td class="sfee">토·일·공휴일 2사무 총액 13,750엔</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02439/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430004/" target="_blank" rel="noopener">GORA</a></td>
+            </tr>
+            <tr class="srow2"><td colspan="5">토·일·공휴일 2사무 보증을 직접 확인한 유일한 코스 — 주말 확실성 최고. 단 금요일과 같은 코스라 변화가 없다</td></tr>
+            <tr class="cur">
+              <td class="sname"><strong>트라이얼 미나미아소 코스</strong><span class="scur">현재 예약</span><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span></td>
+              <td class="sdist">시내 65분</td>
+              <td><span class="wtag w-unk">주말 미확인</span></td>
+              <td class="sfee">2사무 보증 예: 오후스루 총액 7,800엔</td>
+              <td class="slink"><a href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430039/" target="_blank" rel="noopener">GORA</a></td>
+            </tr>
+            <tr class="srow2 cur"><td colspan="5">현재 예약(09:46, 미확정). 왕복 2시간 10분으로 가장 멀고 주말 2사무 적용 여부가 미확인</td></tr>
+          </tbody></table>
+          <p class="snote warn">제외 — 우에키 CC: 예약사이트에 【閉鎖】 표기 — 폐쇄된 것으로 보임</p>
+        </div>
       
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 일요일 티업 미확정 — 09:46 예약 확정 필요</li><li>주말 2사무 가능 여부·할증 확인 (미나미아소 코스)</li><li>왕복 2시간 10분 — 3곳 중 가장 먼 코스라 아침 출발 시각 여유 확보</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 일요일 코스·티업 미확정 — 아래 대안 비교 참조</li><li>아소오즈 GC로 바꾸면 왕복이 2시간 10분 → 1시간 20분으로 줄고 주말 2사무 할증 없음 플랜을 쓸 수 있다</li><li>미나미아소를 유지하려면 주말 2사무 적용 여부를 먼저 확인</li></ul></div>
     </div>
 <div class="dcard">
       <div class="dhead"><span class="dname on">월</span><span class="dlabel">그랜드 챔피언 GC 09:04 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
@@ -974,6 +1056,7 @@ footer ul{padding-left:18px}
           
         </div>
       </li></ol>
+      
       <div class="altbox"><h4>대안 · 추가 선택지</h4><div class="alt">
       <strong>가시마 유모토 수이슌 온천 경유</strong><span class="bja">天然温泉 嘉島湯元水春</span>
       <span class="altwhen">라운딩이 30분 이상 빨리 끝날 때</span>
@@ -1164,7 +1247,7 @@ footer ul{padding-left:18px}
 <tr data-arr="560" class="early"><td>대한항공</td><td>KE787</td><td>08:00</td><td class="arr">09:20<span class="mark">10시 전</span></td><td>매일</td></tr>
 </tbody></table>
 </article>
-<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="4" data-wkend="1" data-shopping="2">
+<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="5" data-wkend="1" data-shopping="2">
   <header>
     <div class="titleline">
       <h3>구마모토 <span class="iata">KMJ</span></h3>
@@ -1188,7 +1271,7 @@ footer ul{padding-left:18px}
     <div class="day golfday">
       <span class="dn">금</span>
       <span class="dv">종일 골프</span>
-      <span class="dd on">평일 2인 4곳</span>
+      <span class="dd on">평일 2인 5곳</span>
     </div>
     <div class="day">
       <span class="dn">토<em>주말</em></span>
@@ -1226,7 +1309,7 @@ footer ul{padding-left:18px}
   <p class="note src">※ 구마모토공항 국제선 공식 시간표 (2026-10)</p>
   <div class="coursebox">
     <div class="chead">
-      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>4곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
+      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>5곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
       <a class="verify" href="https://reserve.golfdigest.co.jp/s/category/2some/r/?state=%E4%B9%9D%E5%B7%9E%E3%83%BB%E6%B2%96%E7%B8%84&amp;prefecture=%E7%86%8A%E6%9C%AC%E7%9C%8C" target="_blank" rel="noopener">GDO 2사무 검색 ↗</a>
     </div>
     <table class="courses"><tbody><tr class="usable">
@@ -1240,8 +1323,15 @@ footer ul{padding-left:18px}
       <td><strong>구마모토공항 CC</strong><span class="ja">熊本空港カントリークラブ</span><span class="ped">1974년 개장 명문 · 공항 인접</span></td>
       <td class="num">3km<span class="muted"> / 5분</span></td>
       <td class="num">18H</td>
+      <td><span class="tsome ok">평일 2인</span><span class="wkno">일요일 불가</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430018/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">자란넷</a><span class="tnote">⚠ 2사무는 평일만 — 토·일·공휴일은 3백(3명)부터. 평일 셀프 2사무 9,800엔~. 일요일 라운딩에는 쓸 수 없다</span></td>
+    </tr>
+<tr class="usable">
+      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+      <td class="num">28km<span class="muted"> / 40분</span></td>
+      <td class="num">18H</td>
       <td><span class="tsome maybe">2인 플랜 있음</span></td>
-      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430018/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">자란넷</a><span class="tnote">⚠ 확인된 2사무 보증 플랜이 「月・火限定」 셀프데이(총 9,500엔) — 금·일·월 등 실제 플레이 요일에 적용되는지 반드시 확인해야 함</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 확인(예약 확인 기준). 월요일(평일) 라운딩 — 주말 적용 여부는 별도 확인</span></td>
     </tr>
 <tr class="usable">
       <td><strong>코스기 리조트 아소 하이랜드</strong><span class="ja">コスギリゾート阿蘇ハイランドゴルフコース</span><span class="ped">아소 5악·외륜산 일망 고원 코스</span></td>
@@ -1258,20 +1348,13 @@ footer ul{padding-left:18px}
       <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a><span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
     </tr>
 <tr class="">
-      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
-      <td class="num">28km<span class="muted"> / 40분</span></td>
-      <td class="num">18H</td>
-      <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
-      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
-    </tr>
-<tr class="">
       <td><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span><span class="ped">아소 고원 코스</span></td>
       <td class="num">30km<span class="muted"> / 40분</span></td>
       <td class="num">18H</td>
       <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
       <td class="bkcell"><span class="bk none">미게재 <a href="https://gora.golf.rakuten.co.jp/doc/special/easylink/kumamoto.html" target="_blank" rel="noopener">GORA 목록</a></span></td>
     </tr></tbody></table>
-    <p class="note warn">2곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
+    <p class="note warn">1곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
     
   </div>
   <table class="flights"><thead><tr><th>항공사</th><th>편명</th><th>출발</th><th>도착</th><th>운항일</th></tr></thead><tbody>
@@ -1747,7 +1830,7 @@ footer ul{padding-left:18px}
 <tr data-arr="560" class="early"><td>대한항공</td><td>KE787</td><td>08:00</td><td class="arr">09:20<span class="mark">10시 전</span></td><td>매일</td></tr>
 </tbody></table>
 </article>
-<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="4" data-wkend="4" data-shopping="2">
+<article class="card tier-A" data-region="규슈" data-golf="3" data-onsen="3" data-arrmin="565" data-earliest="09:25" data-score="36" data-iata="KMJ" data-early="1" data-earlycount="1" data-rounds="3" data-sunday="1" data-twosome="5" data-wkend="5" data-shopping="2">
   <header>
     <div class="titleline">
       <h3>구마모토 <span class="iata">KMJ</span></h3>
@@ -1790,7 +1873,7 @@ footer ul{padding-left:18px}
     <span class="muted">주말 라운딩 2인 가능 1곳 (전일 2사무)</span>
     
   </div>
-  <p class="note ret"><strong>월요일 라운딩 성립</strong> — 07:00 티업 → 12:00 종료, 현지 활동 마감 16:35 (귀국편 19:35 − 수속 2시간 − 공항이동 1시간). 평일이라 <em>평일 2사무 보증</em> 플랜을 그대로 쓸 수 있습니다 — 해당 4곳.</p>
+  <p class="note ret"><strong>월요일 라운딩 성립</strong> — 07:00 티업 → 12:00 종료, 현지 활동 마감 16:35 (귀국편 19:35 − 수속 2시간 − 공항이동 1시간). 평일이라 <em>평일 2사무 보증</em> 플랜을 그대로 쓸 수 있습니다 — 해당 5곳.</p>
   
 
   <dl class="specs">
@@ -1809,7 +1892,7 @@ footer ul{padding-left:18px}
   <p class="note src">※ 구마모토공항 국제선 공식 시간표 (2026-10)</p>
   <div class="coursebox">
     <div class="chead">
-      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>4곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
+      <span class="k">공항 50km 내 6곳 · 평일 2인 <strong>5곳</strong> / 일요일 2인 <strong>1곳</strong> · 예약 게재 5곳 · 명문 1곳</span>
       <a class="verify" href="https://reserve.golfdigest.co.jp/s/category/2some/r/?state=%E4%B9%9D%E5%B7%9E%E3%83%BB%E6%B2%96%E7%B8%84&amp;prefecture=%E7%86%8A%E6%9C%AC%E7%9C%8C" target="_blank" rel="noopener">GDO 2사무 검색 ↗</a>
     </div>
     <table class="courses"><tbody><tr class="usable">
@@ -1823,8 +1906,15 @@ footer ul{padding-left:18px}
       <td><strong>구마모토공항 CC</strong><span class="ja">熊本空港カントリークラブ</span><span class="ped">1974년 개장 명문 · 공항 인접</span></td>
       <td class="num">3km<span class="muted"> / 5분</span></td>
       <td class="num">18H</td>
+      <td><span class="tsome ok">평일 2인</span><span class="wkno">일요일 불가</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430018/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">자란넷</a><span class="tnote">⚠ 2사무는 평일만 — 토·일·공휴일은 3백(3명)부터. 평일 셀프 2사무 9,800엔~. 일요일 라운딩에는 쓸 수 없다</span></td>
+    </tr>
+<tr class="usable">
+      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+      <td class="num">28km<span class="muted"> / 40분</span></td>
+      <td class="num">18H</td>
       <td><span class="tsome maybe">2인 플랜 있음</span></td>
-      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430018/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">자란넷</a><span class="tnote">⚠ 확인된 2사무 보증 플랜이 「月・火限定」 셀프데이(총 9,500엔) — 금·일·월 등 실제 플레이 요일에 적용되는지 반드시 확인해야 함</span></td>
+      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 확인(예약 확인 기준). 월요일(평일) 라운딩 — 주말 적용 여부는 별도 확인</span></td>
     </tr>
 <tr class="usable">
       <td><strong>코스기 리조트 아소 하이랜드</strong><span class="ja">コスギリゾート阿蘇ハイランドゴルフコース</span><span class="ped">아소 5악·외륜산 일망 고원 코스</span></td>
@@ -1841,20 +1931,13 @@ footer ul{padding-left:18px}
       <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a><span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
     </tr>
 <tr class="">
-      <td><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
-      <td class="num">28km<span class="muted"> / 40분</span></td>
-      <td class="num">18H</td>
-      <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
-      <td class="bkcell"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a><span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
-    </tr>
-<tr class="">
       <td><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span><span class="ped">아소 고원 코스</span></td>
       <td class="num">30km<span class="muted"> / 40분</span></td>
       <td class="num">18H</td>
       <td><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
       <td class="bkcell"><span class="bk none">미게재 <a href="https://gora.golf.rakuten.co.jp/doc/special/easylink/kumamoto.html" target="_blank" rel="noopener">GORA 목록</a></span></td>
     </tr></tbody></table>
-    <p class="note warn">2곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
+    <p class="note warn">1곳은 2인 플레이 여부 미확인 — 예약사이트에서 확인하세요.</p>
     
   </div>
   <table class="flights"><thead><tr><th>항공사</th><th>편명</th><th>출발</th><th>도착</th><th>운항일</th></tr></thead><tbody>
@@ -2220,7 +2303,7 @@ footer ul{padding-left:18px}
   <div class="mhead">
     <div>
       <h2 id="cmtitle">2인 플레이 가능 골프장</h2>
-      <p>공항 반경 50km 이내 · 전체 27곳 중 <strong>13곳</strong> 2인 플레이 · <strong>24곳</strong> 楽天GORA/じゃらん 게재</p>
+      <p>공항 반경 50km 이내 · 전체 27곳 중 <strong>14곳</strong> 2인 플레이 · <strong>24곳</strong> 楽天GORA/じゃらん 게재</p>
     </div>
     <div class="mactions">
       <label class="toggle"><input type="checkbox" id="mfilter" checked>2인 가능만</label>
@@ -2290,7 +2373,7 @@ footer ul{padding-left:18px}
             <span class="apcode">KMJ</span>
             <span class="apcity">구마모토</span>
             <span class="apmeta">도착 09:25 · 목 티업 11:25 · 온천 아소 우치노마키 55분</span>
-            <span class="apcount on">2인 4/6곳</span>
+            <span class="apcount on">2인 5/6곳</span>
           </th>
         </tr>
         <tr class="usable" data-usable="1" data-bookable="1" data-prestige="0">
@@ -2303,9 +2386,16 @@ footer ul{padding-left:18px}
 <tr class="usable" data-usable="1" data-bookable="1" data-prestige="1">
           <td class="cname"><strong>구마모토공항 CC</strong><span class="pres">명문</span><span class="ja">熊本空港カントリークラブ</span></td>
           <td class="cdist">3km<span class="muted"> / 5분</span></td>
-          <td class="cts"><span class="tsome maybe">2인 플랜 있음</span></td>
+          <td class="cts"><span class="tsome ok">평일 2인</span><span class="wkno">일요일 불가</span></td>
           <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430018/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02431/" target="_blank" rel="noopener" title="熊本空港カントリークラブ">자란넷</a></td>
-          <td class="crem">1974년 개장 명문 · 공항 인접<span class="tnote">⚠ 확인된 2사무 보증 플랜이 「月・火限定」 셀프데이(총 9,500엔) — 금·일·월 등 실제 플레이 요일에 적용되는지 반드시 확인해야 함</span></td>
+          <td class="crem">1974년 개장 명문 · 공항 인접<span class="tnote">⚠ 2사무는 평일만 — 토·일·공휴일은 3백(3명)부터. 평일 셀프 2사무 9,800엔~. 일요일 라운딩에는 쓸 수 없다</span></td>
+        </tr>
+<tr class="usable" data-usable="1" data-bookable="1" data-prestige="0">
+          <td class="cname"><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
+          <td class="cdist">28km<span class="muted"> / 40분</span></td>
+          <td class="cts"><span class="tsome maybe">2인 플랜 있음</span></td>
+          <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a></td>
+          <td class="crem">—<span class="tnote">2사무 가능 확인(예약 확인 기준). 월요일(평일) 라운딩 — 주말 적용 여부는 별도 확인</span></td>
         </tr>
 <tr class="usable" data-usable="1" data-bookable="1" data-prestige="0">
           <td class="cname"><strong>코스기 리조트 아소 하이랜드</strong><span class="ja">コスギリゾート阿蘇ハイランドゴルフコース</span></td>
@@ -2320,13 +2410,6 @@ footer ul{padding-left:18px}
           <td class="cts"><span class="tsome maybe">2인 플랜 있음</span></td>
           <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430039/" target="_blank" rel="noopener" title="【南阿蘇コース】トライアルゴルフ＆リゾート">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener" title="［南阿蘇コース］トライアルゴルフ＆リゾート">자란넷</a></td>
           <td class="crem">구 미나미아소 컨트리클럽 · 2사무 보증 예: [FW승입]무료 오후스루·카트내비 6,637엔(총액 7,800엔)<span class="tnote">2사무 보증 플랜 확인. 일요일(주말) 적용 여부는 미확인 — 예약 시 확인 필요</span></td>
-        </tr>
-<tr class="nope" data-usable="0" data-bookable="1" data-prestige="0">
-          <td class="cname"><strong>그랜드 챔피언 GC</strong><span class="ja">グランドチャンピオンゴルフクラブ</span></td>
-          <td class="cdist">28km<span class="muted"> / 40분</span></td>
-          <td class="cts"><span class="tsome unk">확인 필요</span><span class="wkno">일요일 불가</span></td>
-          <td class="cbk"><a class="bk gora" href="https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">GORA</a><a class="bk jalan" href="https://golf-jalan.net/gc02442/" target="_blank" rel="noopener" title="グランドチャンピオンゴルフクラブ">자란넷</a></td>
-          <td class="crem">—<span class="tnote">2사무 가능 여부 미확인 — 예약사이트에서 확인 필요</span></td>
         </tr>
 <tr class="nope" data-usable="0" data-bookable="0" data-prestige="0">
           <td class="cname"><strong>아소 GC</strong><span class="ja">阿蘇ゴルフクラブ</span></td>

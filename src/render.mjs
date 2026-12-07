@@ -316,6 +316,28 @@ function itineraryPanel(it) {
       <p class="dsum">${esc(x.summary)}</p>
       ${x.lodging ? `<p class="dlodging"><span>숙박</span>${esc(x.lodging)}</p>` : ''}
       <ol class="timeline">${blocks}</ol>
+      ${x.dow === 7 && it.sundayOptions ? (() => {
+        const W = { ok: { t: '주말 2사무 확인', c: 'w-ok' }, 'ok-nosurcharge': { t: '주말 2사무 · 할증 없음', c: 'w-ok' },
+          likely: { t: '2사무 가능 확인', c: 'w-mid' }, unknown: { t: '주말 미확인', c: 'w-unk' }, no: { t: '주말 2사무 불가', c: 'w-no' } };
+        const o = it.sundayOptions;
+        return `<div class="sopts">
+          <h4>일요일 코스 대안 — 변경 가능</h4>
+          <p class="snote">${esc(o.note)}</p>
+          <table class="stable"><tbody>
+${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
+          const w = W[x2.weekend] ?? W.unknown;
+          return `            <tr class="${x2.current ? 'cur' : ''}${x2.weekend === 'no' ? ' bad' : ''}">
+              <td class="sname"><strong>${esc(x2.name)}</strong>${x2.current ? '<span class="scur">현재 예약</span>' : ''}<span class="ja">${esc(x2.ja)}</span></td>
+              <td class="sdist">시내 ${x2.fromCityMin}분</td>
+              <td><span class="wtag ${w.c}">${esc(w.t)}</span></td>
+              <td class="sfee">${esc(x2.fee)}</td>
+              <td class="slink">${[['자란넷', x2.jalan], ['GORA', x2.gora], ['GDO', x2.gdo]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
+            </tr>
+            <tr class="srow2${x2.current ? ' cur' : ''}"><td colspan="5">${esc(x2.note)}</td></tr>`;
+        }).join('\n')}
+          </tbody></table>
+          ${(o.excluded ?? []).map((e) => `<p class="snote warn">제외 — ${esc(e.name)}: ${esc(e.reason)}</p>`).join('')}
+        </div>` })() : ''}
       ${alts ? `<div class="altbox"><h4>대안 · 추가 선택지</h4>${alts}</div>` : ''}
       ${decs ? `<div class="decbox"><h4>정해야 할 것</h4><ul>${decs}</ul></div>` : ''}
     </div>`;
@@ -631,6 +653,31 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .bmeta{font-size:10.5px;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums}
 .btip{margin:6px 0 0;font-size:11.5px;color:var(--accent2)}
 .tblock.needs{background:color-mix(in srgb,var(--accent2) 6%,transparent);border-radius:8px;padding-left:8px}
+.sopts{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.sopts h4{margin:0 0 7px;font-size:12.5px;color:var(--accent2);font-weight:650}
+.snote{margin:0 0 10px;font-size:11.5px;color:var(--ink2);line-height:1.55}
+.snote.warn{color:var(--accent2);margin-top:8px}
+table.stable{width:100%;border-collapse:collapse;font-size:12px}
+table.stable td{padding:7px 8px 7px 0;vertical-align:top}
+table.stable tr:not(.srow2){border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+table.stable tr.cur:not(.srow2){background:color-mix(in srgb,var(--accent2) 7%,transparent)}
+table.stable tr.bad{opacity:.6}
+.sname strong{font-size:12.5px}
+.scur{display:inline-block;font-size:9.5px;font-weight:700;color:var(--bg);background:var(--accent2);border-radius:4px;padding:1px 5px;margin-left:5px}
+.sdist{white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink2);font-size:11.5px}
+.sfee{font-size:11px;color:var(--ink2)}
+.slink{white-space:nowrap}
+.slink a{font-size:10.5px;color:var(--b);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-right:3px}
+.wtag{font-size:10px;font-weight:650;border-radius:4px;padding:2px 6px;white-space:nowrap;border:1px solid var(--line);color:var(--ink2)}
+.wtag.w-ok{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.wtag.w-mid{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.wtag.w-no{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,transparent)}
+.srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
+@media (max-width:680px){
+  table.stable td{display:block;padding:2px 0}
+  table.stable tr:not(.srow2){padding:8px 0}
+  .sdist,.wtag,.sfee{display:inline-block;margin:3px 8px 2px 0}
+}
 .altbox,.decbox{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
 .altbox h4,.decbox h4{margin:0 0 9px;font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.02em}
 .alt{margin-bottom:11px;font-size:12.5px}
