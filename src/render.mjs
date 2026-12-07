@@ -235,64 +235,43 @@ function promoPanel(promos) {
   const checked = promos.meta.checkedAt;
   const days = Math.floor((Date.now() - new Date(checked)) / 86400000);
   const stale = days > (promos.meta.staleAfterDays ?? 30);
-  const country = promos.meta.targetCountry ?? '일본';
+  const channel = promos.meta.bookingChannelLabel ?? '';
 
   const card = (p) => {
     const active = p.status === 'active';
-    const applies = p.applies !== false;
-    const badge = !applies ? '예약 채널 불일치' : active ? '진행 중' : p.status === 'ended' ? '현재 종료' : '확인 필요';
-    return `<div class="pcard${applies && active ? ' on' : ' off'}${applies ? '' : ' na'}">
+    return `<div class="pcard${active ? ' on' : ' off'}">
       <div class="pctop">
-        <strong>${esc(p.card)}</strong><span class="pchan">${esc(p.ota ?? '')}</span>
-        <span class="pcbadge${applies && active ? ' on' : ''}">${esc(badge)}</span>
+        <strong>${esc(p.card)}</strong>
+        <span class="pcbadge${active ? ' on' : ''}">${active ? '진행 중' : '종료'}</span>
       </div>
       <div class="pcrate">
-        <span class="pcnum">${esc(p.countryRate ?? '—')}</span>
-        <span class="pclab">${esc(country)} 적용${active ? '' : ' (재개 시)'}</span>
+        <span class="pcnum">${esc(p.rate ?? '—')}</span>
+        ${p.period ? `<span class="pclab">${esc(p.period)}</span>` : ''}
       </div>
-      ${p.codes?.length
-        ? `<div class="pccode"><span class="k">할인코드</span>${p.codes.map((c) => `<code>${esc(c)}</code>`).join('')}</div>`
-        : p.historicalCodes?.length
-          ? `<div class="pccode"><span class="k">지난 코드</span>${p.historicalCodes.map((c) => `<code class="past">${esc(c.code)}</code>`).join('')}<span class="muted">${esc(p.historicalNote ?? '')}</span></div>`
-          : '<div class="pccode"><span class="k">할인코드</span><span class="muted">없음 — 카드번호로 자동 적용</span></div>'}
-      ${p.maxCapUsd ? `<div class="pcline"><span class="k">건당 상한</span>$${esc(p.maxCapUsd)}</div>` : ''}
-      ${p.officialConfirmedAt ? `<div class="pcline"><span class="k">공식 안내</span>${esc(p.officialConfirmedAt)} 기준${p.bookFrom ? ` · 예약 ${esc(p.bookFrom)}~` : ''}</div>` : ''}
-      <p class="pchow">${esc(p.howTo ?? '')}</p>
       ${p.summary ? `<p class="pcsum">${esc(p.summary)}</p>` : ''}
+      <div class="pcline"><span class="k">받는 법</span>${esc(p.howTo ?? '')}</div>
       ${p.caveat ? `<p class="pcwarn">${esc(p.caveat)}</p>` : ''}
-      ${!applies ? `<p class="pcwarn">숙소를 ${esc(promos.meta.bookingChannelLabel ?? '')}로 예약하므로 이 할인은 적용되지 않습니다 — 참고용</p>` : ''}
-      ${p.kbEvent?.expired ? `<p class="pcwarn">⚠ KB카드에 올라와 있는 이 이벤트 페이지는 <strong>만료 행사</strong>입니다 — 예약 ${esc(p.kbEvent.period ?? '')}. 페이지가 남아 있어도 적용되지 않습니다.</p>` : ''}
       <div class="pclinks">
-        ${active ? `<a class="cta" href="${esc(p.applyUrl)}" target="_blank" rel="noopener">아고다에서 적용하기 →</a>` : ''}
+        <a class="cta" href="${esc(p.applyUrl)}" target="_blank" rel="noopener">${esc(channel)} 열기 →</a>
         ${(p.sources ?? []).map((x) => `<a class="plink${x.ok ? '' : ' dead'}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}${x.ok ? '' : ` (HTTP ${x.status})`}</a>`).join('')}
       </div>
     </div>`;
   };
 
-  const rank = (promos.cardRanking ?? []).slice(0, 5);
-  const best = rank[0];
-  const mine = new Set(promos.promos.map((p) => p.card));
-
   return `<section class="promo${stale ? ' stale' : ''}">
   <div class="phead">
     <div>
       <span class="pkicker">숙소 결제 할인</span>
-      <h3>숙소 결제 할인 — ${esc(promos.meta.bookingChannelLabel ?? '')} 예약 기준</h3>
+      <h3>${esc(channel)} 예약 기준</h3>
     </div>
     <div class="pcheck">
       <span class="pdate">확인 ${esc(checked.slice(0, 10))}</span>
       <span class="pago${stale ? ' warn' : ''}">${days === 0 ? '오늘' : `${days}일 전`}</span>
     </div>
   </div>
-  <div class="pgrid">${[...promos.promos].sort((a, b) => (b.applies === true) - (a.applies === true)).map(card).join('')}</div>
-  ${rank.length ? `<div class="prank">
-    <span class="k">참고 · 아고다 기준 최고 요율</span>
-    ${rank.map((c) => `<span class="rchip${c === best ? ' top' : ''}${mine.has(c.card) ? ' mine' : ''}">${esc(c.card)} ${c.maxRate}%</span>`).join('')}
-    <a class="plink" href="${esc(promos.rankingUrl)}" target="_blank" rel="noopener">전체 비교 →</a>
-  </div>
-  <p class="pnote">이 요율은 <strong>아고다 예약</strong> 기준입니다. 숙소를 에어비앤비로 잡았으므로 직접 적용되지 않고, 아고다로 다른 숙소를 잡을 때만 참고하세요.</p>` : ''}
-  ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 예약 전 직접 확인하세요.</p>`
-    : `<p class="pnote">${esc(promos.meta.note ?? '')} 주간 배치가 월요일마다 재확인합니다.</p>`}
+  <div class="pgrid">${promos.promos.map(card).join('')}</div>
+  ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 카드사 이벤트는 분기 단위로 바뀌니 결제 전 직접 확인하세요.</p>`
+    : `<p class="pnote">${esc(promos.meta.note ?? '')} 주간 배치가 월요일마다 링크 생존을 재확인합니다.</p>`}
 </section>`;
 }
 
@@ -543,31 +522,14 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .pctop strong{font-size:14px}
 .pcbadge{font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
 .pcbadge.on{color:var(--bg);background:var(--b);border-color:var(--b)}
-.pcard.na{opacity:.55;border-style:dashed}
-.pchan{font-size:10.5px;color:var(--ink2);margin-right:auto;margin-left:2px}
 .pcrate{display:flex;align-items:baseline;gap:7px;margin:9px 0 10px}
 .pcnum{font-family:var(--mono);font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink2)}
 .pcard.on .pcnum{color:var(--b)}
 .pclab{font-size:11px;color:var(--ink2)}
-.pccode,.pcline{display:flex;gap:7px;align-items:baseline;font-size:11.5px;margin-bottom:4px;flex-wrap:wrap}
-.pccode .k,.pcline .k{min-width:58px;color:var(--ink2);font-size:11px}
-.pccode code.past{background:transparent;color:var(--ink2);border:1px dashed var(--line);text-decoration:line-through}
-.pccode code{font-family:var(--mono);font-size:11.5px;font-weight:650;color:var(--bg);background:var(--accent2);border-radius:4px;padding:1px 6px}
 .pchow{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
 .pcsum{margin:6px 0 0;font-size:11px;color:var(--ink2);line-height:1.5;opacity:.85}
 .pcwarn{margin:8px 0 0;font-size:11.5px;color:var(--accent2);line-height:1.5}
 .pclinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.prank{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.prank .k{font-size:11px;color:var(--ink2);margin-right:2px}
-.rchip{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
-.rchip.top{color:var(--bg);background:var(--accent2);border-color:var(--accent2);font-weight:650}
-.rchip.mine{border-color:color-mix(in srgb,var(--b) 45%,transparent)}
-.psum{margin:10px 0 0;font-size:13px;line-height:1.6}
-.pdl{margin:11px 0 0;display:grid;gap:6px}
-.pdl > div{display:flex;gap:10px;font-size:12px}
-.pdl dt{min-width:62px;color:var(--ink2);font-size:11.5px;margin:0}
-.pdl dd{margin:0;line-height:1.5}
-.pcaveat{color:var(--accent2)}
 .plinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}
 .plink{font-size:11.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none}
 .plink:hover{color:var(--ink);border-color:var(--ink2)}
