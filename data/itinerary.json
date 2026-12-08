@@ -561,9 +561,9 @@
         }
       ],
       "decisions": [
-        "⚠ 일요일 코스·티업 미확정 — 대안 비교표 참조",
-        "주말 2사무 가능 여부·할증 확인 (미나미아소 코스)",
-        "코스 샤워 생략 여부 — 온천에서 씻으면 30분을 온천에 돌릴 수 있다"
+        "⚠ 일요일 코스 미확정 — 1시간 이내 후보 재탐색 결과는 아래 비교표",
+        "구마모토 중앙 CC로 바꾸면 왕복이 2시간 10분 → 1시간 10분으로 줄고 토·일 할증 없는 2사무 플랜을 쓸 수 있다",
+        "코스를 바꾸면 온천도 재검토 — 木の香湯은 미나미아소 코스 기준이다"
       ],
       "lodging": "에어비앤비 (구마모토성 근처) — 연박 셋째"
     },
@@ -688,73 +688,105 @@
   ],
   "lodgingNote": "driveMin은 4일간 총 운전시간 추정(분), 확정 티업(금 13:00 · 일 09:46 · 월 09:04) 기준. 월요일 그랜드 챔피언이 공항 20분이라 귀국일 이동이 크게 줄었다.",
   "sundayOptions": {
-    "note": "일요일 코스는 변경 가능. 핵심 조건은 ① 일요일(주말) 2사무 가능 ② 시내에서 가까움. 현재 예약(미나미아소 65분)은 3곳 중 가장 멀고 주말 2사무도 미확인이다.",
-    "checkedAt": "2026-12-07",
+    "note": "일요일 코스 재탐색 — 조건 ① 시내(中央区 하나바타초)에서 **1시간 이내** ② 금요일(트라이얼 ASO)·월요일(그랜드 챔피언)과 겹치지 않음 ③ 일요일(주말) 2사무 가능. 현재 예약인 미나미아소(65분)는 1시간 초과라 조건에서 벗어난다.",
+    "checkedAt": "2026-12-08",
+    "criteria": {
+      "maxFromCityMin": 60,
+      "excludeCourses": [
+        "트라이얼 ASO COURSE (금요일)",
+        "그랜드 챔피언 GC (월요일)"
+      ]
+    },
     "excluded": [
       {
+        "name": "트라이얼 ASO COURSE",
+        "reason": "금요일 13:00 라운딩과 중복"
+      },
+      {
+        "name": "그랜드 챔피언 GC",
+        "reason": "월요일 09:04 라운딩과 중복"
+      },
+      {
+        "name": "트라이얼 미나미아소 코스",
+        "reason": "시내 65분 — 1시간 초과 (현재 예약 중인 코스)"
+      },
+      {
+        "name": "아카미즈 골프리조트",
+        "reason": "시내 약 70분 — 1시간 초과. 토·일 2사무 보증 플랜은 있음 (아소시 아카미즈)"
+      },
+      {
+        "name": "구마모토공항 CC",
+        "reason": "2사무가 평일만 — 토·일·공휴일은 3백(3명)부터"
+      },
+      {
         "name": "우에키 CC",
-        "reason": "예약사이트에 【閉鎖】 표기 — 폐쇄된 것으로 보임"
+        "reason": "예약사이트에 【閉鎖】 표기 — 폐쇄"
+      },
+      {
+        "name": "코스기 리조트 아소 하이랜드",
+        "reason": "시내 1시간 10분대 — 1시간 초과"
+      },
+      {
+        "name": "그린랜드 리조트 골프 코스",
+        "reason": "시내 약 1시간이나 방향이 북서쪽(아라오시)으로 토요일 아소 동선과 정반대"
       }
     ],
     "options": [
       {
-        "name": "트라이얼 미나미아소 코스",
-        "ja": "トライアルゴルフ＆リゾート 南阿蘇コース",
-        "current": true,
-        "fromCityMin": 65,
-        "weekend": "unknown",
-        "fee": "2사무 보증 예: 오후스루 총액 7,800엔",
-        "note": "현재 예약(09:46, 미확정). 왕복 2시간 10분으로 가장 멀고 주말 2사무 적용 여부가 미확인",
-        "jalan": "https://golf-jalan.net/gc02437/",
-        "gora": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430039/"
-      },
-      {
-        "name": "아소오즈 GC (아코디아)",
-        "ja": "阿蘇大津ゴルフクラブ【アコーディア】",
-        "fromCityMin": 40,
+        "name": "구마모토 중앙 CC",
+        "ja": "くまもと中央カントリークラブ",
+        "recommend": true,
+        "fromCityMin": 35,
         "weekend": "ok-nosurcharge",
-        "fee": "평일 6,990엔~ / 토·일·공휴일 10,990엔~",
-        "note": "2사무 보증·할증 없음 플랜 확인. 오즈초 세타 — 공항 북쪽, 히고오즈역 택시 20분. 신규 후보 중 최우선",
-        "jalan": "https://golf-jalan.net/gc02430/",
-        "gdo": "https://reserve.golfdigest.co.jp/golf-course/940107/"
-      },
-      {
-        "name": "트라이얼 ASO COURSE",
-        "ja": "トライアルゴルフ＆リゾート ASO COURSE",
-        "fromCityMin": 50,
-        "weekend": "ok",
-        "fee": "토·일·공휴일 2사무 총액 13,750엔",
-        "note": "토·일·공휴일 2사무 보증을 직접 확인한 유일한 코스 — 주말 확실성 최고. 단 금요일과 같은 코스라 변화가 없다",
-        "jalan": "https://golf-jalan.net/gc02439/",
-        "gora": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430004/"
-      },
-      {
-        "name": "그랜드 챔피언 GC",
-        "ja": "グランドチャンピオンゴルフクラブ",
-        "fromCityMin": 40,
-        "weekend": "likely",
-        "fee": "미확인",
-        "note": "2사무 가능 확인. 시내 40분·공항 20분으로 가장 가깝다. 단 월요일과 같은 코스",
-        "jalan": "https://golf-jalan.net/gc02442/",
-        "gora": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430024/"
+        "fee": "토·일·공휴일 서코스 스루 2사무 보증·할증 없음 10,028엔(총액 11,520엔)",
+        "place": "菊池市 旭志川辺 1217",
+        "tel": "096-293-3300",
+        "note": "시내 중심부에서 약 35분으로 후보 중 최단. 기타구마모토 스마트IC 20분, 히고오즈역 15분. 토·일 할증 없는 2사무 플랜이 구체적으로 확인됨 — 현재 예약(65분)의 절반 거리",
+        "jalan": "https://golf-jalan.net/gc02419/",
+        "gora": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430021/"
       },
       {
         "name": "다카유바루 CC",
         "ja": "高遊原カントリークラブ",
         "fromCityMin": 40,
         "weekend": "unknown",
-        "fee": "평일 2사무 9,000엔~",
-        "note": "마시키초 다하라 — 공항 인접, 구마모토 시가지에서 가장 가까운 코스. 확인된 2사무 플랜은 평일 한정이라 주말은 미확인",
+        "fee": "평일 2사무 9,000엔~ (주말 플랜 미확인)",
+        "place": "上益城郡 益城町 田原 1122",
+        "note": "구마모토 시가지에서 가장 가까운 코스. 공항 인접이라 월요일 그랜드 챔피언과 같은 권역. 확인된 2사무 플랜은 평일 한정이라 주말 여부를 별도 확인해야 한다",
         "jalan": "https://golf-jalan.net/gc02444/"
       },
       {
-        "name": "구마모토공항 CC",
-        "ja": "熊本空港カントリークラブ",
-        "fromCityMin": 45,
-        "weekend": "no",
-        "fee": "평일 셀프 2사무 9,800엔~",
-        "note": "⚠ 2사무는 평일만, 토·일·공휴일은 3백(3명)부터 — 일요일에는 쓸 수 없다",
-        "jalan": "https://golf-jalan.net/gc02431/"
+        "name": "기쿠치 CC (아코디아)",
+        "ja": "菊池カントリークラブ【アコーディア】",
+        "fromCityMin": 55,
+        "weekend": "ok",
+        "fee": "토·일·공휴일 2사무 보증 플랜 복수",
+        "place": "菊池市 原 4993-1",
+        "note": "우에키IC 46분, 기쿠치 시내 택시 20분. 아코디아 운영으로 플랜이 안정적. 토·일 2사무 보증 플랜이 복수 확인됨",
+        "jalan": "https://golf-jalan.net/gc02418/",
+        "gora": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430013/"
+      },
+      {
+        "name": "아소오즈 GC (아코디아)",
+        "ja": "阿蘇大津ゴルフクラブ【アコーディア】",
+        "fromCityMin": 60,
+        "weekend": "ok-nosurcharge",
+        "fee": "평일 6,990엔~ / 토·일·공휴일 10,990엔~",
+        "place": "菊池郡 大津町 瀬田 711",
+        "note": "2사무 보증·할증 없음 확인. 히고오즈역 택시 20분. 시내에서 약 1시간으로 조건 경계선 — 앞서 40분으로 적었던 것을 공식 안내 기준 1시간으로 교정",
+        "jalan": "https://golf-jalan.net/gc02430/",
+        "gdo": "https://reserve.golfdigest.co.jp/golf-course/940107/"
+      },
+      {
+        "name": "다마나 CC",
+        "ja": "玉名カントリークラブ",
+        "fromCityMin": 55,
+        "weekend": "unknown",
+        "fee": "미확인",
+        "place": "玉名市",
+        "note": "기쿠스이IC 10분, JR 다마나역 택시 10분. 2사무 대응 코스로 집계되나 주말 적용 여부는 미확인",
+        "jalan": "https://golf-jalan.net/gc02415/",
+        "gdo": "https://reserve.golfdigest.co.jp/golf-course/943102/"
       }
     ]
   }
