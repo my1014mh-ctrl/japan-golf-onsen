@@ -384,6 +384,7 @@ ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
       <p class="abarea">${esc(a.area)} · ${esc(a.type)}</p>
       <div class="abunits">${(a.units ?? []).map((u) => `<span class="abunit"><b>${esc(u.name)}</b> ${esc(u.cap)} · ${esc(u.size)} · ${esc(u.price)}</span>`).join('')}</div>
       <p class="abnote"><span class="k">도보</span>${esc(a.walk)}</p>
+      ${a.kitchen ? `<p class="abnote ok"><span class="k">주방</span>${esc(a.kitchen)}</p>` : ''}
       <p class="abnote warn"><span class="k">주차</span>${esc(a.parking)}</p>
       <p class="abnote warn"><span class="k">체크인</span>${esc(a.checkIn)}</p>
       <p class="abnote warn"><span class="k">법적</span>${esc(a.legal)}</p>
@@ -589,6 +590,8 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .abnote{margin:4px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
 .abnote .k{display:inline-block;min-width:44px;font-size:10.5px;color:var(--ink2);font-weight:600}
 .abnote.warn{color:var(--accent2)}
+.abnote.ok{color:var(--accent)}
+.abnote.ok .k{color:var(--accent)}
 .abnote.warn .k{color:var(--accent2)}
 .abunconf{margin-top:9px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .abunconf .k{display:block;font-size:10.5px;color:var(--accent2);font-weight:650;margin-bottom:4px}
