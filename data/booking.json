@@ -230,6 +230,13 @@
       "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430024/",
       "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430024/",
       "verified": true
+    },
+    "グリーンランドリゾートゴルフコース": {
+      "id": "430037",
+      "name": "グリーンランドリゾートゴルフコース",
+      "url": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430037/",
+      "calendar": "https://search.gora.golf.rakuten.co.jp/cal/disp/c_id/430037/",
+      "verified": true
     }
   },
   "jalan": {
@@ -381,6 +388,12 @@
       "id": "gc02442",
       "name": "グランドチャンピオンゴルフクラブ",
       "url": "https://golf-jalan.net/gc02442/",
+      "verified": true
+    },
+    "グリーンランドリゾートゴルフコース": {
+      "id": "gc02411",
+      "name": "グリーンランドリゾートゴルフコース",
+      "url": "https://golf-jalan.net/gc02411/",
       "verified": true
     }
   },

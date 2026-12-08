@@ -191,18 +191,19 @@ function itineraryPanel(it) {
         return `<div class="sopts">
           <h4>일요일 코스 대안 — 시내 ${o.criteria?.maxFromCityMin ?? 70}분 이내</h4>
           <p class="snote">${esc(o.note)}</p>
-          ${o.criteria ? `<p class="snote">조건: 시내 ${o.criteria.maxFromCityMin}분 이내 · 제외 ${(o.criteria.excludeCourses ?? []).join(' / ')}${o.criteria.prev ? ` · ${esc(o.criteria.prev)}` : ''}</p>` : ''}
+          ${o.criteria ? `<p class="snote">조건: 시내 ${o.criteria.maxFromCityMin}분 이내 · 제외 ${(o.criteria.excludeCourses ?? []).join(' / ')}</p>` : ''}
+          ${(o.chosenReason ?? []).length ? `<div class="schosen"><span class="k">선택 이유</span><ul>${o.chosenReason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
           <table class="stable"><tbody>
 ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
           const w = W[x2.weekend] ?? W.unknown;
-          return `            <tr class="${x2.current ? 'cur' : ''}${x2.recommend ? ' rec' : ''}${x2.onsenPick ? ' ons' : ''}${x2.weekend === 'no' ? ' bad' : ''}">
-              <td class="sname"><strong>${esc(x2.name)}</strong>${x2.current ? '<span class="scur">현재 예약</span>' : ''}${x2.recommend ? '<span class="srec">최단</span>' : ''}${x2.onsenPick ? '<span class="sons">온천 보유</span>' : ''}${x2.new ? '<span class="snew">신규</span>' : ''}<span class="ja">${esc(x2.ja)}</span>${x2.place ? `<span class="ja">${esc(x2.place)}${x2.tel ? ` · ${esc(x2.tel)}` : ''}</span>` : ''}</td>
+          return `            <tr class="${x2.prev ? 'cur' : ''}${x2.chosen ? ' rec' : ''}${x2.onsenPick ? ' ons' : ''}${x2.weekend === 'no' ? ' bad' : ''}">
+              <td class="sname"><strong>${esc(x2.name)}</strong>${x2.chosen ? '<span class="srec">확정</span>' : ''}${x2.prev ? '<span class="scur">직전 예약</span>' : ''}${x2.onsenPick ? '<span class="sons">온천 보유</span>' : ''}${x2.new ? '<span class="snew">신규</span>' : ''}<span class="ja">${esc(x2.ja)}</span>${x2.place ? `<span class="ja">${esc(x2.place)}${x2.tel ? ` · ${esc(x2.tel)}` : ''}</span>` : ''}</td>
               <td class="sdist">시내 ${x2.fromCityMin}분</td>
               <td><span class="wtag ${w.c}">${esc(w.t)}</span></td>
               <td class="sfee">${esc(x2.fee)}</td>
               <td class="slink">${[['자란넷', x2.jalan], ['GORA', x2.gora], ['GDO', x2.gdo]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
             </tr>
-            <tr class="srow2${x2.current ? ' cur' : ''}"><td colspan="5">${x2.onsen ? `<span class="sonsen">♨ ${esc(x2.onsen)}</span>` : ''}${esc(x2.note)}</td></tr>`;
+            <tr class="srow2${x2.prev ? ' cur' : ''}"><td colspan="5">${x2.onsen ? `<span class="sonsen">♨ ${esc(x2.onsen)}</span>` : ''}${esc(x2.note)}</td></tr>`;
         }).join('\n')}
           </tbody></table>
           ${(o.excluded ?? []).map((e) => `<p class="snote warn">제외 — ${esc(e.name)}: ${esc(e.reason)}</p>`).join('')}
@@ -230,6 +231,7 @@ ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
       <span class="muted">${esc(c.place)} · 공항 ${esc(c.fromAirport)}</span>
       ${c.greenFee ? `<span class="dcfee">${esc(c.greenFee)}</span>` : ''}
       ${c.twosome ? `<span class="dctwo">${esc(c.twosome)}</span>` : ''}
+      ${c.onsen ? `<span class="dcons">♨ ${esc(c.onsen)}</span>` : ''}
       ${c.playStyle ? `<span class="muted">${esc(c.playStyle)}</span>` : ''}
       ${c.cancelPolicy ? `<span class="muted">${esc(c.cancelPolicy)}</span>` : ''}</div>
       <span class="dcteewrap"><span class="dctee">${esc(c.tee)}</span>${c.status ? `<span class="dcstat${c.status === '확정' ? ' ok' : ' pending'}">${esc(c.status)}</span>` : ''}</span>
@@ -475,6 +477,12 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dcourse .muted{display:block;font-size:11px}
 .dcfee{display:block;font-size:11px;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums}
 .dctwo{display:block;font-size:11px;color:var(--accent);font-weight:600;margin-top:1px}
+.dcons{display:block;font-size:11px;color:#a8572f;font-weight:600;margin-top:1px}
+:root:not([data-theme="light"]) .dcons{color:#d98a5a}
+:root[data-theme="dark"] .dcons{color:#d98a5a}
+.schosen{margin:0 0 10px;padding:9px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.schosen .k{display:block;font-size:10.5px;color:var(--accent);font-weight:650;margin-bottom:4px}
+.schosen ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.55}
 .dcday{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;white-space:nowrap}
 .dcteewrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .dctee{font-family:var(--mono);font-size:16px;font-weight:650;color:var(--accent);white-space:nowrap}

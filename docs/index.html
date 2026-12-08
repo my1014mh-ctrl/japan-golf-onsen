@@ -174,6 +174,12 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dcourse .muted{display:block;font-size:11px}
 .dcfee{display:block;font-size:11px;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums}
 .dctwo{display:block;font-size:11px;color:var(--accent);font-weight:600;margin-top:1px}
+.dcons{display:block;font-size:11px;color:#a8572f;font-weight:600;margin-top:1px}
+:root:not([data-theme="light"]) .dcons{color:#d98a5a}
+:root[data-theme="dark"] .dcons{color:#d98a5a}
+.schosen{margin:0 0 10px;padding:9px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.schosen .k{display:block;font-size:10.5px;color:var(--accent);font-weight:650;margin-bottom:4px}
+.schosen ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.55}
 .dcday{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--bg);background:var(--c);border-radius:5px;padding:2px 7px;white-space:nowrap}
 .dcteewrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .dctee{font-family:var(--mono);font-size:16px;font-weight:650;color:var(--accent);white-space:nowrap}
@@ -451,7 +457,7 @@ footer ul{padding-left:18px}
   <h1>구마모토 골프·온천 3박 4일</h1>
   <p class="lede"><strong>2027-03-05(금) ~ 03-08(월) · 구마모토 3박 4일.</strong> 금·일·월 라운딩, 토요일은 아소 일주 드라이브. 숙소는 中央区 하나바타초 에어비앤비 연박입니다.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 8. 오후 7:54</span>
+    <span>갱신 2026. 12. 8. 오후 9:30</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>구마모토 (KMJ)</span>
@@ -525,17 +531,19 @@ footer ul{padding-left:18px}
       <span class="dcfee">평일 2사무 총액 8,720엔(점심+드링크바 포함)</span>
       <span class="dctwo">평일·주말 모두 2사무 보증 확인</span>
       
+      
       </div>
       <span class="dcteewrap"><span class="dctee">13:00</span><span class="dcstat ok">확정</span></span>
     </div><div class="dcourse">
       <span class="dcday">일</span>
-      <div><strong>트라이얼 골프 &amp; 리조트 미나미아소</strong><span class="bja">トライアルゴルフ＆リゾート 南阿蘇コース</span>
-      <span class="muted">미나미아소무라 가와인 5254 · 공항 —</span>
-      <span class="dcfee">2사무 보증 예: [FW승입]무료 오후스루 총액 7,800엔</span>
-      <span class="dctwo">2사무 보증 플랜 확인 — 일요일(주말) 적용 여부 미확인</span>
+      <div><strong>그린랜드 리조트 골프 코스</strong><span class="bja">グリーンランドリゾートゴルフコース</span>
+      <span class="muted">荒尾市 下井手 1308 · 공항 약 70분</span>
+      <span class="dcfee">권장: 토·일 18H 9,980엔 + 2BAG 할증 1,510엔 = 11,490엔</span>
+      <span class="dctwo">토·일·공휴일 2사무 가능 — 할증 없음 플랜은 오후 스루 한정</span>
+      <span class="dcons">♨ 코스 내 천연온천 「翠の湯」 — 라운딩 후 이동 0분</span>
       
       </div>
-      <span class="dcteewrap"><span class="dctee">09:46</span><span class="dcstat pending">미확정</span></span>
+      <span class="dcteewrap"><span class="dctee">09:30 예정</span><span class="dcstat pending">코스 확정 · 티업·플랜 미정</span></span>
     </div><div class="dcourse">
       <span class="dcday">월</span>
       <div><strong>그랜드 챔피언 GC</strong><span class="bja">グランドチャンピオンゴルフクラブ</span>
@@ -543,9 +551,10 @@ footer ul{padding-left:18px}
       <span class="dcfee">미확인</span>
       <span class="dctwo">2사무 가능 확인</span>
       
+      
       </div>
       <span class="dcteewrap"><span class="dctee">09:04</span><span class="dcstat ok">확정</span></span>
-    </div></div><p class="dbase"><span class="k">코스</span>코스 3곳이 모두 다르다. 금·일은 같은 운영사(트라이얼)지만 ASO COURSE(가와요)와 미나미아소 코스(가와인)는 별개 코스이고 시내에서 각각 50분·65분이다. 월요일 그랜드 챔피언은 공항에서 20분으로 귀국 동선이 가장 짧다.</p><p class="dbase warn"><span class="k">일몰</span>2027-03-05 구마모토 일몰 약 18:17 — 금요일 13:00 티업 + 5시간이면 18:00 종료로 여유가 17분뿐</p><p class="dbase"><span class="k">확인</span>2026-12-07 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>
+    </div></div><p class="dbase"><span class="k">코스</span>코스 3곳이 모두 다르고 방향도 다르다. 금요일 트라이얼 ASO는 동쪽(미나미아소), 일요일 그린랜드는 북서쪽(아라오시), 월요일 그랜드 챔피언은 공항권(니시하라무라)이다. 일요일만 코스 안에 천연온천이 있어 라운딩 후 이동이 없다.</p><p class="dbase warn"><span class="k">일몰</span>2027-03-05 구마모토 일몰 약 18:17 — 금요일 13:00 티업 + 5시간이면 18:00 종료로 여유가 17분뿐</p><p class="dbase"><span class="k">확인</span>2026-12-09 기준 공개 플랜. 2027년 3월 춘계 요금은 미공개 — 예약 캘린더가 열리면 재확인</p>
     <div class="dactions"><button type="button" class="cta openmodal">2인 플레이 골프장 한눈에 보기 →</button></div>
     <p class="dbase"><span class="k">숙소</span>中央区 하나바타초 에어비앤비 3박 연박(3/5~3/8). 구마모토성·시모토리·쓰루야·사쿠라마치 전부 도보권, 시전 역 바로</p>
     <div class="dlodge"><div class="lodge">
@@ -867,88 +876,80 @@ footer ul{padding-left:18px}
       <div class="decbox"><h4>정해야 할 것</h4><ul><li>나베가타키 웹 사전예약 — 09:00 또는 09:30 슬롯 (토요일 3/6)</li><li>아카우시를 아소에서 살지(산지·냉동) 쓰루야 지하에서 살지</li><li>그릴팬·철판 유무 — 없으면 프라이팬 조리 또는 현지에서 저렴한 그릴팬 구입</li></ul></div>
     </div>
 <div class="dcard">
-      <div class="dhead"><span class="dname on">일</span><span class="dlabel">트라이얼 미나미아소 09:46 → 木の香湯 온천</span><span class="dtag done">상세</span></div>
-      <p class="dsum">시내에서 65분 거리 미나미아소 코스. 09:46 티업 → 코스 샤워를 생략하고 같은 河陰 지구의 온천 木の香湯(차로 5~10분)에서 씻고 시내 복귀</p>
+      <div class="dhead"><span class="dname on">일</span><span class="dlabel">그린랜드 리조트 09:30 → 코스 내 온천</span><span class="dtag done">상세</span></div>
+      <p class="dsum">시내에서 60분 거리 그린랜드 리조트(아라오시). 36홀 퍼블릭이고 코스 안에 천연온천 「翠の湯」이 있어 라운딩 후 이동 없이 온천 → 시내 복귀 17:15</p>
       <p class="dlodging"><span>숙박</span>에어비앤비 (구마모토성 근처) — 연박 셋째</p>
       <ol class="timeline"><li class="tblock k-meal">
-        <div class="btime"><span>06:40</span><span class="bend">07:30</span></div>
+        <div class="btime"><span>07:00</span><span class="bend">07:50</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>기상 · 조식</strong></div>
-          <p class="bdetail">연박이라 체크아웃이 없다</p>
+          <p class="bdetail">연박이라 체크아웃이 없다. 전날 아소 일주로 늦었으니 무리하지 않는 시각</p>
           <div class="bmetas"><span class="bmeta">소요 50분</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>07:40</span><span class="bend">08:45</span></div>
+        <div class="btime"><span>08:00</span><span class="bend">09:00</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 트라이얼 미나미아소 코스</strong></div>
-          <p class="bdetail">동바이패스 → 국도 57호 → 다와라야마 경유. 약 65분</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 5분</span></div>
-          <p class="btip">3월 아소는 아침 안개 가능. 여유 10~15분 추가</p>
-        </div>
-      </li>
-<li class="tblock k-golf">
-        <div class="btime"><span>08:45</span><span class="bend">09:46</span></div>
-        <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 준비 · 연습</strong></div>
-          <p class="bdetail">티업 1시간 전 도착</p>
+          <div class="btitle"><span class="bkind">이동</span><strong>시내 → 그린랜드 리조트</strong></div>
+          <p class="bdetail">구마모토 시내에서 약 60분. 南関IC(ETC 전용) 20분 또는 국도 경유. 아라오시는 구마모토현 최북단이라 토요일 아소(동쪽)와 반대 방향</p>
           <div class="bmetas"><span class="bmeta">소요 1시간</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>09:46</span><span class="bend">16:16</span></div>
+        <div class="btime"><span>09:00</span><span class="bend">09:30</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 미나미아소 코스 18홀</strong></div>
-          <p class="bdetail">구 미나미아소 컨트리클럽. 코스 샤워는 생략하고 온천으로 — 식사 휴게 포함 6시간 30분</p>
-          <div class="bmetas"><span class="bmeta">소요 6시간 30분</span></div>
-          <p class="btip">⚠ 일요일(주말) 2사무 적용 여부가 미확인 — 예약 확정 전 반드시 확인</p>
-        </div>
-      </li>
-<li class="tblock k-move">
-        <div class="btime"><span>16:16</span><span class="bend">16:25</span></div>
-        <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>코스 → 木の香湯</strong></div>
-          <p class="bdetail">같은 南阿蘇村 河陰 지구 — 코스 5254번지, 온천 3636번지로 차로 5~10분</p>
-          <div class="bmetas"><span class="bmeta">소요 9분</span></div>
+          <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 준비</strong></div>
+          <p class="bdetail">GPS내비 탑재 카트. 화이트·그린 코스가 2사무 플랜 대상</p>
+          <div class="bmetas"><span class="bmeta">소요 30분</span></div>
           
         </div>
       </li>
-<li class="tblock k-onsen">
-        <div class="btime"><span>16:25</span><span class="bend">17:45</span></div>
+<li class="tblock k-golf">
+        <div class="btime"><span>09:30</span><span class="bend">15:00</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">온천</span><strong>南阿蘇 久木野温泉 木の香湯</strong><span class="bja">南阿蘇 久木野温泉 木の香湯</span></div>
-          <p class="bdetail">2016 구마모토 지진으로 닫혔다가 2026-03-28 리뉴얼 오픈. 아소산 조망 노천탕 + 대욕장 + 자동 로우류 사우나. 수건 대여 200엔으로 빈손 입장 가능</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 20분</span><span class="bmeta">운영 07:00~22:00 (최종입장 21:30) · 휴무 없음</span><span class="bmeta">요금 750엔</span></div>
-          <p class="btip">22시까지 영업이라 라운딩이 늦어져도 여유. TEL 0967-65-8113</p>
+          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 그린랜드 18홀 (화이트 또는 그린)</strong></div>
+          <p class="bdetail">36홀 퍼블릭 중 2사무 플랜 대상 코스. 점심 휴게 포함 5시간 30분. 코스 샤워 대신 온천으로 간다</p>
+          <div class="bmetas"><span class="bmeta">소요 5시간 30분</span></div>
+          <p class="btip">⚠ 플랜 선택 주의 — 「2사무 보증·할증 없음」은 13시 이후 오후 스루 전용이고, 셀프 스루 데이에는 목욕탕을 못 쓴다. 온천이 목적이니 오전 스타트 일반 플랜(9,980엔 + 2BAG 1,510엔 = 11,490엔)이 안전하다</p>
+        </div>
+      </li>
+<li class="tblock k-onsen">
+        <div class="btime"><span>15:00</span><span class="bend">16:15</span></div>
+        <div class="bbody">
+          <div class="btitle"><span class="bkind">온천</span><strong>코스 내 천연온천 「翠の湯」</strong><span class="bja">天然温泉 翠の湯</span></div>
+          <p class="bdetail">천연온천 대욕장. 알칼리 단순천으로 미끈한 촉감. 가온·순환여과. 여성용 천연온천 병설 로커룸·파우더룸. 라운딩 후 이동 0분</p>
+          <div class="bmetas"><span class="bmeta">소요 1시간 15분</span><span class="bmeta">운영 06:30~08:30 / 11:00~23:00 (수요일 22:30)</span></div>
+          <p class="btip">23시까지 영업이라 라운딩이 늦어져도 여유. 단 셀프 스루 데이에는 이용 불가 — 예약 시 확인</p>
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>17:45</span><span class="bend">18:50</span></div>
+        <div class="btime"><span>16:15</span><span class="bend">17:15</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">이동</span><strong>온천 → 구마모토 시내</strong></div>
-          <p class="bdetail">약 65분. 일몰 18:19이라 돌아가는 길 초반에 해가 진다</p>
-          <div class="bmetas"><span class="bmeta">소요 1시간 5분</span></div>
+          <div class="btitle"><span class="bkind">이동</span><strong>그린랜드 → 구마모토 시내</strong></div>
+          <p class="bdetail">약 60분</p>
+          <div class="bmetas"><span class="bmeta">소요 1시간</span></div>
           
         </div>
       </li>
 <li class="tblock k-meal">
-        <div class="btime"><span>19:00</span><span class="bend">21:00</span></div>
+        <div class="btime"><span>17:30</span><span class="bend">19:30</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>시내 저녁</strong></div>
-          <p class="bdetail">하나바타초 숙소라 아케이드·사쿠라마치 식당가가 도보권</p>
+          <p class="bdetail">하나바타초 숙소라 아케이드·사쿠라마치 식당가가 도보권. 다음 날 09:04 티업이니 일찍 정리</p>
           <div class="bmetas"><span class="bmeta">소요 2시간</span></div>
           
         </div>
       </li></ol>
       <div class="sopts">
           <h4>일요일 코스 대안 — 시내 70분 이내</h4>
-          <p class="snote">일요일 코스 — 조건 ① 시내(中央区 하나바타초)에서 **70분 이내** ② 금요일(트라이얼 ASO)·월요일(그랜드 챔피언)과 겹치지 않음 ③ 일요일(주말) 2사무 가능. 70분으로 넓히면 **코스 안에 온천이 있는 곳 3개**가 들어와 라운딩 후 이동 없이 온천이 된다.</p>
-          <p class="snote">조건: 시내 70분 이내 · 제외 트라이얼 ASO COURSE (금요일) / 그랜드 챔피언 GC (월요일) · 직전 조건은 60분 이내였다 — 70분으로 넓힌 결과 4곳이 추가됐다</p>
+          <p class="snote">일요일 코스는 **그린랜드 리조트로 확정**했다. 선택 기준은 &#39;라운딩 후 이동 없이 온천&#39; — 70분 이내 후보 9곳 중 코스 안에 온천이 있는 곳은 3곳이고, 그중 토·일 2사무가 할증 없이 확인된 곳은 그린랜드뿐이다. 거리 최단은 구마모토 중앙 CC(35분)였으나 온천이 없어 별도 이동이 필요했다.</p>
+          <p class="snote">조건: 시내 70분 이내 · 제외 트라이얼 ASO COURSE (금요일) / 그랜드 챔피언 GC (월요일)</p>
+          <div class="schosen"><span class="k">선택 이유</span><ul><li>코스 내 천연온천 「翠の湯」 — 라운딩 후 이동 0분</li><li>토·일·공휴일 2사무 가능 (할증 없음 플랜은 오후 스루 한정)</li><li>36홀 퍼블릭으로 코스 선택권</li><li>토요일 아소(동쪽)와 반대 방향인 북서쪽이라 이틀이 겹치지 않는다</li><li>나이터 설비 — 티업 시각 선택폭이 넓다</li></ul></div>
           <table class="stable"><tbody>
-            <tr class=" rec">
-              <td class="sname"><strong>구마모토 중앙 CC</strong><span class="srec">최단</span><span class="ja">くまもと中央カントリークラブ</span><span class="ja">菊池市 旭志川辺 1217 · 096-293-3300</span></td>
+            <tr class="">
+              <td class="sname"><strong>구마모토 중앙 CC</strong><span class="ja">くまもと中央カントリークラブ</span><span class="ja">菊池市 旭志川辺 1217 · 096-293-3300</span></td>
               <td class="sdist">시내 35분</td>
               <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
               <td class="sfee">토·일·공휴일 서코스 스루 2사무 보증·할증 없음 10,028엔(총액 11,520엔)</td>
@@ -987,8 +988,8 @@ footer ul{padding-left:18px}
               <td class="slink"><a href="https://golf-jalan.net/gc02430/" target="_blank" rel="noopener">자란넷</a><a href="https://reserve.golfdigest.co.jp/golf-course/940107/" target="_blank" rel="noopener">GDO</a></td>
             </tr>
             <tr class="srow2"><td colspan="5">2사무 보증·할증 없음 확인. 히고오즈역 택시 20분</td></tr>
-            <tr class=" ons">
-              <td class="sname"><strong>그린랜드 리조트 골프 코스</strong><span class="sons">온천 보유</span><span class="snew">신규</span><span class="ja">グリーンランドリゾートゴルフコース</span><span class="ja">荒尾市 下井手 1308 · —</span></td>
+            <tr class=" rec ons">
+              <td class="sname"><strong>그린랜드 리조트 골프 코스</strong><span class="srec">확정</span><span class="sons">온천 보유</span><span class="snew">신규</span><span class="ja">グリーンランドリゾートゴルフコース</span><span class="ja">荒尾市 下井手 1308 · —</span></td>
               <td class="sdist">시내 60분</td>
               <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
               <td class="sfee">토·일·공휴일 2사무 보증·할증 없음 오후스루 8,669엔(총액 10,000엔) / 기본 18H 9,980엔 + 2BAG 할증 1,510엔</td>
@@ -1004,7 +1005,7 @@ footer ul{padding-left:18px}
             </tr>
             <tr class="srow2"><td colspan="5"><span class="sonsen">♨ 리조트 내 온천·사우나 (유라유라) — 글램핑·코티지·BBQ·승마 복합 리조트</span>시내 약 1시간(구마모토IC에서 국도57호 50분). 아소 칼데라 중앙의 플랫한 林間 코스, iPad 내비 카트. 토요일 아소 일주와 같은 방향이라 이틀 연속 아소 권역이 된다</td></tr>
             <tr class="cur">
-              <td class="sname"><strong>트라이얼 미나미아소 코스</strong><span class="scur">현재 예약</span><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span><span class="ja">南阿蘇村 河陰 5254 · 0967-67-2345</span></td>
+              <td class="sname"><strong>트라이얼 미나미아소 코스</strong><span class="scur">직전 예약</span><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span><span class="ja">南阿蘇村 河陰 5254 · 0967-67-2345</span></td>
               <td class="sdist">시내 65분</td>
               <td><span class="wtag w-unk">주말 미확인</span></td>
               <td class="sfee">2사무 보증 예: 오후스루 총액 7,800엔</td>
@@ -1023,19 +1024,19 @@ footer ul{padding-left:18px}
           <p class="snote warn">제외 — 트라이얼 ASO COURSE: 금요일 13:00 라운딩과 중복</p><p class="snote warn">제외 — 그랜드 챔피언 GC: 월요일 09:04 라운딩과 중복</p><p class="snote warn">제외 — 구마모토공항 CC: 2사무가 평일만 — 토·일·공휴일은 3백(3명)부터</p><p class="snote warn">제외 — 우에키 CC: 예약사이트에 【閉鎖】 표기 — 폐쇄</p>
         </div>
       <div class="altbox"><h4>대안 · 추가 선택지</h4><div class="alt">
-      <strong>다와라야마 고개 전망 추가</strong><span class="bja">俵山峠展望所</span>
-      <span class="altwhen">온천을 짧게 할 경우</span>
-      <p>온천을 17:30에 끊으면 시내 복귀 경로상 다와라야마 고개에서 18:00~18:20 해질녘 아소 칼데라 조망이 가능하다(일몰 18:19)</p>
+      <strong>오후 스루 2사무 할증없음 플랜</strong><span class="bja">午後スルー</span>
+      <span class="altwhen">요금을 우선할 경우</span>
+      <p>13시 이후 스타트, 18H 스루(휴게 없음) 약 4시간 → 17:00 종료. 총액 10,000엔으로 1,490엔 저렴하다. 다만 셀프 스루 데이면 목욕탕을 못 쓰고, 시내 복귀가 19:20대로 늦어져 다음 날 09:04 티업에 부담이 된다</p>
     </div><div class="alt">
-      <strong>垂玉温泉 瀧日和 — 대안 온천</strong><span class="bja">垂玉温泉 瀧日和</span>
-      <span class="altwhen">木の香湯 대신</span>
-      <p>1,000엔, 10:00~19:00(접수 18:00), 수요일·제2·4목 휴무. 산 중턱이라 노천 풍경이 더 좋지만 코스에서 20~25분이고 접수 마감이 일러 여유가 적다</p>
+      <strong>오렌지 코스</strong><span class="bja">オレンジコース</span>
+      <span class="altwhen">경관 우선 시 문의</span>
+      <p>아리아케해에서 운젠다케를 조망하는 광대한 경관. 다만 2사무 할증없음 플랜은 화이트·그린 대상이고 오렌지는 박모(薄暮) 플랜 중심이다</p>
     </div><div class="alt">
-      <strong>白川水源 — 이번 일정에서는 불가</strong><span class="bja">白川水源</span>
-      <span class="altwhen">불가</span>
-      <p>12~3월 접수 8:00~17:00 마감. 라운딩 종료가 16:16이라 이동(10분)까지 감안하면 불가능하다. 南阿蘇鉄道 트롯코 열차도 운행 시각(상행 09:40/13:40, 하행 11:30/15:35)이 라운딩과 완전히 겹친다</p>
+      <strong>호텔 베르데 골프 패키지</strong><span class="bja">ホテルヴェルデ</span>
+      <span class="altwhen">참고</span>
+      <p>코스에서 차로 몇 분. 석식·조식 + 골프 점심(1,000엔 세별까지) 3식 포함 패키지, 천연 그린랜드 온천(노천탕) 보유. 전화 예약. 다만 숙소는 시내 에어비앤비 3박 연박으로 확정했으므로 참고용</p>
     </div></div>
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 일요일 코스 미확정 — 70분 이내 후보 9곳 비교표 참조</li><li>거리 최소는 구마모토 중앙 CC(35분, 주말 2사무 할증 없음) — 단 온천은 별도 이동</li><li>라운딩+온천을 한 자리에서 끝내려면 그린랜드(60분)·코스기(60분)·아카미즈(70분)</li><li>코스를 바꾸면 온천 블록도 교체 — 木の香湯은 미나미아소 코스 기준</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>그린랜드 티업 예약 — 09:30 전후 오전 스타트 (조조 접수부터 나이터까지 영업)</li><li>⚠ 플랜 선택: 온천을 쓰려면 오전 스타트 일반 플랜(총액 11,490엔). 오후 스루 할증없음(10,000엔)은 셀프 스루 데이 목욕탕 불가 리스크</li><li>36홀 중 코스 지정 — 2사무 플랜은 화이트·그린 대상</li></ul></div>
     </div>
 <div class="dcard">
       <div class="dhead"><span class="dname on">월</span><span class="dlabel">그랜드 챔피언 GC 09:04 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
