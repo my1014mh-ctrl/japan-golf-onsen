@@ -379,14 +379,28 @@ ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
     </div>`).join('')}</div>` : ''}
     ${it.lodgingNote ? `<p class="dbase"><span class="k">확인</span>${esc(it.lodgingNote)}</p>` : ''}
     ${d.rentalCar ? `<p class="dbase"><span class="k">렌터카</span>${esc(d.rentalCar)}</p>` : ''}
+    ${d.airbnb ? (() => { const a = d.airbnb; return `<div class="abnb">
+      <div class="abtop"><strong>${esc(a.title)}</strong><a class="plink" href="${esc(a.url)}" target="_blank" rel="noopener">리스팅 →</a></div>
+      <p class="abarea">${esc(a.area)} · ${esc(a.type)}</p>
+      <div class="abunits">${(a.units ?? []).map((u) => `<span class="abunit"><b>${esc(u.name)}</b> ${esc(u.cap)} · ${esc(u.size)} · ${esc(u.price)}</span>`).join('')}</div>
+      <p class="abnote"><span class="k">도보</span>${esc(a.walk)}</p>
+      <p class="abnote warn"><span class="k">주차</span>${esc(a.parking)}</p>
+      <p class="abnote warn"><span class="k">체크인</span>${esc(a.checkIn)}</p>
+      <p class="abnote warn"><span class="k">법적</span>${esc(a.legal)}</p>
+      <p class="abnote"><span class="k">취소</span>${esc(a.cancel)}</p>
+      <p class="abnote"><span class="k">호스트</span>${esc(a.host)}</p>
+      <p class="abnote"><span class="k">유의</span>${esc(a.caution)}</p>
+      ${(a.unconfirmed ?? []).length ? `<div class="abunconf"><span class="k">미확인 — 호스트 확인 필요</span><ul>${a.unconfirmed.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    </div>` })() : ''}
+    ${d.dates ? `<p class="dbase"><span class="k">날짜</span><strong>${esc(d.dates.depart)} ~ ${esc(d.dates.return)}</strong> (${esc(d.dates.status)}) · ${esc(d.dates.note)}</p>` : ''}
     <div class="dates">
       ${(d.dateOptions ?? []).map((o) => {
         const bad = o.tag.includes('비권장');
         const good = o.tag.includes('권장') && !bad;
-        return `<div class="dateopt${good ? ' good' : ''}${bad ? ' bad' : ''}">
+        return `<div class="dateopt${o.chosen ? ' chosen' : ''}${good && !o.chosen ? ' good' : ''}${bad ? ' bad' : ''}">
           <strong>${esc(o.depart.slice(5).replace('-', '/'))} → ${esc(o.return.slice(5).replace('-', '/'))}</strong>
           <span class="satday">토 ${esc(o.saturday.slice(5).replace('-', '/'))}</span>
-          <span class="datetag">${esc(o.tag)}</span>
+          <span class="datetag">${o.chosen ? '예약 확정' : esc(o.tag)}</span>
         </div>`;
       }).join('')}
     </div>
@@ -565,6 +579,21 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .dflights{display:grid;gap:4px;font-size:12.5px}
 .dflights .k{display:inline-block;min-width:32px;font-size:11px;color:var(--ink2)}
 .dflights strong{font-family:var(--mono);font-size:12px}
+.abnb{margin-top:14px;border:1px solid color-mix(in srgb,var(--b) 35%,var(--line));border-radius:12px;padding:12px 13px;background:color-mix(in srgb,var(--b) 4%,transparent)}
+.abtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.abtop strong{font-size:13.5px;line-height:1.4}
+.abarea{margin:4px 0 0;font-size:12px;color:var(--accent)}
+.abunits{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.abunit{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.abunit b{font-family:var(--mono);color:var(--b)}
+.abnote{margin:4px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.abnote .k{display:inline-block;min-width:44px;font-size:10.5px;color:var(--ink2);font-weight:600}
+.abnote.warn{color:var(--accent2)}
+.abnote.warn .k{color:var(--accent2)}
+.abunconf{margin-top:9px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.abunconf .k{display:block;font-size:10.5px;color:var(--accent2);font-weight:650;margin-bottom:4px}
+.abunconf ul{margin:0;padding-left:16px;font-size:11px;color:var(--ink2);line-height:1.5}
+.dateopt.chosen{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
 .dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:14px}
 .dateopt{border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
 .dateopt.good{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
