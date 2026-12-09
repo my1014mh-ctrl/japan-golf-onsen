@@ -114,8 +114,9 @@ function promoPanel(promos) {
       </div>
       <div class="pcrate">
         <span class="pcnum">${esc(p.rate ?? '—')}</span>
-        ${p.period ? `<span class="pclab">${esc(p.period)}</span>` : ''}
+        ${p.discountKrw ? `<span class="pckrw">≈ ${p.discountKrw.toLocaleString()}원</span>` : ''}
       </div>
+      ${p.period ? `<div class="pcline"><span class="k">기간</span>${esc(p.period)}</div>` : ''}
       ${p.summary ? `<p class="pcsum">${esc(p.summary)}</p>` : ''}
       <div class="pcline"><span class="k">받는 법</span>${esc(p.howTo ?? '')}</div>
       ${p.caveat ? `<p class="pcwarn">${esc(p.caveat)}</p>` : ''}
@@ -138,7 +139,9 @@ function promoPanel(promos) {
       <span class="pago${stale ? ' warn' : ''}">${days === 0 ? '오늘' : `${days}일 전`}</span>
     </div>
   </div>
-  <div class="pgrid">${promos.promos.map(card).join('')}</div>
+  <div class="pgrid">${[...promos.promos].sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || (b.discountKrw ?? 0) - (a.discountKrw ?? 0)).map(card).join('')}</div>
+  ${promos.meta.compareNote ? `<p class="pnote">${esc(promos.meta.compareNote)}</p>` : ''}
+  ${(promos.meta.notFound ?? []).length ? `<div class="pnf"><span class="k">확인했으나 해당 없음</span><ul>${promos.meta.notFound.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
   ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 카드사 이벤트는 분기 단위로 바뀌니 결제 전 직접 확인하세요.</p>`
     : `<p class="pnote">${esc(promos.meta.note ?? '')} 주간 배치가 월요일마다 링크 생존을 재확인합니다.</p>`}
   ${promos.meta.actionNote ? `<p class="paction">${esc(promos.meta.actionNote)}</p>` : ''}
@@ -429,6 +432,11 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .pcnum{font-family:var(--mono);font-size:26px;font-weight:650;letter-spacing:-.03em;color:var(--ink2)}
 .pcard.on .pcnum{color:var(--b)}
 .pclab{font-size:11px;color:var(--ink2)}
+.pckrw{font-family:var(--mono);font-size:13px;font-weight:650;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pcard.on .pckrw{color:var(--accent)}
+.pnf{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.pnf .k{display:block;font-size:10.5px;color:var(--ink2);font-weight:650;margin-bottom:4px}
+.pnf ul{margin:0;padding-left:16px;font-size:11px;color:var(--ink2);line-height:1.55}
 .pchow{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
 .pcsum{margin:6px 0 0;font-size:11px;color:var(--ink2);line-height:1.5;opacity:.85}
 .pcwarn{margin:8px 0 0;font-size:11.5px;color:var(--accent2);line-height:1.5}

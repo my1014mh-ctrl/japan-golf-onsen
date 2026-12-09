@@ -25,7 +25,12 @@ async function fetchPage(url, timeout = 25) {
 
 // 혜택 내용은 수기 기록(출처 링크의 생존만 자동 확인한다).
 // 카드사 이벤트 페이지는 전부 동적 로드라 본문 추출이 불가하다.
-// 종료 확인: 신한카드 에어비앤비 행사는 2026-09-17~10-31로 종료됨 (2026-12-09 확인)
+// 숙박비 기준 실제 할인액 비교용 (에어비앤비 A2 유닛 3박 총액)
+const STAY_KRW = 263593;
+const USD_KRW = 1450;
+
+// 종료 확인(2026-12-09): 신한 에어비앤비 2026-10-31 종료 /
+// 카카오페이 일본 12% 전용 페이지 404 / 롯데·하나·우리·BC·토스·비자·마스터 전용 행사 미확인
 const PROMOS = [
   {
     id: 'kb-airbnb',
@@ -81,6 +86,44 @@ const PROMOS = [
     ],
   },
   {
+    id: 'samsung-taptap',
+    card: '삼성 taptap DIGITAL',
+    status: 'active',
+    rate: '5%',
+    summary: '에어비앤비 온라인 간편결제 5% 할인 — 전월실적 30만원, 최대 2만원',
+    howTo: '삼성 taptap DIGITAL 카드로 에어비앤비 온라인 간편결제',
+    caveat: '카드 상품 혜택이라 이벤트 응모는 없다. 전월실적 30만원 조건. KB 페이백과는 결제 카드가 달라 중복 불가 — 하나를 택해야 한다',
+    period: null,
+    kind: 'product',
+    discountKrw: Math.min(Math.round(STAY_KRW * 0.05), 20000),
+    applyUrl: 'https://www.airbnb.co.kr/',
+    eventUrl: 'https://www.samsungcard.com/',
+    eventLabel: '삼성카드 — taptap DIGITAL 혜택 확인',
+    sources: [
+      { id: 'samsung-main', label: '삼성카드 홈', url: 'https://www.samsungcard.com/',
+        note: '상품 혜택이므로 카드 보유·실적 조건 확인' },
+    ],
+  },
+  {
+    id: 'kakaopay-japan',
+    card: '카카오페이 (일본 전용)',
+    status: 'ended',
+    rate: '일본 숙소 최대 12%',
+    summary: '에어비앤비 × 카카오페이 × 대한항공 일본편 공동 프로모션 — 10만원 이상 결제 시 일본 숙소 최대 12%(상한 2만5천원), 일본 외 최대 10%(상한 2만원). 대한항공 항공권까지 카카오페이로 결제하면 카카오페이포인트 2천원 추가',
+    howTo: '전용 페이지에서 예약하고 카카오페이로 결제',
+    caveat: '⚠ 종료 — 숙박 기간이 2026-09-30까지였고 전용 페이지(airbnb.com/e/kakaopay_allpass)가 현재 404다. 2026년 7월 첫 시행이라 2027년에 반복될 가능성이 있어 재개를 감시한다. 재개되면 상한 2만5천원으로 현재 선택지 중 가장 크다',
+    period: '숙박 2026-09-30까지 (종료)',
+    discountKrw: 25000,
+    applyUrl: 'https://www.airbnb.co.kr/',
+    eventUrl: 'https://www.airbnb.com/e/kakaopay_allpass',
+    eventLabel: '카카오페이 전용 페이지 (재개 시 열림)',
+    watchUrl: 'https://www.airbnb.com/e/kakaopay_allpass',
+    sources: [
+      { id: 'kakao-page', label: '전용 페이지 (현재 404)', url: 'https://www.airbnb.com/e/kakaopay_allpass',
+        note: '이 페이지가 200으로 돌아오면 프로모션 재개 신호다 — 배치가 매주 확인한다' },
+    ],
+  },
+  {
     id: 'hyundai-airbnb',
     card: '현대카드 X BOOST',
     status: 'active',
@@ -108,7 +151,10 @@ async function main() {
       const { status, error } = await fetchPage(s.url);
       srcs.push({ ...s, status, ok: status === 200, ...(error ? { error } : {}) });
     }
-    results.push({ ...p, sources: srcs });
+    const disc = p.discountKrw ?? (p.id === 'kb-airbnb' ? Math.round(10 * USD_KRW)
+      : p.id === 'hyundai-airbnb' ? 10000
+      : p.id === 'hyundai-hotel' ? Math.round(STAY_KRW * 0.10) : null);
+    results.push({ ...p, discountKrw: disc, sources: srcs });
     console.log(`[${p.status === 'active' ? '진행' : '종료'}] ${p.card} × ${CHANNEL_LABEL} — ${p.rate}`);
     for (const s of srcs) console.log(`   ${s.ok ? '✓' : '✗'} ${s.label} HTTP ${s.status}`);
   }
@@ -122,6 +168,9 @@ async function main() {
       description: '숙소 결제 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.',
       note: '카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고 출처 링크의 생존만 자동 확인한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인.',
       actionNote: 'KB 에어비앤비 페이백이 2026-12-31 마감이고 숙소 무료 취소는 2027-02-28까지다 — 12월 안에 결제하면 페이백 대상이면서 취소 여지도 남는다.',
+      stayKrw: STAY_KRW,
+      compareNote: `할인액은 숙박비 ${STAY_KRW.toLocaleString()}원(A2 3박) 기준 추정. 카드별 결제 수단이 달라 대부분 중복되지 않으므로 하나를 택해야 한다.`,
+      notFound: ['신한카드 — 에어비앤비 행사 2026-10-31 종료', '롯데·하나·우리·BC카드 — 에어비앤비 전용 행사 미확인(트립닷컴 등 타 OTA는 있음)', '토스·비자·마스터카드 — 전용 프로모션 미확인'],
     },
     promos: results,
   };
