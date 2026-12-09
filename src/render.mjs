@@ -140,6 +140,7 @@ function promoPanel(promos) {
   <div class="pgrid">${promos.promos.map(card).join('')}</div>
   ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 카드사 이벤트는 분기 단위로 바뀌니 결제 전 직접 확인하세요.</p>`
     : `<p class="pnote">${esc(promos.meta.note ?? '')} 주간 배치가 월요일마다 링크 생존을 재확인합니다.</p>`}
+  ${promos.meta.actionNote ? `<p class="paction">${esc(promos.meta.actionNote)}</p>` : ''}
 </section>`;
 }
 
@@ -436,6 +437,7 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .plink:hover{color:var(--ink);border-color:var(--ink2)}
 .plink.dead{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 40%,transparent);text-decoration:line-through}
 .pnote,.pstale{margin:11px 0 0;font-size:11.5px;color:var(--ink2)}
+.paction{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);font-size:12px;color:var(--ink);line-height:1.55;font-weight:500}
 .pstale{color:var(--accent2)}
 .decided{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 16px}
 .dtop{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}

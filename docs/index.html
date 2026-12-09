@@ -133,6 +133,7 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .plink:hover{color:var(--ink);border-color:var(--ink2)}
 .plink.dead{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 40%,transparent);text-decoration:line-through}
 .pnote,.pstale{margin:11px 0 0;font-size:11.5px;color:var(--ink2)}
+.paction{margin:10px 0 0;padding:9px 11px;border-radius:9px;background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);font-size:12px;color:var(--ink);line-height:1.55;font-weight:500}
 .pstale{color:var(--accent2)}
 .decided{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin:18px 0 16px}
 .dtop{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
@@ -457,7 +458,7 @@ footer ul{padding-left:18px}
   <h1>구마모토 골프·온천 3박 4일</h1>
   <p class="lede"><strong>2027-03-05(금) ~ 03-08(월) · 구마모토 3박 4일.</strong> 금·일·월 라운딩, 토요일은 아소 일주 드라이브. 숙소는 中央区 하나바타초 에어비앤비 연박입니다.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 8. 오후 9:30</span>
+    <span>갱신 2026. 12. 9. 오전 10:31</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>구마모토 (KMJ)</span>
@@ -473,8 +474,8 @@ footer ul{padding-left:18px}
       <h3>에어비앤비 예약 기준</h3>
     </div>
     <div class="pcheck">
-      <span class="pdate">확인 2026-12-07</span>
-      <span class="pago">1일 전</span>
+      <span class="pdate">확인 2026-12-09</span>
+      <span class="pago">오늘</span>
     </div>
   </div>
   <div class="pgrid"><div class="pcard on">
@@ -495,6 +496,38 @@ footer ul{padding-left:18px}
       </div>
     </div><div class="pcard on">
       <div class="pctop">
+        <strong>KB국민카드 (겨울 패키지)</strong>
+        <span class="pcbadge on">진행 중</span>
+      </div>
+      <div class="pcrate">
+        <span class="pcnum">숙소·항공 최대 14만원</span>
+        <span class="pclab">겨울 시즌 (종료일 이벤트 페이지 확인)</span>
+      </div>
+      <p class="pcsum">겨울방학 해외여행 패키지 — 해외호텔·에어비앤비 숙소 예약 할인에 항공까지 묶어 최대 14만원 혜택. 에어비앤비 숙소 예약은 최대 10% 할인 축으로 안내</p>
+      <div class="pcline"><span class="k">받는 법</span>KB국민카드 이벤트 페이지에서 겨울 여행 프로모션 응모 — 숙소·항공 각 행사 조건이 따로 있다</div>
+      <p class="pcwarn">행사별 응모·결제 조건이 다르므로 에어비앤비 페이백과 중복 적용되는지 확인 필요</p>
+      <div class="pclinks">
+        <a class="cta" href="https://www.airbnb.co.kr/" target="_blank" rel="noopener">에어비앤비 열기 →</a>
+        <a class="plink" href="https://card.kbcard.com/CRD/DVIEW/HCAMCXEVNA0001" target="_blank" rel="noopener">KB국민카드 이벤트 목록</a>
+      </div>
+    </div><div class="pcard on">
+      <div class="pctop">
+        <strong>현대카드 (해외호텔)</strong>
+        <span class="pcbadge on">진행 중</span>
+      </div>
+      <div class="pcrate">
+        <span class="pcnum">10%</span>
+        <span class="pclab">예약 2026-12-31까지 · 투숙 2027-03-31까지</span>
+      </div>
+      <p class="pcsum">전 세계 호텔 10% 할인 — 2026-12-31까지 예약하고 2027-03-31까지 투숙하는 조건. 투숙 기간이 이번 여행(2027-03-05~08)과 맞는다</p>
+      <div class="pcline"><span class="k">받는 법</span>현대카드 해외호텔 제휴 채널에서 예약</div>
+      <p class="pcwarn">⚠ 대상이 「호텔」이라 에어비앤비 적용 여부가 불확실 — 숙소를 에어비앤비로 잡았으므로 확인 필요. 예약 기한이 12/31이다</p>
+      <div class="pclinks">
+        <a class="cta" href="https://www.hyundaicard.com/" target="_blank" rel="noopener">에어비앤비 열기 →</a>
+        
+      </div>
+    </div><div class="pcard on">
+      <div class="pctop">
         <strong>현대카드 X BOOST</strong>
         <span class="pcbadge on">진행 중</span>
       </div>
@@ -510,7 +543,8 @@ footer ul{padding-left:18px}
         
       </div>
     </div></div>
-  <p class="pnote">카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고 출처 링크의 생존만 자동 확인한다. 주간 배치가 월요일마다 링크 생존을 재확인합니다.</p>
+  <p class="pnote">카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고 출처 링크의 생존만 자동 확인한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인. 주간 배치가 월요일마다 링크 생존을 재확인합니다.</p>
+  <p class="paction">KB 에어비앤비 페이백이 2026-12-31 마감이고 숙소 무료 취소는 2027-02-28까지다 — 12월 안에 결제하면 페이백 대상이면서 취소 여지도 남는다.</p>
 </section>
 <section class="vpanel on" id="v-ITIN" data-vid="ITIN">
   <div class="decided">
@@ -538,12 +572,12 @@ footer ul{padding-left:18px}
       <span class="dcday">일</span>
       <div><strong>그린랜드 리조트 골프 코스</strong><span class="bja">グリーンランドリゾートゴルフコース</span>
       <span class="muted">荒尾市 下井手 1308 · 공항 약 70분</span>
-      <span class="dcfee">권장: 토·일 18H 9,980엔 + 2BAG 할증 1,510엔 = 11,490엔</span>
-      <span class="dctwo">토·일·공휴일 2사무 가능 — 할증 없음 플랜은 오후 스루 한정</span>
+      <span class="dcfee">토·일 18H 9,980엔 + 2BAG 할증 1,510엔 = 11,490엔 · 조조 스타트면 할증 면제</span>
+      <span class="dctwo">토·일·공휴일 2사무 가능. ※조조·박모는 2BAG 할증 제외(공식 명시)</span>
       <span class="dcons">♨ 코스 내 천연온천 「翠の湯」 — 라운딩 후 이동 0분</span>
       
       </div>
-      <span class="dcteewrap"><span class="dctee">09:30 예정</span><span class="dcstat pending">코스 확정 · 티업·플랜 미정</span></span>
+      <span class="dcteewrap"><span class="dctee">09:00 오전 스루 목표</span><span class="dcstat pending">코스 확정 · 티업·플랜 미정</span></span>
     </div><div class="dcourse">
       <span class="dcday">월</span>
       <div><strong>그랜드 챔피언 GC</strong><span class="bja">グランドチャンピオンゴルフクラブ</span>
@@ -876,56 +910,56 @@ footer ul{padding-left:18px}
       <div class="decbox"><h4>정해야 할 것</h4><ul><li>나베가타키 웹 사전예약 — 09:00 또는 09:30 슬롯 (토요일 3/6)</li><li>아카우시를 아소에서 살지(산지·냉동) 쓰루야 지하에서 살지</li><li>그릴팬·철판 유무 — 없으면 프라이팬 조리 또는 현지에서 저렴한 그릴팬 구입</li></ul></div>
     </div>
 <div class="dcard">
-      <div class="dhead"><span class="dname on">일</span><span class="dlabel">그린랜드 리조트 09:30 → 코스 내 온천</span><span class="dtag done">상세</span></div>
-      <p class="dsum">시내에서 60분 거리 그린랜드 리조트(아라오시). 36홀 퍼블릭이고 코스 안에 천연온천 「翠の湯」이 있어 라운딩 후 이동 없이 온천 → 시내 복귀 17:15</p>
+      <div class="dhead"><span class="dname on">일</span><span class="dlabel">그린랜드 09:00 오전 스루 → 코스 내 온천</span><span class="dtag done">상세</span></div>
+      <p class="dsum">오전 스루(휴게 없이 18홀 연속)로 13시경 종료 → 코스 내 천연온천 → 15:15 시내 복귀. 휴게 포함 플랜보다 2시간 빨라 오후가 비고 다음 날 09:04 티업에도 여유가 생긴다</p>
       <p class="dlodging"><span>숙박</span>에어비앤비 (구마모토성 근처) — 연박 셋째</p>
       <ol class="timeline"><li class="tblock k-meal">
-        <div class="btime"><span>07:00</span><span class="bend">07:50</span></div>
+        <div class="btime"><span>06:40</span><span class="bend">07:20</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>기상 · 조식</strong></div>
-          <p class="bdetail">연박이라 체크아웃이 없다. 전날 아소 일주로 늦었으니 무리하지 않는 시각</p>
-          <div class="bmetas"><span class="bmeta">소요 50분</span></div>
+          <p class="bdetail">오전 스루 09:00 스타트 기준. 전날 아소 일주로 늦었으니 조조(06:30) 스타트는 무리</p>
+          <div class="bmetas"><span class="bmeta">소요 40분</span></div>
           
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>08:00</span><span class="bend">09:00</span></div>
+        <div class="btime"><span>07:30</span><span class="bend">08:30</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>시내 → 그린랜드 리조트</strong></div>
-          <p class="bdetail">구마모토 시내에서 약 60분. 南関IC(ETC 전용) 20분 또는 국도 경유. 아라오시는 구마모토현 최북단이라 토요일 아소(동쪽)와 반대 방향</p>
+          <p class="bdetail">구마모토 시내에서 약 60분. 南関IC(ETC 전용) 20분</p>
           <div class="bmetas"><span class="bmeta">소요 1시간</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>09:00</span><span class="bend">09:30</span></div>
+        <div class="btime"><span>08:30</span><span class="bend">09:00</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">골프</span><strong>체크인 · 준비</strong></div>
-          <p class="bdetail">GPS내비 탑재 카트. 화이트·그린 코스가 2사무 플랜 대상</p>
+          <p class="bdetail">GPS내비 탑재 카트. 2사무 플랜 대상은 화이트·그린 코스</p>
           <div class="bmetas"><span class="bmeta">소요 30분</span></div>
           
         </div>
       </li>
 <li class="tblock k-golf">
-        <div class="btime"><span>09:30</span><span class="bend">15:00</span></div>
+        <div class="btime"><span>09:00</span><span class="bend">13:00</span></div>
         <div class="bbody">
-          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 그린랜드 18홀 (화이트 또는 그린)</strong></div>
-          <p class="bdetail">36홀 퍼블릭 중 2사무 플랜 대상 코스. 점심 휴게 포함 5시간 30분. 코스 샤워 대신 온천으로 간다</p>
-          <div class="bmetas"><span class="bmeta">소요 5시간 30분</span></div>
-          <p class="btip">⚠ 플랜 선택 주의 — 「2사무 보증·할증 없음」은 13시 이후 오후 스루 전용이고, 셀프 스루 데이에는 목욕탕을 못 쓴다. 온천이 목적이니 오전 스타트 일반 플랜(9,980엔 + 2BAG 1,510엔 = 11,490엔)이 안전하다</p>
+          <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 그린랜드 18홀 오전 스루</strong></div>
+          <p class="bdetail">휴게 없이 18홀 연속 약 4시간. 코스가 조조부터 나이터까지 스루 운영을 기본으로 한다</p>
+          <div class="bmetas"><span class="bmeta">소요 4시간</span></div>
+          <p class="btip">⚠ 3월 플랜 구성 확인 필요 — 「토·일 조조·오전 스루 2사무 할증없음(총액 11,000엔)」은 여름 한정 표기다. 3월엔 일반 요금 9,980엔 + 2BAG 할증 1,510엔 = 11,490엔이 기준선. 단 공식에 「2BAG 할증은 조조·박모 제외」라 조조 스타트면 할증이 면제된다</p>
         </div>
       </li>
 <li class="tblock k-onsen">
-        <div class="btime"><span>15:00</span><span class="bend">16:15</span></div>
+        <div class="btime"><span>13:00</span><span class="bend">14:15</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">온천</span><strong>코스 내 천연온천 「翠の湯」</strong><span class="bja">天然温泉 翠の湯</span></div>
-          <p class="bdetail">천연온천 대욕장. 알칼리 단순천으로 미끈한 촉감. 가온·순환여과. 여성용 천연온천 병설 로커룸·파우더룸. 라운딩 후 이동 0분</p>
+          <p class="bdetail">천연온천 대욕장. 알칼리 단순천. 라운딩 후 이동 0분. 11:00부터 영업하니 오전 스루 종료와 바로 이어진다</p>
           <div class="bmetas"><span class="bmeta">소요 1시간 15분</span><span class="bmeta">운영 06:30~08:30 / 11:00~23:00 (수요일 22:30)</span></div>
-          <p class="btip">23시까지 영업이라 라운딩이 늦어져도 여유. 단 셀프 스루 데이에는 이용 불가 — 예약 시 확인</p>
+          <p class="btip">⚠ 「셀프 스루 데이」에는 목욕탕 이용 불가 — 예약 시 해당 날짜가 셀프 스루 데이인지 확인할 것</p>
         </div>
       </li>
 <li class="tblock k-move">
-        <div class="btime"><span>16:15</span><span class="bend">17:15</span></div>
+        <div class="btime"><span>14:15</span><span class="bend">15:15</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">이동</span><strong>그린랜드 → 구마모토 시내</strong></div>
           <p class="bdetail">약 60분</p>
@@ -933,11 +967,20 @@ footer ul{padding-left:18px}
           
         </div>
       </li>
+<li class="tblock k-shop">
+        <div class="btime"><span>15:15</span><span class="bend">17:30</span></div>
+        <div class="bbody">
+          <div class="btitle"><span class="bkind">쇼핑</span><strong>시내 자유시간 (오후가 빈다)</strong></div>
+          <p class="bdetail">오전 스루 덕에 오후가 생긴다. 쇼핑을 보강하거나 숙소에서 휴식. 다음 날 09:04 티업 준비</p>
+          <div class="bmetas"><span class="bmeta">소요 2시간 15분</span></div>
+          
+        </div>
+      </li>
 <li class="tblock k-meal">
         <div class="btime"><span>17:30</span><span class="bend">19:30</span></div>
         <div class="bbody">
           <div class="btitle"><span class="bkind">식사</span><strong>시내 저녁</strong></div>
-          <p class="bdetail">하나바타초 숙소라 아케이드·사쿠라마치 식당가가 도보권. 다음 날 09:04 티업이니 일찍 정리</p>
+          <p class="bdetail">하나바타초 숙소라 아케이드·사쿠라마치 식당가가 도보권</p>
           <div class="bmetas"><span class="bmeta">소요 2시간</span></div>
           
         </div>
@@ -1024,19 +1067,19 @@ footer ul{padding-left:18px}
           <p class="snote warn">제외 — 트라이얼 ASO COURSE: 금요일 13:00 라운딩과 중복</p><p class="snote warn">제외 — 그랜드 챔피언 GC: 월요일 09:04 라운딩과 중복</p><p class="snote warn">제외 — 구마모토공항 CC: 2사무가 평일만 — 토·일·공휴일은 3백(3명)부터</p><p class="snote warn">제외 — 우에키 CC: 예약사이트에 【閉鎖】 표기 — 폐쇄</p>
         </div>
       <div class="altbox"><h4>대안 · 추가 선택지</h4><div class="alt">
-      <strong>오후 스루 2사무 할증없음 플랜</strong><span class="bja">午後スルー</span>
-      <span class="altwhen">요금을 우선할 경우</span>
-      <p>13시 이후 스타트, 18H 스루(휴게 없음) 약 4시간 → 17:00 종료. 총액 10,000엔으로 1,490엔 저렴하다. 다만 셀프 스루 데이면 목욕탕을 못 쓰고, 시내 복귀가 19:20대로 늦어져 다음 날 09:04 티업에 부담이 된다</p>
+      <strong>조조 스루 — 2BAG 할증 면제</strong><span class="bja">早朝スルー</span>
+      <span class="altwhen">요금을 더 줄이고 오후를 완전히 비우고 싶을 때</span>
+      <p>오렌지 코스는 06:30부터 18H 스루가 가능하고, 공식 요금표에 「토·일 2BAG 할증 1,510엔은 조조·박모 제외」로 명시돼 있다. 즉 조조 스타트면 2사무 할증이 면제된다. 다만 시내 05:20 출발·04:30 기상이라 전날 아소 일주 후에는 부담이고, 온천이 11:00 오픈이라 10:30 종료 시 대기가 생긴다</p>
     </div><div class="alt">
-      <strong>오렌지 코스</strong><span class="bja">オレンジコース</span>
-      <span class="altwhen">경관 우선 시 문의</span>
-      <p>아리아케해에서 운젠다케를 조망하는 광대한 경관. 다만 2사무 할증없음 플랜은 화이트·그린 대상이고 오렌지는 박모(薄暮) 플랜 중심이다</p>
+      <strong>휴게 포함 일반 플랜 (09:30 스타트)</strong><span class="bja">午前スタート・休憩あり</span>
+      <span class="altwhen">오전 스루 플랜이 3월에 없을 경우</span>
+      <p>점심 휴게 포함 5시간 30분 → 15:00 종료 → 온천 16:15 → 시내 17:15. 오전 스루보다 2시간 늦지만 플랜 확보가 가장 쉽다</p>
     </div><div class="alt">
-      <strong>호텔 베르데 골프 패키지</strong><span class="bja">ホテルヴェルデ</span>
-      <span class="altwhen">참고</span>
-      <p>코스에서 차로 몇 분. 석식·조식 + 골프 점심(1,000엔 세별까지) 3식 포함 패키지, 천연 그린랜드 온천(노천탕) 보유. 전화 예약. 다만 숙소는 시내 에어비앤비 3박 연박으로 확정했으므로 참고용</p>
+      <strong>오후 스루 2사무 할증없음 (13시 이후)</strong><span class="bja">午後スルー</span>
+      <span class="altwhen">요금만 우선할 경우</span>
+      <p>총액 10,000엔으로 1,490엔 저렴. 다만 셀프 스루 데이면 목욕탕을 못 쓰고 시내 복귀가 19:20대로 늦어진다</p>
     </div></div>
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>그린랜드 티업 예약 — 09:30 전후 오전 스타트 (조조 접수부터 나이터까지 영업)</li><li>⚠ 플랜 선택: 온천을 쓰려면 오전 스타트 일반 플랜(총액 11,490엔). 오후 스루 할증없음(10,000엔)은 셀프 스루 데이 목욕탕 불가 리스크</li><li>36홀 중 코스 지정 — 2사무 플랜은 화이트·그린 대상</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>그린랜드 티업 — 09:00 전후 오전 스루 목표. 3월 플랜 구성은 예약 캘린더 확인 후 확정</li><li>⚠ 「셀프 스루 데이」 여부 확인 — 해당일이면 코스 내 온천을 못 쓴다</li><li>조조 스타트면 2BAG 할증 1,510엔 면제 — 기상 부담과 저울질</li></ul></div>
     </div>
 <div class="dcard">
       <div class="dhead"><span class="dname on">월</span><span class="dlabel">그랜드 챔피언 GC 09:04 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
