@@ -37,9 +37,13 @@ const PROMOS = [
     caveat: '사전 응모 필수. $100 이상 1회 결제에 $10 고정 지급이라 금액이 커도 페이백은 그대로 — 결제를 쪼개면 불리하다. 숙박일이 아니라 결제일이 행사 기간 안이어야 한다',
     period: '2026-12-31까지',
     applyUrl: 'https://www.airbnb.co.kr/',
+    eventUrl: 'https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a',
+    eventLabel: 'KB 진행중 이벤트 — 「에어비앤비」 검색',
     sources: [
-      { id: 'kb-event-main', label: 'KB국민카드 이벤트 목록', url: 'https://card.kbcard.com/CRD/DVIEW/HCAMCXEVNA0001',
-        note: '이벤트 목록이 동적 로드라 본문 추출 불가 — 접근 가능 여부만 확인. 「에어비앤비」로 검색' },
+      { id: 'kb-event-list', label: 'KB 진행중 이벤트 목록', url: 'https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a',
+        note: '에어비앤비 이벤트가 표시되는 페이지. 이벤트 상세 URL은 행사마다 번호가 바뀌고 만료 페이지가 남아 있어 목록에서 찾는 편이 안전하다' },
+      { id: 'kb-mobile', label: 'KB 모바일 이벤트', url: 'https://m.kbcard.com/',
+        note: '앱·모바일웹에서 「에어비앤비」 검색 후 응모' },
     ],
   },
   {
@@ -52,9 +56,11 @@ const PROMOS = [
     caveat: '행사별 응모·결제 조건이 다르므로 에어비앤비 페이백과 중복 적용되는지 확인 필요',
     period: '겨울 시즌 (종료일 이벤트 페이지 확인)',
     applyUrl: 'https://www.airbnb.co.kr/',
+    eventUrl: 'https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a',
+    eventLabel: 'KB 진행중 이벤트 — 「겨울」·「해외호텔」 검색',
     sources: [
-      { id: 'kb-winter-event', label: 'KB국민카드 이벤트 목록', url: 'https://card.kbcard.com/CRD/DVIEW/HCAMCXEVNA0001',
-        note: '동적 로드라 본문 추출 불가 — 「에어비앤비」·「겨울」로 검색' },
+      { id: 'kb-winter-list', label: 'KB 진행중 이벤트 목록', url: 'https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a',
+        note: '숙소·항공 행사가 각각 별도 응모라 목록에서 둘 다 확인할 것' },
     ],
   },
   {
@@ -67,7 +73,12 @@ const PROMOS = [
     caveat: '⚠ 대상이 「호텔」이라 에어비앤비 적용 여부가 불확실 — 숙소를 에어비앤비로 잡았으므로 확인 필요. 예약 기한이 12/31이다',
     period: '예약 2026-12-31까지 · 투숙 2027-03-31까지',
     applyUrl: 'https://www.hyundaicard.com/',
-    sources: [],
+    eventUrl: 'https://www.hyundaicard.com/',
+    eventLabel: '현대카드 — 이벤트 메뉴에서 「호텔」 검색',
+    sources: [
+      { id: 'hyundai-main', label: '현대카드 홈', url: 'https://www.hyundaicard.com/',
+        note: '이벤트 상세가 동적 로드라 직접 링크를 특정하지 못했다. 이벤트 메뉴에서 「해외호텔」 확인 또는 고객센터 1577-6000' },
+    ],
   },
   {
     id: 'hyundai-airbnb',
@@ -75,11 +86,16 @@ const PROMOS = [
     status: 'active',
     rate: '5%',
     summary: '에어비앤비 결제 시 5% 할인, 월 1만원 한도',
-    howTo: '현대카드 X BOOST로 에어비앤비 결제',
+    howTo: '현대카드 X BOOST로 에어비앤비 결제 — 해외 가맹점 분류로 5% 할인',
     caveat: '연회비 3만원, 전월실적 50만원 이상 조건. 숙박비가 커도 월 1만원까지만 — 카드 보유자만 해당',
     period: null,
     applyUrl: 'https://www.airbnb.co.kr/',
-    sources: [],
+    eventUrl: 'https://www.hyundaicard.com/',
+    eventLabel: '현대카드 — X BOOST 혜택 확인',
+    sources: [
+      { id: 'hyundai-boost', label: '현대카드 홈', url: 'https://www.hyundaicard.com/',
+        note: '상품 혜택이라 이벤트가 아니다 — 카드 보유·실적 조건 확인' },
+    ],
   },
 ];
 

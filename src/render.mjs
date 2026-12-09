@@ -120,9 +120,10 @@ function promoPanel(promos) {
       <div class="pcline"><span class="k">받는 법</span>${esc(p.howTo ?? '')}</div>
       ${p.caveat ? `<p class="pcwarn">${esc(p.caveat)}</p>` : ''}
       <div class="pclinks">
-        <a class="cta" href="${esc(p.applyUrl)}" target="_blank" rel="noopener">${esc(channel)} 열기 →</a>
-        ${(p.sources ?? []).map((x) => `<a class="plink${x.ok ? '' : ' dead'}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}${x.ok ? '' : ` (HTTP ${x.status})`}</a>`).join('')}
+        ${p.eventUrl ? `<a class="cta evt" href="${esc(p.eventUrl)}" target="_blank" rel="noopener">${esc(p.eventLabel ?? '이벤트 페이지')} →</a>` : ''}
+        <a class="cta sub" href="${esc(p.applyUrl)}" target="_blank" rel="noopener">${esc(channel)} 열기 →</a>
       </div>
+      ${(p.sources ?? []).length ? `<div class="pcsrc">${(p.sources ?? []).map((x) => `<a class="plink${x.ok ? '' : ' dead'}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.note ?? '')}">${esc(x.label)}${x.ok ? '' : ` (HTTP ${x.status})`}</a>`).join('')}</div>` : ''}
     </div>`;
   };
 
@@ -431,7 +432,11 @@ h2.sec{font-size:15px;letter-spacing:.02em;text-transform:none;color:var(--ink2)
 .pchow{margin:8px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
 .pcsum{margin:6px 0 0;font-size:11px;color:var(--ink2);line-height:1.5;opacity:.85}
 .pcwarn{margin:8px 0 0;font-size:11.5px;color:var(--accent2);line-height:1.5}
-.pclinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pclinks{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-top:11px}
+.cta.evt{background:var(--b);font-size:12px;padding:8px 13px;line-height:1.35;text-align:left}
+.cta.sub{background:transparent;color:var(--ink2);border:1px solid var(--line);font-size:11.5px;padding:8px 12px}
+.cta.sub:hover{color:var(--ink);border-color:var(--ink2);filter:none}
+.pcsrc{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
 .plinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}
 .plink{font-size:11.5px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none}
 .plink:hover{color:var(--ink);border-color:var(--ink2)}
