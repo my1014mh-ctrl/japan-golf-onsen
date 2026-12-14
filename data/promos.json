@@ -1,6 +1,6 @@
 {
   "meta": {
-    "checkedAt": "2026-12-11T05:54:04.803Z",
+    "checkedAt": "2026-12-14T07:23:46.397Z",
     "bookingChannel": "airbnb",
     "bookingChannelLabel": "에어비앤비",
     "staleAfterDays": 30,
@@ -23,17 +23,25 @@
       "rate": "최대 10% 페이백",
       "summary": "「감성숙소 예약 에어비앤비, 최대 10% 페이백」 — 행사 응모 후 KB국민 비자 신용·체크카드(기업·비씨 제외)로 에어비앤비에서 $100 이상 결제하면 KB페이 외화머니 $10 지급",
       "howTo": "KB국민카드 이벤트 페이지에서 응모 → 에어비앤비에서 KB국민 비자 카드로 $100 이상 결제 → KB페이 외화머니로 지급",
-      "caveat": "사전 응모 필수. $100 이상 1회 결제에 $10 고정 지급이라 금액이 커도 페이백은 그대로 — 결제를 쪼개면 불리하다. 숙박일이 아니라 결제일이 행사 기간 안이어야 한다",
+      "caveat": "사전 응모 필수(이벤트 페이지에 「응모하기」 버튼). $100 이상 1회 결제에 $10 고정 지급이라 금액이 커도 페이백은 그대로 — 결제를 쪼개면 불리하다. 숙박일이 아니라 결제일 기준이고, 승인만으로는 부족하며 「정상 매입」되어야 반영된다 — 12/31 직전 결제는 매입이 늦어질 수 있으니 여유를 둘 것. 가맹점명 AIRBNB 승인 건만 대상",
       "period": "2026-12-31까지",
       "applyUrl": "https://www.airbnb.co.kr/",
-      "eventUrl": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a",
-      "eventLabel": "KB 진행중 이벤트 — 「에어비앤비」 검색",
+      "eventUrl": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0026?evntSerno=287479",
+      "eventLabel": "「감성숙소 예약 에어비앤비 최대 10% 페이백」 응모",
       "sources": [
+        {
+          "id": "kb-event-detail",
+          "label": "이벤트 상세 (응모)",
+          "url": "https://m.kbcard.com/BON/DVIEW/MBBMCXHIABNC0026?evntSerno=287479",
+          "note": "2026-12-14 확인 — 「응모하기」 버튼이 있는 현재 행사 페이지. 행사가 바뀌면 serno도 바뀐다",
+          "status": 200,
+          "ok": true
+        },
         {
           "id": "kb-event-list",
           "label": "KB 진행중 이벤트 목록",
           "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a",
-          "note": "에어비앤비 이벤트가 표시되는 페이지. 이벤트 상세 URL은 행사마다 번호가 바뀌고 만료 페이지가 남아 있어 목록에서 찾는 편이 안전하다",
+          "note": "상세 URL이 만료되면 여기서 「에어비앤비」로 다시 찾는다",
           "status": 200,
           "ok": true
         },
