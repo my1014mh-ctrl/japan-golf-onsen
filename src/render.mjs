@@ -197,6 +197,7 @@ function itineraryPanel(it) {
           <h4>일요일 코스 대안 — 시내 ${o.criteria?.maxFromCityMin ?? 70}분 이내</h4>
           <p class="snote">${esc(o.note)}</p>
           ${o.criteria ? `<p class="snote">조건: 시내 ${o.criteria.maxFromCityMin}분 이내 · 제외 ${(o.criteria.excludeCourses ?? []).join(' / ')}</p>` : ''}
+          ${o.evidenceNote ? `<p class="snote warn">${esc(o.evidenceNote)}</p>` : ''}
           ${(o.chosenReason ?? []).length ? `<div class="schosen"><span class="k">선택 이유</span><ul>${o.chosenReason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
           <table class="stable"><tbody>
 ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
@@ -204,7 +205,7 @@ ${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
           return `            <tr class="${x2.prev ? 'cur' : ''}${x2.chosen ? ' rec' : ''}${x2.onsenPick ? ' ons' : ''}${x2.weekend === 'no' ? ' bad' : ''}">
               <td class="sname"><strong>${esc(x2.name)}</strong>${x2.chosen ? '<span class="srec">확정</span>' : ''}${x2.prev ? '<span class="scur">직전 예약</span>' : ''}${x2.onsenPick ? '<span class="sons">온천 보유</span>' : ''}${x2.new ? '<span class="snew">신규</span>' : ''}<span class="ja">${esc(x2.ja)}</span>${x2.place ? `<span class="ja">${esc(x2.place)}${x2.tel ? ` · ${esc(x2.tel)}` : ''}</span>` : ''}</td>
               <td class="sdist">시내 ${x2.fromCityMin}분</td>
-              <td><span class="wtag ${w.c}">${esc(w.t)}</span></td>
+              <td><span class="wtag ${w.c}">${esc(w.t)}</span>${x2.evidence ? `<span class="sev sev-${esc(x2.evidence)}">${x2.evidence === 'official-fee' ? '공식 요금표' : x2.evidence === 'reported' ? '보고됨·미재현' : '미확인'}</span>` : ''}</td>
               <td class="sfee">${esc(x2.fee)}</td>
               <td class="slink">${[['자란넷', x2.jalan], ['GORA', x2.gora], ['GDO', x2.gdo]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
             </tr>
@@ -598,6 +599,9 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .wtag.w-ok{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 .wtag.w-mid{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .wtag.w-no{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,transparent)}
+.sev{display:block;font-size:9.5px;margin-top:3px;color:var(--ink2)}
+.sev-official-fee{color:var(--accent);font-weight:650}
+.sev-reported{color:var(--accent2)}
 .srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
 @media (max-width:680px){
   table.stable td{display:block;padding:2px 0}

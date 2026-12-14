@@ -290,6 +290,9 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .wtag.w-ok{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 .wtag.w-mid{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .wtag.w-no{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,transparent)}
+.sev{display:block;font-size:9.5px;margin-top:3px;color:var(--ink2)}
+.sev-official-fee{color:var(--accent);font-weight:650}
+.sev-reported{color:var(--accent2)}
 .srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
 @media (max-width:680px){
   table.stable td{display:block;padding:2px 0}
@@ -467,7 +470,7 @@ footer ul{padding-left:18px}
   <h1>구마모토 골프·온천 3박 4일</h1>
   <p class="lede"><strong>2027-03-05(금) ~ 03-08(월) · 구마모토 3박 4일.</strong> 금·일·월 라운딩, 토요일은 아소 일주 드라이브. 숙소는 中央区 하나바타초 에어비앤비 연박입니다.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 14. 오후 4:23</span>
+    <span>갱신 2026. 12. 14. 오후 4:34</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>구마모토 (KMJ)</span>
@@ -628,11 +631,11 @@ footer ul{padding-left:18px}
       <div><strong>그린랜드 리조트 골프 코스</strong><span class="bja">グリーンランドリゾートゴルフコース</span>
       <span class="muted">荒尾市 下井手 1308 · 공항 약 70분</span>
       <span class="dcfee">토·일 9,578엔~ + 2BAG 할증 1,510엔 ≈ 11,088엔 (2027년 3월 기준)</span>
-      <span class="dctwo">2인 예약 가능 확인 — 할증없음 플랜은 평일 전용이라 일요일은 2BAG 할증 1,510엔</span>
+      <span class="dctwo">⚠ 주말 2사무 「보증」 미확정 — 공식 요금표에 토·일 2BAG 할증 1,510엔 조항은 있으나 예약사이트 주말 플랜은 미확인. TEL 0968-66-2121</span>
       <span class="dcons">♨ 코스 내 천연온천 「翠の湯」 — 라운딩 후 이동 0분</span>
       
       </div>
-      <span class="dcteewrap"><span class="dctee">09:00 오전 (2인 예약 가능)</span><span class="dcstat pending">코스 확정 · 티업 예약 필요</span></span>
+      <span class="dcteewrap"><span class="dctee">09:00 오전 (전화 확인 필요)</span><span class="dcstat pending">코스 확정 · 주말 2인 보증 전화 확인 필요</span></span>
     </div><div class="dcourse">
       <span class="dcday">월</span>
       <div><strong>그랜드 챔피언 GC</strong><span class="bja">グランドチャンピオンゴルフクラブ</span>
@@ -1001,7 +1004,7 @@ footer ul{padding-left:18px}
           <div class="btitle"><span class="bkind">골프</span><strong>라운딩 — 그린랜드 18홀 오전 스루</strong></div>
           <p class="bdetail">휴게 없이 18홀 연속 약 4시간. 코스가 조조부터 나이터까지 스루 운영을 기본으로 한다</p>
           <div class="bmetas"><span class="bmeta">소요 4시간</span></div>
-          <p class="btip">2026-12-14 재확인 — 코스 예약 태그에 「2サム予約可」가 있어 2인 예약이 가능하다(직전에 「3B 이상 기본」으로 적었던 것은 비교 사이트가 3B 플랜만 보여준 탓이었다). 일요일 요금은 9,578엔~ + 2BAG 할증 1,510엔 ≈ 11,088엔. 休場日 없음. 오전 스루 휴일 플랜은 아직 확인되지 않았으니 전화로 오전 스루와 「셀프 스루 데이」 여부를 함께 확인할 것</p>
+          <p class="btip">⚠ 2026-12-14 재조회 — 자란넷 코스 페이지의 2사무 보증·할증없음 플랜 4개는 모두 평일 전용이다. 다만 이는 그린랜드만의 문제가 아니라 자란넷 코스 페이지가 날짜 파라미터를 받지 않고 직근 플랜만 노출하는 탓이며, 기쿠치 CC·구마모토 중앙 CC도 동일하게 평일 플랜만 떴다. 그린랜드는 공식 요금표에 「土日祝2BAG割増料金 別途1,510円(早朝・薄暮除く)」이 명시돼 있어 주말 2인 플레이를 받는 근거는 후보 중 가장 명확하다. 다만 조합 없이 2인만 나가는 「보증」인지는 전화 확인이 유일한 수단이다 — TEL 0968-66-2121</p>
         </div>
       </li>
 <li class="tblock k-onsen">
@@ -1044,12 +1047,13 @@ footer ul{padding-left:18px}
           <h4>일요일 코스 대안 — 시내 70분 이내</h4>
           <p class="snote">일요일 코스는 **그린랜드 리조트로 확정**했다. 선택 기준은 &#39;라운딩 후 이동 없이 온천&#39; — 70분 이내 후보 9곳 중 코스 안에 온천이 있는 곳은 3곳이고, 그중 토·일 2사무가 할증 없이 확인된 곳은 그린랜드뿐이다. 거리 최단은 구마모토 중앙 CC(35분)였으나 온천이 없어 별도 이동이 필요했다.</p>
           <p class="snote">조건: 시내 70분 이내 · 제외 트라이얼 ASO COURSE (금요일) / 그랜드 챔피언 GC (월요일)</p>
+          <p class="snote warn">⚠ 주말 2사무 판정은 근거 수준이 다르다. official-fee = 코스 공식 요금표에 조항 명시, reported = 검색에서 플랜·금액까지 확인됐으나 직접 재현 실패, unknown = 미확인. 자란넷 코스 페이지는 날짜 파라미터를 받지 않고 직근 플랜만 노출하므로 평일 플랜만 보이는 것이 주말 플랜 부재를 뜻하지 않는다 — 후보 전부에서 같은 현상이 재현됐다. 확정은 전화 문의가 유일하다.</p>
           <div class="schosen"><span class="k">선택 이유</span><ul><li>코스 내 천연온천 「翠の湯」 — 라운딩 후 이동 0분</li><li>토·일·공휴일 2사무 가능 (할증 없음 플랜은 오후 스루 한정)</li><li>36홀 퍼블릭으로 코스 선택권</li><li>토요일 아소(동쪽)와 반대 방향인 북서쪽이라 이틀이 겹치지 않는다</li><li>나이터 설비 — 티업 시각 선택폭이 넓다</li></ul></div>
           <table class="stable"><tbody>
             <tr class="">
               <td class="sname"><strong>구마모토 중앙 CC</strong><span class="ja">くまもと中央カントリークラブ</span><span class="ja">菊池市 旭志川辺 1217 · 096-293-3300</span></td>
               <td class="sdist">시내 35분</td>
-              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
+              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span><span class="sev sev-reported">보고됨·미재현</span></td>
               <td class="sfee">토·일·공휴일 서코스 스루 2사무 보증·할증 없음 10,028엔(총액 11,520엔)</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02419/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430021/" target="_blank" rel="noopener">GORA</a></td>
             </tr>
@@ -1057,7 +1061,7 @@ footer ul{padding-left:18px}
             <tr class="">
               <td class="sname"><strong>다카유바루 CC</strong><span class="ja">高遊原カントリークラブ</span><span class="ja">上益城郡 益城町 田原 1122</span></td>
               <td class="sdist">시내 40분</td>
-              <td><span class="wtag w-unk">주말 미확인</span></td>
+              <td><span class="wtag w-unk">주말 미확인</span><span class="sev sev-unknown">미확인</span></td>
               <td class="sfee">평일 2사무 9,000엔~ (주말 플랜 미확인)</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02444/" target="_blank" rel="noopener">자란넷</a></td>
             </tr>
@@ -1065,7 +1069,7 @@ footer ul{padding-left:18px}
             <tr class="">
               <td class="sname"><strong>기쿠치 CC (아코디아)</strong><span class="ja">菊池カントリークラブ【アコーディア】</span><span class="ja">菊池市 原 4993-1</span></td>
               <td class="sdist">시내 55분</td>
-              <td><span class="wtag w-ok">주말 2사무 확인</span></td>
+              <td><span class="wtag w-ok">주말 2사무 확인</span><span class="sev sev-reported">보고됨·미재현</span></td>
               <td class="sfee">토·일·공휴일 2사무 보증 플랜 복수</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02418/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430013/" target="_blank" rel="noopener">GORA</a></td>
             </tr>
@@ -1073,7 +1077,7 @@ footer ul{padding-left:18px}
             <tr class="">
               <td class="sname"><strong>다마나 CC</strong><span class="ja">玉名カントリークラブ</span><span class="ja">玉名市</span></td>
               <td class="sdist">시내 55분</td>
-              <td><span class="wtag w-unk">주말 미확인</span></td>
+              <td><span class="wtag w-unk">주말 미확인</span><span class="sev sev-unknown">미확인</span></td>
               <td class="sfee">미확인</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02415/" target="_blank" rel="noopener">자란넷</a><a href="https://reserve.golfdigest.co.jp/golf-course/943102/" target="_blank" rel="noopener">GDO</a></td>
             </tr>
@@ -1081,7 +1085,7 @@ footer ul{padding-left:18px}
             <tr class="">
               <td class="sname"><strong>아소오즈 GC (아코디아)</strong><span class="ja">阿蘇大津ゴルフクラブ【アコーディア】</span><span class="ja">菊池郡 大津町 瀬田 711</span></td>
               <td class="sdist">시내 60분</td>
-              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
+              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span><span class="sev sev-reported">보고됨·미재현</span></td>
               <td class="sfee">평일 6,990엔~ / 토·일·공휴일 10,990엔~</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02430/" target="_blank" rel="noopener">자란넷</a><a href="https://reserve.golfdigest.co.jp/golf-course/940107/" target="_blank" rel="noopener">GDO</a></td>
             </tr>
@@ -1089,7 +1093,7 @@ footer ul{padding-left:18px}
             <tr class=" rec ons">
               <td class="sname"><strong>그린랜드 리조트 골프 코스</strong><span class="srec">확정</span><span class="sons">온천 보유</span><span class="snew">신규</span><span class="ja">グリーンランドリゾートゴルフコース</span><span class="ja">荒尾市 下井手 1308 · —</span></td>
               <td class="sdist">시내 60분</td>
-              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span></td>
+              <td><span class="wtag w-ok">주말 2사무 · 할증 없음</span><span class="sev sev-official-fee">공식 요금표</span></td>
               <td class="sfee">토·일·공휴일 2사무 보증·할증 없음 오후스루 8,669엔(총액 10,000엔) / 기본 18H 9,980엔 + 2BAG 할증 1,510엔</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02411/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430037/" target="_blank" rel="noopener">GORA</a><a href="https://reserve.golfdigest.co.jp/golf-course/946201/" target="_blank" rel="noopener">GDO</a></td>
             </tr>
@@ -1097,7 +1101,7 @@ footer ul{padding-left:18px}
             <tr class=" ons">
               <td class="sname"><strong>코스기 리조트 아소 하이랜드</strong><span class="sons">온천 보유</span><span class="snew">신규</span><span class="ja">コスギリゾート阿蘇ハイランドゴルフコース</span><span class="ja">阿蘇市 乙姫 2052 · 0967-32-5500</span></td>
               <td class="sdist">시내 60분</td>
-              <td><span class="wtag w-ok">주말 2사무 확인</span></td>
+              <td><span class="wtag w-ok">주말 2사무 확인</span><span class="sev sev-reported">보고됨·미재현</span></td>
               <td class="sfee">평일 5,500엔~ / 휴일 9,000엔~ · 토·일·공휴일 스루 플랜으로 2명 개최 가능(FW승입·캐디없음·점심없음)</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02432/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430005/" target="_blank" rel="noopener">GORA</a></td>
             </tr>
@@ -1105,7 +1109,7 @@ footer ul{padding-left:18px}
             <tr class="cur">
               <td class="sname"><strong>트라이얼 미나미아소 코스</strong><span class="scur">직전 예약</span><span class="ja">トライアルゴルフ＆リゾート 南阿蘇コース</span><span class="ja">南阿蘇村 河陰 5254 · 0967-67-2345</span></td>
               <td class="sdist">시내 65분</td>
-              <td><span class="wtag w-unk">주말 미확인</span></td>
+              <td><span class="wtag w-unk">주말 미확인</span><span class="sev sev-unknown">미확인</span></td>
               <td class="sfee">2사무 보증 예: 오후스루 총액 7,800엔</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02437/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430039/" target="_blank" rel="noopener">GORA</a></td>
             </tr>
@@ -1113,7 +1117,7 @@ footer ul{padding-left:18px}
             <tr class=" ons">
               <td class="sname"><strong>아카미즈 골프리조트</strong><span class="sons">온천 보유</span><span class="snew">신규</span><span class="ja">赤水ゴルフリゾート（あつまる阿蘇）</span><span class="ja">阿蘇市 赤水 1815-1</span></td>
               <td class="sdist">시내 70분</td>
-              <td><span class="wtag w-ok">주말 2사무 확인</span></td>
+              <td><span class="wtag w-ok">주말 2사무 확인</span><span class="sev sev-reported">보고됨·미재현</span></td>
               <td class="sfee">토·일·공휴일 8,800엔~ (인기 시간대 8,500엔 전후 상한)</td>
               <td class="slink"><a href="https://golf-jalan.net/gc02434/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430003/" target="_blank" rel="noopener">GORA</a></td>
             </tr>
@@ -1134,7 +1138,7 @@ footer ul{padding-left:18px}
       <span class="altwhen">2인 확보가 끝까지 불확실할 경우</span>
       <p>기쿠치 CC(시내 55분, 토·일 2사무 보증 플랜 복수) 또는 아소오즈 GC(60분, 2사무 보증·할증없음). 둘 다 코스 내 온천은 없어 온천 연계라는 선택 이유를 포기해야 한다</p>
     </div></div>
-      <div class="decbox"><h4>정해야 할 것</h4><ul><li>그린랜드 09:00 전후 오전 티업 예약 — 2인 예약 가능 확인됨</li><li>일요일은 2BAG 할증 1,510엔 적용 (할증없음 플랜은 평일 전용)</li><li>전화 확인 2건: 오전 스루 가능 여부 · 「셀프 스루 데이」면 코스 내 온천 이용 불가</li></ul></div>
+      <div class="decbox"><h4>정해야 할 것</h4><ul><li>⚠ 전화 확인 (0968-66-2121) — ① 일요일 2인 보증 가능 여부 ② 오전 스루 가능 여부 ③ 「셀프 스루 데이」면 온천 불가</li><li>조조·박모는 2BAG 할증 제외 — 조조 시간대가 2인 수용에 더 유연할 가능성</li><li>보증이 안 되면 대안: 기쿠치 CC·구마모토 중앙 CC(주말 2사무 플랜이 보고됐으나 직접 미확인, 온천 없음)</li></ul></div>
     </div>
 <div class="dcard">
       <div class="dhead"><span class="dname on">월</span><span class="dlabel">그랜드 챔피언 GC 09:04 (7시간) + 귀국</span><span class="dtag done">상세</span></div>
