@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ご指定のページが見つかりません（エラー404）：楽天</title>
+  <link rel="apple-touch-icon-precomposed" href="/common_error/assets/img/site-icons/rakuten-180.png">
+  <link rel="icon" sizes="16x16 32x32 64x64" href="/common_error/assets/img/site-icons/rakuten-64.png">
+  <link rel="shortcut icon" href="/common_error/assets/img/site-icons/rakuten.ico">
+  <link rel="stylesheet" href="/common_error/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <a href="https://www.rakuten.co.jp/"><img src="/common_error/assets/img/error/r_logo_pc@2x.png" alt="楽天" height="32"></a>
+  </header>
+<main class="error-inner" id="main">
+    <section class="errorPage">
+      <div id="errorTxt">
+        <h1>ご指定のページが見つかりません</h1>
+        <img class="error_panda" src="/common_error/assets/img/error/Illustration_404.png" alt="">
+        <h2 class="error_title">エラー：404 Not Found</h2>
+        <p class="error_text">ページが削除された、またはURL（ページアドレス）が変更された可能性があります。</p>
+      </div>
+    </section>
+   <section class="errorCase">
+    <div class="error_browser">
+      <div class="howto">
+        <h2>お手数ですが次のいずれかの方法でページをお探しください</h2>
+        <ul class="howto_list">
+          <li>ブラウザの再読み込みを行う。</li>
+          <li>入力したURL（ページアドレス）にタイプミスがないか確認する。</li>
+          <li>ブラウザの「戻る」ボタンを押して前画面からやり直す。</li>
+        </ul>
+      </div>
+      <div class="howto">
+        <h2>楽天グループのサービス一覧から探す</h2>
+        <div class="btn visible-pc"><a href="https://www.rakuten.co.jp/sitemap/">楽天グループのサービス一覧へ</a></div>
+        <div class="btn visible-sp"><a href="https://www.rakuten.co.jp/sitemap/sp/">楽天グループのサービス一覧へ</a></div>
+      </div>
+    </div>
+</section>
+</main>
+<footer>
+  <p id="footer">&copy;&nbsp;Rakuten Group, Inc.</p>
+</footer>
+<script src="/common_error/assets/js/error.js"></script>
+</body>
+</html>

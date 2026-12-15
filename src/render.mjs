@@ -191,25 +191,30 @@ function itineraryPanel(it) {
       <ol class="timeline">${blocks}</ol>
       ${x.dow === 7 && it.sundayOptions ? (() => {
         const W = { ok: { t: '주말 2사무 확인', c: 'w-ok' }, 'ok-nosurcharge': { t: '주말 2사무 · 할증 없음', c: 'w-ok' },
+          'ok-guaranteed': { t: '3/7 2사무 보증', c: 'w-ok' }, 'online-3b-only': { t: '3/7 온라인 3인 이상', c: 'w-no' },
           likely: { t: '2사무 가능 확인', c: 'w-mid' }, unknown: { t: '주말 미확인', c: 'w-unk' }, no: { t: '주말 2사무 불가', c: 'w-no' } };
+        const EVL = { 'verified-date': '3/7 플랜 확인', 'verified-limited': '3/7 오후만 2인', 'verified-none': '3/7 2인 불가 확인',
+          'window-closed': '3/7 예약 접수 전', 'official-fee': '공식 요금표', reported: '보고됨·미재현', unknown: '미확인' };
         const o = it.sundayOptions;
         return `<div class="sopts">
           <h4>일요일 코스 대안 — 시내 ${o.criteria?.maxFromCityMin ?? 70}분 이내</h4>
           <p class="snote">${esc(o.note)}</p>
           ${o.criteria ? `<p class="snote">조건: 시내 ${o.criteria.maxFromCityMin}분 이내 · 제외 ${(o.criteria.excludeCourses ?? []).join(' / ')}</p>` : ''}
           ${o.evidenceNote ? `<p class="snote warn">${esc(o.evidenceNote)}</p>` : ''}
+          ${o.method ? `<details class="smethod"><summary>확인 방법 — 직접 재현하려면</summary><p>${esc(o.method.how)}</p><p>${esc(o.method.verify)}</p><p>${esc(o.method.field)}</p></details>` : ''}
           ${(o.chosenReason ?? []).length ? `<div class="schosen"><span class="k">선택 이유</span><ul>${o.chosenReason.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
           <table class="stable"><tbody>
-${[...o.options].sort((a, b) => a.fromCityMin - b.fromCityMin).map((x2) => {
+${(() => { const rank = { 'verified-date': 0, 'verified-limited': 1, reported: 2, 'official-fee': 2, 'window-closed': 3, 'verified-none': 4, unknown: 3 };
+          return [...o.options].sort((a, b) => (rank[a.evidence] ?? 5) - (rank[b.evidence] ?? 5) || a.fromCityMin - b.fromCityMin); })().map((x2) => {
           const w = W[x2.weekend] ?? W.unknown;
           return `            <tr class="${x2.prev ? 'cur' : ''}${x2.chosen ? ' rec' : ''}${x2.onsenPick ? ' ons' : ''}${x2.weekend === 'no' ? ' bad' : ''}">
               <td class="sname"><strong>${esc(x2.name)}</strong>${x2.chosen ? '<span class="srec">확정</span>' : ''}${x2.prev ? '<span class="scur">직전 예약</span>' : ''}${x2.onsenPick ? '<span class="sons">온천 보유</span>' : ''}${x2.new ? '<span class="snew">신규</span>' : ''}<span class="ja">${esc(x2.ja)}</span>${x2.place ? `<span class="ja">${esc(x2.place)}${x2.tel ? ` · ${esc(x2.tel)}` : ''}</span>` : ''}</td>
               <td class="sdist">시내 ${x2.fromCityMin}분</td>
-              <td><span class="wtag ${w.c}">${esc(w.t)}</span>${x2.evidence ? `<span class="sev sev-${esc(x2.evidence)}">${x2.evidence === 'official-fee' ? '공식 요금표' : x2.evidence === 'reported' ? '보고됨·미재현' : '미확인'}</span>` : ''}</td>
+              <td><span class="wtag ${w.c}">${esc(w.t)}</span>${x2.evidence ? `<span class="sev sev-${esc(x2.evidence)}">${esc(EVL[x2.evidence] ?? '미확인')}</span>` : ''}</td>
               <td class="sfee">${esc(x2.fee)}</td>
               <td class="slink">${[['자란넷', x2.jalan], ['GORA', x2.gora], ['GDO', x2.gdo]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
             </tr>
-            <tr class="srow2${x2.prev ? ' cur' : ''}"><td colspan="5">${x2.onsen ? `<span class="sonsen">♨ ${esc(x2.onsen)}</span>` : ''}${esc(x2.note)}</td></tr>`;
+            <tr class="srow2${x2.prev ? ' cur' : ''}"><td colspan="5">${x2.onsen ? `<span class="sonsen">♨ ${esc(x2.onsen)}</span>` : ''}${esc(x2.note)}${x2.note2 ? `<span class="snote2">${esc(x2.note2)}</span>` : ''}${x2.evidenceNote ? `<span class="sevnote">근거 — ${esc(x2.evidenceNote)}</span>` : ''}</td></tr>`;
         }).join('\n')}
           </tbody></table>
           ${(o.excluded ?? []).map((e) => `<p class="snote warn">제외 — ${esc(e.name)}: ${esc(e.reason)}</p>`).join('')}
@@ -602,6 +607,15 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .sev{display:block;font-size:9.5px;margin-top:3px;color:var(--ink2)}
 .sev-official-fee{color:var(--accent);font-weight:650}
 .sev-reported{color:var(--accent2)}
+.sev-verified-date{color:var(--accent);font-weight:700}
+.sev-verified-limited{color:var(--accent2);font-weight:650}
+.sev-verified-none{color:var(--accent2);font-weight:700}
+.sev-window-closed{color:var(--ink2)}
+.snote2{display:block;margin-top:5px;font-weight:650;color:var(--ink)}
+.sevnote{display:block;margin-top:4px;font-size:10.5px;color:var(--ink2);line-height:1.5}
+.smethod{margin:8px 0;font-size:11px;color:var(--ink2)}
+.smethod summary{cursor:pointer;color:var(--accent);font-weight:650}
+.smethod p{margin:5px 0 0;line-height:1.55;word-break:break-all}
 .srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
 @media (max-width:680px){
   table.stable td{display:block;padding:2px 0}
