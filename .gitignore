@@ -4,3 +4,9 @@ logs/
 docs/200.html
 out/analysis.json
 out/history/analysis-prev.json
+
+# 스크랩 임시 파일 (루트에 떨어지는 fetch 결과 — 외부 사이트의 키가 섞일 수 있어 절대 커밋 금지)
+/*.html
+/*.bin
+/*.txt
+!/README.md
