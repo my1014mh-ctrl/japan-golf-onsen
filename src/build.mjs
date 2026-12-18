@@ -1,7 +1,7 @@
 import { writeFile, readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { loadAirports, loadTrip, loadCourses, loadItinerary, loadPromos, analyze } from './analyze.mjs';
+import { loadAirports, loadTrip, loadCourses, loadItinerary, loadPromos, loadTakamatsu, analyze } from './analyze.mjs';
 import { loadBaseline } from './sources/baseline.mjs';
 import { fetchIcnSchedules, fetchIcnArrivals } from './sources/icnOpenApi.mjs';
 import { renderHtml } from './render.mjs';
@@ -37,6 +37,7 @@ async function main() {
   const courseData = await loadCourses();
   const itinerary = await loadItinerary();
   const promos = await loadPromos();
+  const takamatsu = await loadTakamatsu();
   const DOW = { 1: '월', 2: '화', 3: '수', 4: '목', 5: '금', 6: '토', 7: '일' };
   for (const v of trip.variants ?? []) {
     v.departDowName = DOW[v.departDow];
@@ -93,6 +94,7 @@ async function main() {
     multiVariant: variants.length > 1,
     itinerary,
     promos,
+    takamatsu,
   };
   analysis.warnings = warnings;
 

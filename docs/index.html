@@ -302,6 +302,36 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .smethod{margin:8px 0;font-size:11px;color:var(--ink2)}
 .smethod summary{cursor:pointer;color:var(--accent);font-weight:650}
 .smethod p{margin:5px 0 0;line-height:1.55;word-break:break-all}
+/* 목적지 탭 */
+.desttabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.dtab{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:650;color:var(--ink2);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;
+  display:flex;align-items:baseline;gap:8px;box-shadow:var(--shadow)}
+.dtab span{font-size:10.5px;font-weight:500;color:var(--x)}
+.dtab:hover{color:var(--ink)}
+.dtab.on{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.dtab.on span{color:var(--bg);opacity:.75}
+.dtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.destpanel{display:none}
+.destpanel.on{display:block}
+.dcourses-wrap{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+/* 다카마쓰 코스표 */
+.tcourse.ok .tname strong{color:var(--accent)}
+.tcourse.warn .tname strong{color:var(--accent2)}
+.tday{white-space:nowrap;font-size:13px}
+.tname strong{display:block;font-size:14px}
+.tped{display:block;margin-top:4px;font-size:10.5px;color:var(--ink2);line-height:1.5}
+.ttee{white-space:nowrap;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tfee{font-size:12px;line-height:1.5}
+/* 비교표 */
+.ctable th{font-size:11px;color:var(--ink2);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+.ctable td{font-size:12px;line-height:1.55;padding:8px 10px;vertical-align:top}
+.ctable .ck{font-weight:650;color:var(--ink2);white-space:nowrap}
+.ctable .cwin{color:var(--accent);font-weight:650}
+@media (max-width:680px){
+  .ctable td,.ctable th{font-size:11px;padding:6px 7px}
+  .dtab{flex:1 1 auto;justify-content:center}
+}
 .srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
 @media (max-width:680px){
   table.stable td{display:block;padding:2px 0}
@@ -476,16 +506,22 @@ footer ul{padding-left:18px}
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>구마모토 골프·온천 3박 4일</h1>
-  <p class="lede"><strong>2027-03-05(금) ~ 03-08(월) · 구마모토 3박 4일.</strong> 금·일·월 라운딩, 토요일은 아소 일주 드라이브. 숙소는 中央区 하나바타초 에어비앤비 연박입니다.</p>
+  <h1>일본 골프·온천 3박 4일</h1>
+  <p class="lede"><strong>2027-03-05(금) ~ 03-08(월).</strong> 같은 날짜로 두 목적지를 나란히 검토합니다 — 구마모토(확정 진행)와 다카마쓰(검토중). 아래 탭에서 전환하세요.</p>
   <div class="metaline">
-    <span>갱신 2026. 12. 15. 오후 2:40</span>
+    <span>갱신 2026. 12. 18. 오후 7:21</span>
     <span>데이터: 추정 베이스라인 (data/routes-baseline.json)</span>
     <span>커트오프 12:00</span>
     <span>구마모토 (KMJ)</span>
   </div>
 </header>
 
+<nav class="desttabs" role="tablist">
+  <button class="dtab on" data-dest="KMJ" role="tab" aria-selected="true">구마모토 <span>확정 진행</span></button>
+  <button class="dtab" data-dest="TAK" role="tab" aria-selected="false">다카마쓰 <span>검토중</span></button>
+</nav>
+
+<div class="destpanel on" id="dest-KMJ">
 <p class="banner"><strong>비행편은 공항 공식 시간표로 확인됨.</strong> TW287 인천 07:50→구마모토 09:25 / KE2156 구마모토 19:35→인천 21:20, 둘 다 매일 운항. 골프장 요금·2사무 조건은 확인 기준일이 표시된 공개 플랜이며 2027년 3월 춘계 요금은 미공개입니다.</p>
 
 <section class="promo">
@@ -496,7 +532,7 @@ footer ul{padding-left:18px}
     </div>
     <div class="pcheck">
       <span class="pdate">확인 2026-12-15</span>
-      <span class="pago">오늘</span>
+      <span class="pago">3일 전</span>
     </div>
   </div>
   <div class="pgrid"><div class="pcard on">
@@ -1237,6 +1273,138 @@ footer ul{padding-left:18px}
   </div>
   <p class="note src">※ 운영시간·요금은 2026-12-14 기준 공개 정보입니다. 2027년 3월 방문 전 재확인하세요.</p>
 </section>
+</div>
+
+<div class="destpanel" id="dest-TAK"><section class="decided">
+    <div class="dtop">
+      <div>
+        <span class="dkicker">검토중</span>
+        <h2>다카마쓰 <span class="iata">TAK</span> · 3박 4일</h2>
+      </div>
+      <div class="dflights">
+        <div><span class="k">출발</span><strong>RS297</strong> 인천 08:45 → 10:30 <span class="muted">매일</span></div>
+        <div><span class="k">귀국</span><strong>LJ300</strong> 다카마쓰 16:50 → 18:35 <span class="muted">매일</span></div>
+      </div>
+    </div>
+    <p class="snote">2027-03-05(금) ~ 03-08(월) · 구마모토와 같은 날짜의 대안 일정. 금·일·월 라운딩, 토요일은 온천·쇼핑. 코스는 다카마쓰 그랜드 CC와 시도 CC 두 곳입니다.</p>
+    <p class="snote warn">두 편 모두 매일 운항. 월요일 라운딩을 하려면 귀국편은 LJ300(16:50) 하나뿐이다. ⚠ 확인된 시간표는 2026-10-25~11-30 동계 기준 — 2027년 3월 춘계 스케줄은 재확인 필요</p>
+    <p class="snote">대체 귀국편 RS298 11:40→13:20 — ⚠ 월요일 라운딩과 양립 불가 — 오전 11:40 출발이라 월요일 골프를 포기해야 한다</p>
+
+    <div class="sopts">
+      <h4>라운딩 3회 — 코스 배정</h4>
+      <table class="stable"><tbody>
+    <tr class="tcourse warn">
+      <td class="tday"><strong>금</strong><span class="ja">2027-03-05</span></td>
+      <td class="tname"><strong>다카마쓰 그랜드 CC</strong><span class="ja">高松グランドカントリークラブ</span>
+        <span class="ja">香川県 木田郡三木町朝倉 2227-3 · 087-898-2281</span>
+        <span class="tped">1974년 개장 · 현내 유일 36홀 · 설계 富澤誠造 · 가가와의 챔피언 코스</span></td>
+      <td class="ttee">13:00 전후 (미정)<span class="ja">공항 약 40분</span><span class="ja">36홀 — 氷上코스 · 鹿庭코스</span></td>
+      <td class="tfee">⚠ 2027년 3월 요금 미공개 — 자란넷 노출 플랜(2026-12-31 기준) ★2サム保証 총액 13,900엔
+        <span class="sev sev-window-closed">예약 접수 전</span></td>
+      <td class="slink"><a href="https://golf-jalan.net/gc02262/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/370013/" target="_blank" rel="noopener">GORA</a></td>
+    </tr>
+    <tr class="srow2"><td colspan="5">
+      <span class="snote2">2인 — 코스 차원의 2사무 보증 플랜은 존재. 단 3월 날짜는 예약창 미개설로 확인 불가</span>
+      <span class="sonsen">♨ 목욕·온천 있음 (風呂・温泉 あり)</span>
+      
+      <span class="sevnote">캔슬료 — 토·일·공휴일은 플레이일 미포함 3일 전부터 8,000엔/조</span>
+      <span class="sevnote">레스토랑 조식 07:00~ · 원코인 런치DAY(+550엔) · 연습장 11타석 200야드 · GORA 평점 4.4(1,065건)</span>
+      <span class="sevnote">근거 — 2026-12-18 자란넷 날짜 지정 조회 — 3/5·3/7·3/8 모두 ymd가 2026-12-31로 되돌아온다. 2027-01-15를 요청해도 동일해, 자란넷 예약 접수가 연말까지만 열려 있다. GORA에도 2사무 표기가 없고 1인 예약은 불가(canMakeSoloPlan=false). 3월 예약은 전화(087-898-2281) 확인이 필요하다</span>
+    </td></tr>
+    <tr class="tcourse ok">
+      <td class="tday"><strong>일</strong><span class="ja">2027-03-07</span></td>
+      <td class="tname"><strong>시도 CC</strong><span class="ja">志度カントリークラブ</span>
+        <span class="ja">香川県 さぬき市小田 231 · 087-896-0111</span>
+        <span class="tped">1964년 개장 · 설계 佐藤儀一 · 남자 PGA 토너먼트 개최 이력 · 세토내해 조망 시사이드 코스</span></td>
+      <td class="ttee">오전 (미정)<span class="ja">공항 약 60분 (추정 — 공식 수치 없음)</span><span class="ja">3코스 — 東 · 中 · 西</span></td>
+      <td class="tfee">일요일 ★セルフ・乗用・カートナビ付 2사무 보증 — 총액 13,500엔 (점심 별도)
+        <span class="sev sev-verified-date">날짜 확인</span></td>
+      <td class="slink"><a href="https://golf-jalan.net/gc02258/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/370009/" target="_blank" rel="noopener">GORA</a></td>
+    </tr>
+    <tr class="srow2"><td colspan="5">
+      <span class="snote2">2인 — ✓ 일요일 2사무 보증 확인</span>
+      <span class="sonsen">♨ 목욕탕 있음 (온천 아님)</span>
+      
+      
+      <span class="sevnote">포대그린·벙커 다채 · 연습장 16타석 256m · 휴무 없음 · 1인 예약 가능 · GORA 평점 4.3(713건)</span>
+      <span class="sevnote">근거 — 2026-12-18 자란넷 날짜 지정 조회 — ymd=20270307로 2사무 보증 플랜 확인. 금(3/5)·월(3/8)도 각각 확인됨</span>
+    </td></tr>
+    <tr class="tcourse warn">
+      <td class="tday"><strong>월</strong><span class="ja">2027-03-08</span></td>
+      <td class="tname"><strong>다카마쓰 그랜드 CC</strong><span class="ja">高松グランドカントリークラブ</span>
+        <span class="ja">香川県 木田郡三木町朝倉 2227-3 · 087-898-2281</span>
+        </td>
+      <td class="ttee">08:00~09:00 조조 (미정)<span class="ja">공항 약 40분</span><span class="ja">36홀 — 금요일과 다른 코스 선택 가능 (氷上 ↔ 鹿庭)</span></td>
+      <td class="tfee">⚠ 3월 요금 미공개
+        <span class="sev sev-window-closed">예약 접수 전</span></td>
+      <td class="slink"><a href="https://golf-jalan.net/gc02262/" target="_blank" rel="noopener">자란넷</a><a href="https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/370013/" target="_blank" rel="noopener">GORA</a></td>
+    </tr>
+    <tr class="srow2"><td colspan="5">
+      <span class="snote2">2인 — 3월 날짜 확인 불가 — 전화 필요</span>
+      
+      <span class="snote2">귀국일에는 공항까지 40분인 이 코스가 유리하다 — 시도 CC(약 60분)보다 20분 여유가 생긴다</span>
+      
+      
+      <span class="sevnote">근거 — 금요일과 동일 사유. 36홀이라 금요일과 다른 코스로 돌 수 있어 같은 골프장 2회가 단조롭지 않다</span>
+    </td></tr></tbody></table>
+      <div class="schosen"><span class="k">대안 배정</span><ul><li>요금만 보면 시도 CC를 금·월(평일)에 넣는 쪽이 싸다 — 평일 플랜이 총액 9,000엔(월요일은 점심 포함)으로 주말 13,500엔보다 4,500엔 저렴하다. 다만 귀국일 공항 이동이 40분→60분으로 늘어 LJ300(16:50) 여유가 줄어든다</li><li>금 시도(9,000엔) · 일 다카마쓰 그랜드 · 월 시도(9,000엔, 점심포함) — 2인 기준 약 9,000엔 절감, 대신 월요일 동선이 빠듯해진다</li></ul></div>
+    </div>
+
+    <div class="dcourses-wrap">
+    <div class="dcard">
+      <div class="dhead"><span class="dname on">금</span><span class="dlabel">도착 + 라운딩</span>
+        <span class="dtag done">2027-03-05</span></div>
+      <ol class="timeline"><li><span class="tt">08:45</span><span class="tx">인천 출발 — RS297 에어서울</span></li><li><span class="tt">10:30</span><span class="tx">다카마쓰공항 도착 (시차 없음)</span></li><li><span class="tt">10:30~11:40</span><span class="tx">입국·수하물·렌터카 수속</span></li><li><span class="tt">11:40~12:20</span><span class="tx">공항 → 다카마쓰 그랜드 CC (약 40분)</span></li><li><span class="tt">13:00</span><span class="tx">티업 — 다카마쓰 그랜드 CC (티업 시각 미확정)</span></li><li><span class="tt">18:00 전후</span><span class="tx">라운딩 종료 → 목욕 → 시내 숙소 이동</span></li></ol>
+      <p class="snote">도착 10:30이라 오후 라운딩에 여유가 있다. 구마모토(09:25 도착)보다 1시간 늦지만 13:00 티업은 무리가 없다</p>
+    </div>
+    <div class="dcard">
+      <div class="dhead"><span class="dname on">토</span><span class="dlabel">온천 · 쇼핑</span>
+        <span class="dtag ">2027-03-06</span></div>
+      <ol class="timeline"><li><span class="tt">오전</span><span class="tx">리쓰린공원(栗林公園) 또는 야시마(屋島) — 둘 다 시내 근거리</span></li><li><span class="tt">점심</span><span class="tx">사누키 우동 — 가가와의 본고장</span></li><li><span class="tt">오후</span><span class="tx">시오노에 온천(약 35분) 또는 고토히라 온천(약 45분)</span></li><li><span class="tt">저녁</span><span class="tx">마루가메초 아케이드 쇼핑 — 시내</span></li></ol>
+      <p class="snote warn">⚠ 관광지 운영시간·요금은 아직 확인하지 않았다. 온천 이동시간은 공항 기준 수치다. 고토히라 온천은 金刀比羅宮(785계단)와 묶으면 반나절 코스가 된다</p>
+    </div>
+    <div class="dcard">
+      <div class="dhead"><span class="dname on">일</span><span class="dlabel">라운딩</span>
+        <span class="dtag done">2027-03-07</span></div>
+      <ol class="timeline"><li><span class="tt">오전</span><span class="tx">시내 → 시도 CC (약 50분)</span></li><li><span class="tt">미정</span><span class="tx">티업 — 시도 CC · 2사무 보증 총액 13,500엔</span></li><li><span class="tt">라운딩 후</span><span class="tx">목욕 → 시내 복귀</span></li></ol>
+      <p class="snote">세토내해를 내려다보는 시사이드 코스. 일요일 2사무 보증이 확인된 유일한 선택지다</p>
+    </div>
+    <div class="dcard">
+      <div class="dhead"><span class="dname on">월</span><span class="dlabel">라운딩 + 귀국</span>
+        <span class="dtag done">2027-03-08</span></div>
+      <ol class="timeline"><li><span class="tt">07:00~07:40</span><span class="tx">시내 → 다카마쓰 그랜드 CC (약 40분)</span></li><li><span class="tt">08:00~09:00</span><span class="tx">조조 티업 (스루 권장)</span></li><li><span class="tt">13:30~14:00</span><span class="tx">라운딩 종료 — 샤워 포함</span></li><li><span class="tt">14:00~14:40</span><span class="tx">코스 → 다카마쓰공항 (약 40분) · 렌터카 반납</span></li><li><span class="tt">16:50</span><span class="tx">다카마쓰 출발 — LJ300 진에어</span></li><li><span class="tt">18:35</span><span class="tx">인천 도착</span></li></ol>
+      <p class="snote warn">⚠ 가장 빠듯한 날이다. LJ300 16:50 기준 국제선 수속 2시간이면 14:50까지 공항 도착이 필요하다. 조조 티업 + 18홀 스루(점심 없이)가 전제이며, 점심 휴식을 넣으면 성립하지 않는다</p>
+    </div></div>
+
+    <div class="altbox"><h4>숙소</h4><p class="snote">미정 — 다카마쓰 시내 3박 연박</p><p class="snote">구마모토와 동일하게 아파트형(에어비앤비)으로 잡으면 가스레인지·전기밥솥 조건을 맞출 수 있다. 다카마쓰는 JR 다카마쓰역·마루가메초 아케이드 주변이 동선상 유리하다</p></div>
+
+    <div class="sopts"><h4>구마모토와 비교</h4>
+      <table class="stable ctable"><thead><tr><th></th><th>다카마쓰</th><th>구마모토</th></tr></thead><tbody>
+    <tr><td class="ck">도착 시각</td>
+      <td class="">10:30 (RS297)</td>
+      <td class="cwin">09:25 (TW287)</td></tr>
+    <tr><td class="ck">귀국 여유</td>
+      <td class="">16:50 — 월요일 라운딩 빠듯</td>
+      <td class="cwin">19:35 — 여유</td></tr>
+    <tr><td class="ck">일요일 2사무</td>
+      <td class="">✓ 시도 CC 확인 (13,500엔)</td>
+      <td class="cwin">✓ 코스기 확인 (9,790엔)</td></tr>
+    <tr><td class="ck">코스 격</td>
+      <td class="cwin">富澤誠造 36홀 챔피언코스 + PGA 개최 시사이드</td>
+      <td class="">아소 고원·리조트 코스</td></tr>
+    <tr><td class="ck">온천</td>
+      <td class="">시오노에·고토히라 — 규모 작음</td>
+      <td class="cwin">아소·구로카와 등 규슈 최상급</td></tr>
+    <tr><td class="ck">3월 날씨</td>
+      <td class="cwin">최고 14도 / 최저 4도 · 강수 적음</td>
+      <td class="">아소 고지대는 쌀쌀</td></tr>
+    <tr><td class="ck">예약 확실성</td>
+      <td class="">△ 다카마쓰 그랜드 3월 예약창 미개설</td>
+      <td class="cwin">○ 금·월 확정, 일 코스 변경 권장</td></tr></tbody></table></div>
+
+    <div class="decbox"><h4>확인해야 할 것</h4><ul><li>다카마쓰 그랜드 CC 전화(087-898-2281) — 2027년 3월 예약 개시 시점, 주말/평일 2사무 가능 여부, 요금</li><li>시도 CC 티업 시각 확정 — 일요일 오전 가능한지, 월요일 조조 스루 가능한지</li><li>2027년 3월 춘계 항공 스케줄 재확인 (현재 근거는 동계 시간표)</li><li>토요일 관광지 운영시간·요금 확인 (리쓰린공원·야시마·온천)</li><li>다카마쓰 시내 숙소 — 아파트형 연박 검색</li></ul></div>
+    <p class="snote">확인 기준일 2026-12-18 · 검토중 — 항공편은 공식 시간표 확인, 코스는 날짜별 플랜 조회 완료</p>
+  </section></div>
 
 <dialog id="coursemodal" aria-labelledby="cmtitle">
   <div class="mhead">
@@ -1535,6 +1703,26 @@ footer ul{padding-left:18px}
 </div>
 
 <script>
+(function(){
+  const tabs = document.querySelectorAll('.dtab');
+  if (tabs.length > 1) {
+    tabs.forEach((btn) => btn.addEventListener('click', () => {
+      const dest = btn.dataset.dest;
+      tabs.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.destpanel').forEach((p) => p.classList.toggle('on', p.id === 'dest-' + dest));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { localStorage.setItem('jgo-dest', dest); } catch (e) {}
+    }));
+    try {
+      const saved = localStorage.getItem('jgo-dest');
+      if (saved) { const b = document.querySelector('.dtab[data-dest="' + saved + '"]'); if (b) b.click(); }
+    } catch (e) {}
+  }
+})();
 (function(){
   const modal = document.getElementById('coursemodal');
   if (!modal) return;

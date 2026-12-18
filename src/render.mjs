@@ -307,6 +307,78 @@ ${(it.days ?? []).map(day).join('\n')}
 </section>`;
 }
 
+
+const TAK_EV = { 'verified-date': '날짜 확인', 'window-closed': '예약 접수 전', reported: '보고됨', unknown: '미확인' };
+
+function takamatsuPanel(t) {
+  if (!t) return '';
+  const f = t.flights ?? {};
+  const courses = (t.courses ?? []).map((c) => `
+    <tr class="tcourse ${c.evidence === 'verified-date' ? 'ok' : c.evidence === 'window-closed' ? 'warn' : ''}">
+      <td class="tday"><strong>${esc(c.day)}</strong><span class="ja">${esc(c.date)}</span></td>
+      <td class="tname"><strong>${esc(c.name)}</strong><span class="ja">${esc(c.ja)}</span>
+        <span class="ja">${esc(c.place)}${c.tel ? ` · ${esc(c.tel)}` : ''}</span>
+        ${c.pedigree ? `<span class="tped">${esc(c.pedigree)}</span>` : ''}</td>
+      <td class="ttee">${esc(c.tee ?? '—')}<span class="ja">공항 ${esc(c.fromAirport ?? '—')}</span>${c.holes ? `<span class="ja">${esc(c.holes)}</span>` : ''}</td>
+      <td class="tfee">${esc(c.greenFee ?? '—')}
+        <span class="sev sev-${esc(c.evidence ?? 'unknown')}">${esc(TAK_EV[c.evidence] ?? '미확인')}</span></td>
+      <td class="slink">${[['자란넷', c.jalan], ['GORA', c.gora]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
+    </tr>
+    <tr class="srow2"><td colspan="5">
+      ${c.twosome ? `<span class="snote2">2인 — ${esc(c.twosome)}</span>` : ''}
+      ${c.bath ? `<span class="sonsen">♨ ${esc(c.bath)}</span>` : ''}
+      ${c.why ? `<span class="snote2">${esc(c.why)}</span>` : ''}
+      ${c.caveat ? `<span class="sevnote">${esc(c.caveat)}</span>` : ''}
+      ${c.extra ? `<span class="sevnote">${esc(c.extra)}</span>` : ''}
+      ${c.evidenceNote ? `<span class="sevnote">근거 — ${esc(c.evidenceNote)}</span>` : ''}
+    </td></tr>`).join('');
+
+  const days = (t.days ?? []).map((d) => `
+    <div class="dcard">
+      <div class="dhead"><span class="dname on">${esc(d.name)}</span><span class="dlabel">${esc(d.label)}</span>
+        <span class="dtag ${d.evidence === 'unknown' ? '' : 'done'}">${esc(d.date)}</span></div>
+      <ol class="timeline">${(d.blocks ?? []).map((b) => `<li><span class="tt">${esc(b.time)}</span><span class="tx">${esc(b.text)}</span></li>`).join('')}</ol>
+      ${d.note ? `<p class="snote${/⚠/.test(d.note) ? ' warn' : ''}">${esc(d.note)}</p>` : ''}
+    </div>`).join('');
+
+  const cmp = (t.comparison?.vsKumamoto ?? []).map((r) => `
+    <tr><td class="ck">${esc(r.k)}</td>
+      <td class="${r.win === 'tak' ? 'cwin' : ''}">${esc(r.tak)}</td>
+      <td class="${r.win === 'kmj' ? 'cwin' : ''}">${esc(r.kmj)}</td></tr>`).join('');
+
+  return `<section class="decided">
+    <div class="dtop">
+      <div>
+        <span class="dkicker">검토중</span>
+        <h2>${esc(t.city)} <span class="iata">${esc(t.iata)}</span> · 3박 4일</h2>
+      </div>
+      <div class="dflights">
+        <div><span class="k">출발</span><strong>${esc(f.outbound?.flightNo ?? '')}</strong> 인천 ${esc(f.outbound?.dep ?? '')} → ${esc(f.outbound?.arr ?? '')} <span class="muted">${esc(f.outbound?.days ?? '')}</span></div>
+        <div><span class="k">귀국</span><strong>${esc(f.inbound?.flightNo ?? '')}</strong> 다카마쓰 ${esc(f.inbound?.dep ?? '')} → ${esc(f.inbound?.arr ?? '')} <span class="muted">${esc(f.inbound?.days ?? '')}</span></div>
+      </div>
+    </div>
+    <p class="snote">${esc(t.lede)}</p>
+    ${f.note ? `<p class="snote warn">${esc(f.note)}</p>` : ''}
+    ${f.inboundAlt ? `<p class="snote">대체 귀국편 ${esc(f.inboundAlt.flightNo)} ${esc(f.inboundAlt.dep)}→${esc(f.inboundAlt.arr)} — ${esc(f.inboundAlt.note)}</p>` : ''}
+
+    <div class="sopts">
+      <h4>라운딩 3회 — 코스 배정</h4>
+      <table class="stable"><tbody>${courses}</tbody></table>
+      ${t.altAssignment ? `<div class="schosen"><span class="k">대안 배정</span><ul><li>${esc(t.altAssignment.note)}</li><li>${esc(t.altAssignment.option)}</li></ul></div>` : ''}
+    </div>
+
+    <div class="dcourses-wrap">${days}</div>
+
+    ${t.lodging ? `<div class="altbox"><h4>숙소</h4><p class="snote">${esc(t.lodging.plan)}</p><p class="snote">${esc(t.lodging.note)}</p></div>` : ''}
+
+    ${cmp ? `<div class="sopts"><h4>구마모토와 비교</h4>
+      <table class="stable ctable"><thead><tr><th></th><th>다카마쓰</th><th>구마모토</th></tr></thead><tbody>${cmp}</tbody></table></div>` : ''}
+
+    ${(t.todo ?? []).length ? `<div class="decbox"><h4>확인해야 할 것</h4><ul>${t.todo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <p class="snote">확인 기준일 ${esc(t.checkedAt)} · ${esc(t.status)}</p>
+  </section>`;
+}
+
 export function renderHtml(analysis, opts = {}) {
   const tripLabel = opts.tripLabel ?? '2027년 3월';
   const variants = analysis.variants ?? [analysis];
@@ -616,6 +688,36 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .smethod{margin:8px 0;font-size:11px;color:var(--ink2)}
 .smethod summary{cursor:pointer;color:var(--accent);font-weight:650}
 .smethod p{margin:5px 0 0;line-height:1.55;word-break:break-all}
+/* 목적지 탭 */
+.desttabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.dtab{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:650;color:var(--ink2);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;
+  display:flex;align-items:baseline;gap:8px;box-shadow:var(--shadow)}
+.dtab span{font-size:10.5px;font-weight:500;color:var(--x)}
+.dtab:hover{color:var(--ink)}
+.dtab.on{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.dtab.on span{color:var(--bg);opacity:.75}
+.dtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.destpanel{display:none}
+.destpanel.on{display:block}
+.dcourses-wrap{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+/* 다카마쓰 코스표 */
+.tcourse.ok .tname strong{color:var(--accent)}
+.tcourse.warn .tname strong{color:var(--accent2)}
+.tday{white-space:nowrap;font-size:13px}
+.tname strong{display:block;font-size:14px}
+.tped{display:block;margin-top:4px;font-size:10.5px;color:var(--ink2);line-height:1.5}
+.ttee{white-space:nowrap;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tfee{font-size:12px;line-height:1.5}
+/* 비교표 */
+.ctable th{font-size:11px;color:var(--ink2);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+.ctable td{font-size:12px;line-height:1.55;padding:8px 10px;vertical-align:top}
+.ctable .ck{font-weight:650;color:var(--ink2);white-space:nowrap}
+.ctable .cwin{color:var(--accent);font-weight:650}
+@media (max-width:680px){
+  .ctable td,.ctable th{font-size:11px;padding:6px 7px}
+  .dtab{flex:1 1 auto;justify-content:center}
+}
 .srow2 td{padding:0 0 9px;font-size:11px;color:var(--ink2);line-height:1.5}
 @media (max-width:680px){
   table.stable td{display:block;padding:2px 0}
@@ -790,8 +892,8 @@ footer ul{padding-left:18px}
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>구마모토 골프·온천 3박 4일</h1>
-  <p class="lede"><strong>2027-03-05(금) ~ 03-08(월) · 구마모토 3박 4일.</strong> 금·일·월 라운딩, 토요일은 아소 일주 드라이브. 숙소는 中央区 하나바타초 에어비앤비 연박입니다.</p>
+  <h1>일본 골프·온천 3박 4일</h1>
+  <p class="lede"><strong>2027-03-05(금) ~ 03-08(월).</strong> 같은 날짜로 두 목적지를 나란히 검토합니다 — 구마모토(확정 진행)와 다카마쓰(검토중). 아래 탭에서 전환하세요.</p>
   <div class="metaline">
     <span>갱신 ${esc(fmt.format(new Date(analysis.generatedAt)))}</span>
     <span>데이터: ${esc(analysis.sourceLabel)}</span>
@@ -800,10 +902,19 @@ footer ul{padding-left:18px}
   </div>
 </header>
 
+<nav class="desttabs" role="tablist">
+  <button class="dtab on" data-dest="KMJ" role="tab" aria-selected="true">구마모토 <span>확정 진행</span></button>
+  ${analysis.takamatsu ? '<button class="dtab" data-dest="TAK" role="tab" aria-selected="false">다카마쓰 <span>검토중</span></button>' : ''}
+</nav>
+
+<div class="destpanel on" id="dest-KMJ">
 ${analysis.source !== 'api' ? `<p class="banner"><strong>비행편은 공항 공식 시간표로 확인됨.</strong> TW287 인천 07:50→구마모토 09:25 / KE2156 구마모토 19:35→인천 21:20, 둘 다 매일 운항. 골프장 요금·2사무 조건은 확인 기준일이 표시된 공개 플랜이며 2027년 3월 춘계 요금은 미공개입니다.</p>` : ''}
 
 ${analysis.promos ? promoPanel(analysis.promos) : ''}
 ${analysis.itinerary ? itineraryPanel(analysis.itinerary) : ''}
+</div>
+
+${analysis.takamatsu ? `<div class="destpanel" id="dest-TAK">${takamatsuPanel(analysis.takamatsu)}</div>` : ''}
 
 ${courseModal(analysis)}
 
@@ -824,6 +935,26 @@ ${courseModal(analysis)}
 </div>
 
 <script>
+(function(){
+  const tabs = document.querySelectorAll('.dtab');
+  if (tabs.length > 1) {
+    tabs.forEach((btn) => btn.addEventListener('click', () => {
+      const dest = btn.dataset.dest;
+      tabs.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('.destpanel').forEach((p) => p.classList.toggle('on', p.id === 'dest-' + dest));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { localStorage.setItem('jgo-dest', dest); } catch (e) {}
+    }));
+    try {
+      const saved = localStorage.getItem('jgo-dest');
+      if (saved) { const b = document.querySelector('.dtab[data-dest="' + saved + '"]'); if (b) b.click(); }
+    } catch (e) {}
+  }
+})();
 (function(){
   const modal = document.getElementById('coursemodal');
   if (!modal) return;
