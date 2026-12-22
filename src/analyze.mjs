@@ -38,9 +38,9 @@ export async function loadItinerary() {
   } catch { return null; }
 }
 
-export async function loadTakamatsu() {
+export async function loadSatTue() {
   try {
-    const raw = await readFile(new URL('../data/itinerary-takamatsu.json', import.meta.url), 'utf8');
+    const raw = await readFile(new URL('../data/itinerary-sat-tue.json', import.meta.url), 'utf8');
     return JSON.parse(raw);
   } catch { return null; }
 }

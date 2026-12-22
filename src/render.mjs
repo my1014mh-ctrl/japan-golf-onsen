@@ -308,73 +308,72 @@ ${(it.days ?? []).map(day).join('\n')}
 }
 
 
-const TAK_EV = { 'verified-date': '날짜 확인', 'window-closed': '예약 접수 전', reported: '보고됨', unknown: '미확인' };
 
-function takamatsuPanel(t) {
+const SEV_LBL = { 'verified-date': '날짜 확인', booked: '예약 완료', 'window-closed': '예약 접수 전', reported: '보고됨', unknown: '미확인' };
+
+function satTuePanel(t) {
   if (!t) return '';
   const f = t.flights ?? {};
-  const courses = (t.courses ?? []).map((c) => `
-    <tr class="tcourse ${c.evidence === 'verified-date' ? 'ok' : c.evidence === 'window-closed' ? 'warn' : ''}">
-      <td class="tday"><strong>${esc(c.day)}</strong><span class="ja">${esc(c.date)}</span></td>
-      <td class="tname"><strong>${esc(c.name)}</strong><span class="ja">${esc(c.ja)}</span>
-        <span class="ja">${esc(c.place)}${c.tel ? ` · ${esc(c.tel)}` : ''}</span>
-        ${c.pedigree ? `<span class="tped">${esc(c.pedigree)}</span>` : ''}</td>
-      <td class="ttee">${esc(c.tee ?? '—')}<span class="ja">공항 ${esc(c.fromAirport ?? '—')}</span>${c.holes ? `<span class="ja">${esc(c.holes)}</span>` : ''}</td>
-      <td class="tfee">${esc(c.greenFee ?? '—')}
-        <span class="sev sev-${esc(c.evidence ?? 'unknown')}">${esc(TAK_EV[c.evidence] ?? '미확인')}</span></td>
-      <td class="slink">${[['자란넷', c.jalan], ['GORA', c.gora]].filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}</td>
+  const rounds = (t.rounds ?? []).map((r) => `
+    <tr class="tcourse ${r.evidence === 'booked' ? 'ok' : ''}">
+      <td class="tday"><strong>${esc(r.day)}</strong><span class="ja">${esc(r.date.slice(5))}</span><span class="ja">${esc(r.kind)}</span></td>
+      <td class="tname"><strong>${esc(r.name)}</strong><span class="ja">${esc(r.ja)}</span>
+        <span class="tped">${esc(r.plan)}</span></td>
+      <td class="ttee"><strong>${esc(r.total)}</strong><span class="ja">공항 ${esc(r.fromAirport)}</span>
+        <span class="sev sev-${esc(r.evidence)}">${esc(SEV_LBL[r.evidence] ?? '미확인')}</span></td>
+      <td class="slink">${r.jalan ? `<a href="${esc(r.jalan)}" target="_blank" rel="noopener">자란넷</a>` : ''}</td>
     </tr>
-    <tr class="srow2"><td colspan="5">
-      ${c.twosome ? `<span class="snote2">2인 — ${esc(c.twosome)}</span>` : ''}
-      ${c.bath ? `<span class="sonsen">♨ ${esc(c.bath)}</span>` : ''}
-      ${c.why ? `<span class="snote2">${esc(c.why)}</span>` : ''}
-      ${c.caveat ? `<span class="sevnote">${esc(c.caveat)}</span>` : ''}
-      ${c.extra ? `<span class="sevnote">${esc(c.extra)}</span>` : ''}
-      ${c.evidenceNote ? `<span class="sevnote">근거 — ${esc(c.evidenceNote)}</span>` : ''}
-    </td></tr>`).join('');
+    <tr class="srow2"><td colspan="4"><span class="snote2">${esc(r.why)}</span>
+      ${r.evidenceNote ? `<span class="sevnote">근거 — ${esc(r.evidenceNote)}</span>` : ''}</td></tr>`).join('');
+
+  const alts = (t.roundAlternatives?.rows ?? []).map((x) => `
+    <tr><td class="ck">${esc(x.day)}</td><td>${esc(x.course)}</td><td class="tfee">${esc(x.plan)}</td><td class="ttee"><strong>${esc(x.total)}</strong></td></tr>`).join('');
 
   const days = (t.days ?? []).map((d) => `
     <div class="dcard">
-      <div class="dhead"><span class="dname on">${esc(d.name)}</span><span class="dlabel">${esc(d.label)}</span>
-        <span class="dtag ${d.evidence === 'unknown' ? '' : 'done'}">${esc(d.date)}</span></div>
+      <div class="dhead"><span class="dname on">${esc(d.name)}</span><span class="dlabel">${esc(d.label)}</span><span class="dtag">${esc(d.date)}</span></div>
       <ol class="timeline">${(d.blocks ?? []).map((b) => `<li><span class="tt">${esc(b.time)}</span><span class="tx">${esc(b.text)}</span></li>`).join('')}</ol>
       ${d.note ? `<p class="snote${/⚠/.test(d.note) ? ' warn' : ''}">${esc(d.note)}</p>` : ''}
     </div>`).join('');
 
-  const cmp = (t.comparison?.vsKumamoto ?? []).map((r) => `
+  const cmp = (t.comparison ?? []).map((r) => `
     <tr><td class="ck">${esc(r.k)}</td>
-      <td class="${r.win === 'tak' ? 'cwin' : ''}">${esc(r.tak)}</td>
-      <td class="${r.win === 'kmj' ? 'cwin' : ''}">${esc(r.kmj)}</td></tr>`).join('');
+      <td class="${r.win === 'a' ? 'cwin' : ''}">${esc(r.a)}</td>
+      <td class="${r.win === 'b' ? 'cwin' : ''}">${esc(r.b)}</td></tr>`).join('');
+
+  const cost = (t.changeCost ?? []).map((c) => `
+    <li class="${c.bad ? 'cbad' : 'cok'}"><strong>${esc(c.k)}</strong> — ${esc(c.v)}</li>`).join('');
 
   return `<section class="decided">
     <div class="dtop">
       <div>
-        <span class="dkicker">검토중</span>
-        <h2>${esc(t.city)} <span class="iata">${esc(t.iata)}</span> · 3박 4일</h2>
+        <span class="dkicker">검토용 · 예약 없음</span>
+        <h2>${esc(t.label)} <span class="iata">${esc(t.dates)}</span></h2>
       </div>
       <div class="dflights">
         <div><span class="k">출발</span><strong>${esc(f.outbound?.flightNo ?? '')}</strong> 인천 ${esc(f.outbound?.dep ?? '')} → ${esc(f.outbound?.arr ?? '')} <span class="muted">${esc(f.outbound?.days ?? '')}</span></div>
-        <div><span class="k">귀국</span><strong>${esc(f.inbound?.flightNo ?? '')}</strong> 다카마쓰 ${esc(f.inbound?.dep ?? '')} → ${esc(f.inbound?.arr ?? '')} <span class="muted">${esc(f.inbound?.days ?? '')}</span></div>
+        <div><span class="k">귀국</span><strong>${esc(f.inbound?.flightNo ?? '')}</strong> 구마모토 ${esc(f.inbound?.dep ?? '')} → ${esc(f.inbound?.arr ?? '')} <span class="muted">${esc(f.inbound?.days ?? '')}</span></div>
       </div>
     </div>
     <p class="snote">${esc(t.lede)}</p>
-    ${f.note ? `<p class="snote warn">${esc(f.note)}</p>` : ''}
-    ${f.inboundAlt ? `<p class="snote">대체 귀국편 ${esc(f.inboundAlt.flightNo)} ${esc(f.inboundAlt.dep)}→${esc(f.inboundAlt.arr)} — ${esc(f.inboundAlt.note)}</p>` : ''}
 
     <div class="sopts">
-      <h4>라운딩 3회 — 코스 배정</h4>
-      <table class="stable"><tbody>${courses}</tbody></table>
-      ${t.altAssignment ? `<div class="schosen"><span class="k">대안 배정</span><ul><li>${esc(t.altAssignment.note)}</li><li>${esc(t.altAssignment.option)}</li></ul></div>` : ''}
+      <h4>라운딩 3회 — 권장 배정</h4>
+      <table class="stable"><tbody>${rounds}</tbody></table>
+      ${alts ? `<h4 style="margin-top:14px">같은 날짜의 더 싼 선택지</h4>
+      <p class="snote">${esc(t.roundAlternatives.note)}</p>
+      <table class="stable ctable"><thead><tr><th>날짜</th><th>코스</th><th>플랜</th><th>총액</th></tr></thead><tbody>${alts}</tbody></table>` : ''}
     </div>
 
     <div class="dcourses-wrap">${days}</div>
 
-    ${t.lodging ? `<div class="altbox"><h4>숙소</h4><p class="snote">${esc(t.lodging.plan)}</p><p class="snote">${esc(t.lodging.note)}</p></div>` : ''}
+    <div class="decbox"><h4>금~월에서 바꿀 때의 비용</h4><ul class="costlist">${cost}</ul></div>
 
-    ${cmp ? `<div class="sopts"><h4>구마모토와 비교</h4>
-      <table class="stable ctable"><thead><tr><th></th><th>다카마쓰</th><th>구마모토</th></tr></thead><tbody>${cmp}</tbody></table></div>` : ''}
+    ${cmp ? `<div class="sopts"><h4>금~월과 비교</h4>
+      <table class="stable ctable"><thead><tr><th></th><th>금~월 (현행)</th><th>토~화 (대안)</th></tr></thead><tbody>${cmp}</tbody></table></div>` : ''}
 
-    ${(t.todo ?? []).length ? `<div class="decbox"><h4>확인해야 할 것</h4><ul>${t.todo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="altbox"><h4>판단</h4><p class="snote">${esc(t.verdict)}</p></div>
+    ${(t.todo ?? []).length ? `<div class="decbox"><h4>전환 시 할 일</h4><ul>${t.todo.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <p class="snote">확인 기준일 ${esc(t.checkedAt)} · ${esc(t.status)}</p>
   </section>`;
 }
@@ -701,7 +700,7 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .destpanel{display:none}
 .destpanel.on{display:block}
 .dcourses-wrap{display:flex;flex-direction:column;gap:14px;margin-top:16px}
-/* 다카마쓰 코스표 */
+/* 일정 비교표 */
 .tcourse.ok .tname strong{color:var(--accent)}
 .tcourse.warn .tname strong{color:var(--accent2)}
 .tday{white-space:nowrap;font-size:13px}
@@ -714,6 +713,10 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .ctable td{font-size:12px;line-height:1.55;padding:8px 10px;vertical-align:top}
 .ctable .ck{font-weight:650;color:var(--ink2);white-space:nowrap}
 .ctable .cwin{color:var(--accent);font-weight:650}
+.costlist li{margin:6px 0;line-height:1.6}
+.costlist .cbad strong{color:var(--accent2)}
+.costlist .cok strong{color:var(--accent)}
+.sev-booked{color:var(--accent);font-weight:700}
 @media (max-width:680px){
   .ctable td,.ctable th{font-size:11px;padding:6px 7px}
   .dtab{flex:1 1 auto;justify-content:center}
@@ -892,8 +895,8 @@ footer ul{padding-left:18px}
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>일본 골프·온천 3박 4일</h1>
-  <p class="lede"><strong>2027-03-05(금) ~ 03-08(월).</strong> 같은 날짜로 두 목적지를 나란히 검토합니다 — 구마모토(확정 진행)와 다카마쓰(검토중). 아래 탭에서 전환하세요.</p>
+  <h1>구마모토 골프·온천 3박 4일</h1>
+  <p class="lede"><strong>구마모토 3박 4일.</strong> 금~월(03-05~03-08)이 현행 일정이고, 하루 뒤로 민 토~화(03-06~03-09)를 대안으로 함께 검토합니다. 아래 탭에서 전환하세요.</p>
   <div class="metaline">
     <span>갱신 ${esc(fmt.format(new Date(analysis.generatedAt)))}</span>
     <span>데이터: ${esc(analysis.sourceLabel)}</span>
@@ -903,8 +906,8 @@ footer ul{padding-left:18px}
 </header>
 
 <nav class="desttabs" role="tablist">
-  <button class="dtab on" data-dest="KMJ" role="tab" aria-selected="true">구마모토 <span>확정 진행</span></button>
-  ${analysis.takamatsu ? '<button class="dtab" data-dest="TAK" role="tab" aria-selected="false">다카마쓰 <span>검토중</span></button>' : ''}
+  <button class="dtab on" data-dest="KMJ" role="tab" aria-selected="true">금~월 <span>03-05~08 · 현행</span></button>
+  ${analysis.satTue ? '<button class="dtab" data-dest="ST" role="tab" aria-selected="false">토~화 <span>03-06~09 · 대안</span></button>' : ''}
 </nav>
 
 <div class="destpanel on" id="dest-KMJ">
@@ -914,7 +917,8 @@ ${analysis.promos ? promoPanel(analysis.promos) : ''}
 ${analysis.itinerary ? itineraryPanel(analysis.itinerary) : ''}
 </div>
 
-${analysis.takamatsu ? `<div class="destpanel" id="dest-TAK">${takamatsuPanel(analysis.takamatsu)}</div>` : ''}
+${analysis.satTue ? `<div class="destpanel" id="dest-ST">${satTuePanel(analysis.satTue)}</div>` : ''}
+
 
 ${courseModal(analysis)}
 
