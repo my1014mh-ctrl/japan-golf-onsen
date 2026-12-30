@@ -1,12 +1,12 @@
 {
   "meta": {
-    "checkedAt": "2026-12-15T04:29:13.964Z",
+    "checkedAt": "2026-12-30T01:41:17.675Z",
     "bookingChannel": "airbnb",
     "bookingChannelLabel": "에어비앤비",
     "staleAfterDays": 30,
     "description": "숙소 결제 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.",
-    "note": "카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고 출처 링크의 생존만 자동 확인한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인.",
-    "actionNote": "KB 에어비앤비 페이백이 2026-12-31 마감이고 숙소 무료 취소는 2027-02-28까지다 — 12월 안에 결제하면 페이백 대상이면서 취소 여지도 남는다.",
+    "note": "카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고, 링크 생존 + 기간 종료일을 자동 확인한다(종료일이 지나면 ended 로 자동 전환). 기간 근거는 primary(이벤트 페이지 본문) / reported(보도·검색) / unknown(상시 혜택이라 종료일 없음)으로 구분한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인.",
+    "actionNote": "⚠ 2026-12-30 정정 — 그동안 「KB 페이백 2026-12-31 마감」으로 안내했으나, 해당 행사는 2025-11-01~2025-12-31 자 행사였다(이벤트 페이지 본문의 요일 표기가 2025년과 일치). 링크가 HTTP 200이어도 작년 페이지가 남아있을 수 있다는 점을 놓친 오류다. 현재 유효한 KB 행사로는 2026-11-01~12-31 신세계 상품권 건이 검색으로 확인되나 1차 출처는 미확보 상태다 — 결제 전 KB Pay 앱에서 직접 확인할 것.",
     "stayKrw": 263593,
     "compareNote": "할인액은 숙박비 263,593원(A2 3박) 기준 추정. 카드별 결제 수단이 달라 대부분 중복되지 않으므로 하나를 택해야 한다.",
     "notFound": [
@@ -19,7 +19,7 @@
     {
       "id": "kb-airbnb",
       "card": "KB국민카드",
-      "status": "active",
+      "status": "ended",
       "rate": "최대 10% 페이백",
       "summary": "「감성숙소 예약 에어비앤비, 최대 10% 페이백」 — 행사 응모 후 KB국민 비자 신용·체크카드(기업·비씨 제외)로 에어비앤비에서 $100 이상 결제하면 KB페이 외화머니 $10 지급",
       "howTo": "KB국민카드 이벤트 페이지에서 응모 → 에어비앤비에서 KB국민 비자 카드로 $100 이상 결제 → KB페이 외화머니로 지급",
@@ -54,12 +54,15 @@
           "ok": true
         }
       ],
+      "periodEnd": "2025-12-31",
+      "periodSource": "primary",
+      "periodNote": "이벤트 페이지 본문 「기간 2025.11.1(토) ~ 12.31(수)」 + 「혜택 제공 2026.2.6(금)」 — 요일이 모두 2025년과 일치. 2025년 행사다",
       "discountKrw": 14500
     },
     {
       "id": "kb-winter",
       "card": "KB국민카드 (겨울 패키지)",
-      "status": "active",
+      "status": "ended",
       "rate": "숙소·항공 최대 14만원",
       "summary": "겨울방학 해외여행 패키지 — 해외호텔·에어비앤비 숙소 예약 할인에 항공까지 묶어 최대 14만원 혜택. 에어비앤비 숙소 예약은 최대 10% 할인 축으로 안내",
       "howTo": "KB국민카드 이벤트 페이지에서 겨울 여행 프로모션 응모 — 숙소·항공 각 행사 조건이 따로 있다",
@@ -78,12 +81,15 @@
           "ok": true
         }
       ],
+      "periodEnd": "2025-12-31",
+      "periodSource": "reported",
+      "periodNote": "2025-11-28자 보도(아고다 10%·에미레이트 14만원)와 내용이 일치 — 2025년 겨울 행사로 보인다",
       "discountKrw": null
     },
     {
       "id": "hyundai-hotel",
       "card": "현대카드 (해외호텔)",
-      "status": "active",
+      "status": "not-applicable",
       "rate": "10%",
       "summary": "전 세계 호텔 10% 할인 — 2026-12-31까지 예약하고 2027-03-31까지 투숙하는 조건. 투숙 기간이 이번 여행(2027-03-05~08)과 맞는다",
       "howTo": "현대카드 해외호텔 제휴 채널에서 예약",
@@ -102,6 +108,9 @@
           "ok": true
         }
       ],
+      "periodEnd": null,
+      "periodSource": "primary",
+      "periodNote": "대상이 호텔스닷컴이다. 에어비앤비 대상 현대카드 공식 10% 행사는 확인되지 않는다 — 이 건은 숙소 결제에 쓸 수 없다",
       "discountKrw": 26359
     },
     {
@@ -127,7 +136,10 @@
           "status": 200,
           "ok": true
         }
-      ]
+      ],
+      "periodEnd": null,
+      "periodSource": "unknown",
+      "periodNote": "카드 상품 혜택이라 종료일이 없다. 전월실적 30만원 조건만 유효"
     },
     {
       "id": "kakaopay-japan",
@@ -152,7 +164,10 @@
           "status": 404,
           "ok": false
         }
-      ]
+      ],
+      "periodEnd": "2026-09-30",
+      "periodSource": "primary",
+      "periodNote": "전용 페이지 404로 종료 확인"
     },
     {
       "id": "hyundai-airbnb",
@@ -176,7 +191,41 @@
           "ok": true
         }
       ],
+      "periodSource": "unknown",
       "discountKrw": 10000
+    },
+    {
+      "id": "kb-airbnb-2026",
+      "card": "KB국민카드 (2026 겨울)",
+      "status": "reported",
+      "rate": "신세계 상품권 최대 4.5만원",
+      "summary": "응모 후 KB국민 Visa 개인 신용/체크카드로 에어비앤비에서 미화환산 100/200/300달러 이상 결제 시 신세계 상품권 1.5만/3만/4.5만원 제공 — 검색 결과 기준",
+      "howTo": "KB Pay 앱 또는 KB국민카드 이벤트에서 「에어비앤비」 검색 후 응모 → 대상카드로 결제",
+      "caveat": "⚠ 1차 출처 미확인 — KB 이벤트 페이지가 JS 렌더라 본문을 추출하지 못했고, 검색 요약으로만 2026-11-01~12-31 기간과 금액 구간을 확인했다. 응모 전 KB Pay 앱에서 기간·금액·대상카드를 직접 확인할 것. 해외 승인 건만 인정되며 카카오페이 등록 이용 등 국내 이용 금액은 제외된다고 전해진다",
+      "period": "2026-11-01 ~ 2026-12-31 (검색 기준 — 미검증)",
+      "discountKrw": 15000,
+      "applyUrl": "https://www.airbnb.co.kr/",
+      "eventUrl": "https://m.kbcard.com/BON/DVIEW/MBBV0004?evntId=1002516",
+      "eventLabel": "KB 이벤트 상세 (검색으로 확인된 URL — 본문은 앱에서 확인)",
+      "sources": [
+        {
+          "id": "kb-2026-detail",
+          "label": "KB 이벤트 상세",
+          "url": "https://m.kbcard.com/BON/DVIEW/MBBV0004?evntId=1002516",
+          "note": "JS 렌더라 본문 미노출 — 링크 생존만 확인",
+          "status": 200,
+          "ok": true
+        },
+        {
+          "id": "kb-2026-list",
+          "label": "KB 진행중 이벤트 목록",
+          "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a",
+          "note": "앱·모바일웹에서 「에어비앤비」 검색",
+          "status": 200,
+          "ok": true
+        }
+      ],
+      "periodSource": "unknown"
     }
   ]
 }

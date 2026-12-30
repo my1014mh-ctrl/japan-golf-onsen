@@ -144,10 +144,55 @@ const PROMOS = [
   },
 ];
 
+// ── 기간 검증 테이블 ────────────────────────────────────────────────
+// 2026-12-30 교훈: 링크가 HTTP 200이어도 「작년 행사 페이지가 남아있는 것」일 수 있다.
+// KB 에어비앤비 행사(evntSerno=287479)는 페이지 본문에 2025.11.1(토)~12.31(수)로 적혀 있었고
+// 요일까지 2025년과 일치했다(2026-12-31은 목요일). HTTP 200만 보고 「진행중」으로 적어둔 것이 오류였다.
+// 그래서 이제 기간 종료일을 명시하고, 지난 날짜면 자동으로 ended 로 뒤집는다.
+const PERIODS = {
+  'kb-airbnb':     { end: '2025-12-31', source: 'primary',  note: '이벤트 페이지 본문 「기간 2025.11.1(토) ~ 12.31(수)」 + 「혜택 제공 2026.2.6(금)」 — 요일이 모두 2025년과 일치. 2025년 행사다' },
+  'kb-winter':     { end: '2025-12-31', source: 'reported', note: '2025-11-28자 보도(아고다 10%·에미레이트 14만원)와 내용이 일치 — 2025년 겨울 행사로 보인다' },
+  'hyundai-hotel': { end: null,         source: 'primary',  note: '대상이 호텔스닷컴이다. 에어비앤비 대상 현대카드 공식 10% 행사는 확인되지 않는다 — 이 건은 숙소 결제에 쓸 수 없다', notApplicable: true },
+  'samsung-taptap':{ end: null,         source: 'unknown',  note: '카드 상품 혜택이라 종료일이 없다. 전월실적 30만원 조건만 유효' },
+  'kakaopay-japan':{ end: '2026-09-30', source: 'primary',  note: '전용 페이지 404로 종료 확인' },
+  'hyundai-boost': { end: null,         source: 'unknown',  note: '카드 상품 혜택 — 종료일 없음' },
+};
+
+// 검색으로만 확인된 신규 행사(1차 출처 미확보 — KB 페이지가 JS 렌더라 본문 추출 불가)
+const REPORTED = [{
+  id: 'kb-airbnb-2026',
+  card: 'KB국민카드 (2026 겨울)',
+  status: 'reported',
+  rate: '신세계 상품권 최대 4.5만원',
+  summary: '응모 후 KB국민 Visa 개인 신용/체크카드로 에어비앤비에서 미화환산 100/200/300달러 이상 결제 시 신세계 상품권 1.5만/3만/4.5만원 제공 — 검색 결과 기준',
+  howTo: 'KB Pay 앱 또는 KB국민카드 이벤트에서 「에어비앤비」 검색 후 응모 → 대상카드로 결제',
+  caveat: '⚠ 1차 출처 미확인 — KB 이벤트 페이지가 JS 렌더라 본문을 추출하지 못했고, 검색 요약으로만 2026-11-01~12-31 기간과 금액 구간을 확인했다. 응모 전 KB Pay 앱에서 기간·금액·대상카드를 직접 확인할 것. 해외 승인 건만 인정되며 카카오페이 등록 이용 등 국내 이용 금액은 제외된다고 전해진다',
+  period: '2026-11-01 ~ 2026-12-31 (검색 기준 — 미검증)',
+  discountKrw: 15000,
+  applyUrl: 'https://www.airbnb.co.kr/',
+  eventUrl: 'https://m.kbcard.com/BON/DVIEW/MBBV0004?evntId=1002516',
+  eventLabel: 'KB 이벤트 상세 (검색으로 확인된 URL — 본문은 앱에서 확인)',
+  sources: [
+    { id: 'kb-2026-detail', label: 'KB 이벤트 상세', url: 'https://m.kbcard.com/BON/DVIEW/MBBV0004?evntId=1002516', note: 'JS 렌더라 본문 미노출 — 링크 생존만 확인' },
+    { id: 'kb-2026-list', label: 'KB 진행중 이벤트 목록', url: 'https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a', note: '앱·모바일웹에서 「에어비앤비」 검색' },
+  ],
+}];
+
 async function main() {
   const checkedAt = new Date().toISOString();
   const results = [];
-  for (const p of PROMOS) {
+  const today = checkedAt.slice(0, 10);
+  const expired = [];
+  for (const p of [...PROMOS, ...REPORTED]) {
+    const per = PERIODS[p.id];
+    if (per) {
+      p.periodEnd = per.end; p.periodSource = per.source; p.periodNote = per.note;
+      if (per.notApplicable) { p.status = 'not-applicable'; }
+      else if (per.end && per.end < today) {
+        if (p.status === 'active') expired.push(`${p.card} — 기록은 진행중이었으나 기간 종료일 ${per.end} 이 지났다`);
+        p.status = 'ended';
+      }
+    } else { p.periodSource = 'unknown'; }
     const srcs = [];
     for (const s of p.sources) {
       const { status, error } = await fetchPage(s.url);
@@ -157,8 +202,16 @@ async function main() {
       : p.id === 'hyundai-airbnb' ? 10000
       : p.id === 'hyundai-hotel' ? Math.round(STAY_KRW * 0.10) : null);
     results.push({ ...p, discountKrw: disc, sources: srcs });
-    console.log(`[${p.status === 'active' ? '진행' : '종료'}] ${p.card} × ${CHANNEL_LABEL} — ${p.rate}`);
+    const LBL = { active: '진행', ended: '종료', reported: '보고됨·미검증', 'not-applicable': '대상아님' };
+    console.log(`[${LBL[p.status] ?? p.status}] ${p.card} × ${CHANNEL_LABEL} — ${p.rate}${p.periodEnd ? ` (~${p.periodEnd})` : ''}`);
+    if (p.periodSource && p.periodSource !== 'primary') console.log(`   · 기간 근거: ${p.periodSource}`);
     for (const s of srcs) console.log(`   ${s.ok ? '✓' : '✗'} ${s.label} HTTP ${s.status}`);
+  }
+
+  if (expired.length) {
+    console.log('');
+    console.log('⚠ 기간이 지난 기록을 종료로 뒤집었다:');
+    for (const e of expired) console.log(`   - ${e}`);
   }
 
   const promos = {
@@ -168,8 +221,8 @@ async function main() {
       bookingChannelLabel: CHANNEL_LABEL,
       staleAfterDays: 30,
       description: '숙소 결제 할인 상태. 페이지 런타임에서는 외부 조회가 불가하므로 빌드·배치 시점에 확인해 구워 넣는다.',
-      note: '카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고 출처 링크의 생존만 자동 확인한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인.',
-      actionNote: 'KB 에어비앤비 페이백이 2026-12-31 마감이고 숙소 무료 취소는 2027-02-28까지다 — 12월 안에 결제하면 페이백 대상이면서 취소 여지도 남는다.',
+      note: '카드사 이벤트는 분기 단위로 여닫힌다. 혜택 내용은 수기 기록이고, 링크 생존 + 기간 종료일을 자동 확인한다(종료일이 지나면 ended 로 자동 전환). 기간 근거는 primary(이벤트 페이지 본문) / reported(보도·검색) / unknown(상시 혜택이라 종료일 없음)으로 구분한다. 신한카드 에어비앤비 행사는 2026-10-31로 종료, 삼성카드는 해당 행사 미확인.',
+      actionNote: '⚠ 2026-12-30 정정 — 그동안 「KB 페이백 2026-12-31 마감」으로 안내했으나, 해당 행사는 2025-11-01~2025-12-31 자 행사였다(이벤트 페이지 본문의 요일 표기가 2025년과 일치). 링크가 HTTP 200이어도 작년 페이지가 남아있을 수 있다는 점을 놓친 오류다. 현재 유효한 KB 행사로는 2026-11-01~12-31 신세계 상품권 건이 검색으로 확인되나 1차 출처는 미확보 상태다 — 결제 전 KB Pay 앱에서 직접 확인할 것.',
       stayKrw: STAY_KRW,
       compareNote: `할인액은 숙박비 ${STAY_KRW.toLocaleString()}원(A2 3박) 기준 추정. 카드별 결제 수단이 달라 대부분 중복되지 않으므로 하나를 택해야 한다.`,
       notFound: ['신한카드 — 에어비앤비 행사 2026-10-31 종료', '롯데·하나·우리·BC카드 — 에어비앤비 전용 행사 미확인(트립닷컴 등 타 OTA는 있음)', '토스·비자·마스터카드 — 전용 프로모션 미확인'],

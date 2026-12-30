@@ -107,11 +107,15 @@ function promoPanel(promos) {
 
   const card = (p) => {
     const active = p.status === 'active';
-    return `<div class="pcard${active ? ' on' : ' off'}">
+    const SB = { active: ['진행 중', 'on'], ended: ['종료', ''], reported: ['보고됨 · 미검증', 'rep'], 'not-applicable': ['에어비앤비 대상 아님', ''] };
+    const [blabel, bcls] = SB[p.status] ?? ['확인 필요', ''];
+    const PS = { primary: '기간 근거: 이벤트 페이지 본문', reported: '기간 근거: 보도·검색 (1차 출처 미확보)', unknown: '상시 혜택 — 종료일 없음' };
+    return `<div class="pcard${active ? ' on' : p.status === 'reported' ? ' rep' : ' off'}">
       <div class="pctop">
         <strong>${esc(p.card)}</strong>
-        <span class="pcbadge${active ? ' on' : ''}">${active ? '진행 중' : '종료'}</span>
+        <span class="pcbadge${bcls ? ' ' + bcls : ''}">${esc(blabel)}</span>
       </div>
+      ${p.periodSource ? `<p class="pcev">${esc(PS[p.periodSource] ?? '')}${p.periodNote ? ` — ${esc(p.periodNote)}` : ''}</p>` : ''}
       <div class="pcrate">
         <span class="pcnum">${esc(p.rate ?? '—')}</span>
         ${p.discountKrw ? `<span class="pckrw">≈ ${p.discountKrw.toLocaleString()}원</span>` : ''}
@@ -139,7 +143,7 @@ function promoPanel(promos) {
       <span class="pago${stale ? ' warn' : ''}">${days === 0 ? '오늘' : `${days}일 전`}</span>
     </div>
   </div>
-  <div class="pgrid">${[...promos.promos].sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1) || (b.discountKrw ?? 0) - (a.discountKrw ?? 0)).map(card).join('')}</div>
+  <div class="pgrid">${[...promos.promos].sort((a, b) => ({ active: 0, reported: 1, ended: 2, 'not-applicable': 3 }[a.status] ?? 4) - ({ active: 0, reported: 1, ended: 2, 'not-applicable': 3 }[b.status] ?? 4) || (b.discountKrw ?? 0) - (a.discountKrw ?? 0)).map(card).join('')}</div>
   ${promos.meta.compareNote ? `<p class="pnote">${esc(promos.meta.compareNote)}</p>` : ''}
   ${(promos.meta.notFound ?? []).length ? `<div class="pnf"><span class="k">확인했으나 해당 없음</span><ul>${promos.meta.notFound.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
   ${stale ? `<p class="pstale">⚠ 확인한 지 ${days}일 지났습니다. 카드사 이벤트는 분기 단위로 바뀌니 결제 전 직접 확인하세요.</p>`
@@ -717,6 +721,9 @@ table.stable tr.rec:not(.srow2){background:color-mix(in srgb,var(--accent) 8%,tr
 .costlist .cbad strong{color:var(--accent2)}
 .costlist .cok strong{color:var(--accent)}
 .sev-booked{color:var(--accent);font-weight:700}
+.pcard.rep{border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}
+.pcbadge.rep{color:var(--bg);background:var(--accent2);border-color:var(--accent2)}
+.pcev{margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink2)}
 @media (max-width:680px){
   .ctable td,.ctable th{font-size:11px;padding:6px 7px}
   .dtab{flex:1 1 auto;justify-content:center}
